@@ -23,9 +23,9 @@
     WHAT IT RUNS, in this order:
 
       the Lua suites           every tests/test-*.lua, with `lua` from PATH
-      six tools' self-tests    tools/refuse-hanging-bash.py, review-usage.py, rewrap.py,
-                               review-coverage.py, mesh-overlap.py and compare-sheets.py, each
-                               with --self-test and `python` from PATH (#659, #787, #850, #853)
+      five tools' self-tests   tools/review-usage.py, rewrap.py, review-coverage.py,
+                               mesh-overlap.py and compare-sheets.py, each with --self-test and
+                               `python` from PATH (#659, #787, #850, #853, #865)
       test_rf_blender          models/test_rf_blender.py, with `python` from PATH and no
                                argument: the render's arithmetic, without Blender (#810)
       ship-check.ps1           no game
@@ -49,18 +49,16 @@
     ignores one left by a run stopped from outside. An edit with no commit is not refused, and
     the fingerprint above stays the guard against it.
 
-    THE SIX TOOLS ARE NOT GATES, and a self-test is all that checks each. None of them runs in
-    any gate: one is a hook that judges every Bash tool call on a machine that registers it, and
-    five are run by hand by the session that needs them. #656's pre-PR review found a defect in what the hook
-    refuses six times, and each fix was checked by running its self-test by hand. The first four
-    need Python and nothing installed into it. mesh-overlap.py's needs Blender, found the way
+    THE FIVE TOOLS ARE NOT GATES, and a self-test is all that checks each. None of them runs in
+    any gate: each is run by hand by the session that needs it. The first three need Python and
+    nothing installed into it. mesh-overlap.py's needs Blender, found the way
     tools/render-machine.py finds it, and compare-sheets.py's needs Pillow; a missing one fails
     that self-test with a message rather than skipping it, and neither runs in gates.yml, whose
     runner has neither (#850, #853).
 
     MODELS/TEST_RF_BLENDER.PY IS A GATE OF ITS OWN (#810). It pins the arithmetic the rendered
     sheets are declared from, and since #809 it is the self-test of #800's footprint-edge check.
-    It touches no bpy, so it needs Python and nothing installed, the same as the first four tools.
+    It touches no bpy, so it needs Python and nothing installed, the same as the first three tools.
 
     WHAT IT DOES NOT RUN. No probe: a probe asserts nothing, and exit 0 from one means it reported.
     No -SelfTest of any gate, and not load-check.ps1 -FromZips, locale-check.ps1 or name-check.ps1:
@@ -94,19 +92,19 @@
     Prove the runner with stand-in gates and no game: `failing-gate-reported` requires a gate that
     fails to be returned by name as failed while one that passes beside it is still reported as
     passing, and `missing-executable-fails` requires a gate whose executable is missing to be
-    reported as failed and not as passing. Since #578 two more halves run this script itself, as its own process, over stand-in
-    gates in place of the real ones: `exit-code-names-failure` requires a non-zero exit and the
-    failing stand-in named in what it prints, and `exit-code-clean` requires exit 0 when every
-    stand-in passes. Deleting the branch that turns the failed list into an exit code fails the
-    first. Since #812 the stand-ins write to a scratch git repository watched in place of this
-    one: `tree-change-fails` has a passing stand-in edit a tracked file there and requires a
-    non-zero exit naming the file and that stand-in, and `ignored-write-clean` has one write only
-    a git-ignored file and requires exit 0. Since #872 every stand-in run also requires that it
-    left no .gates-running behind, a failing one's included; `commit-refused-during-run` has a
-    stand-in commit in its scratch tree through this repository's .githooks and requires
-    pre-commit to refuse it naming the process the marker holds; and `stale-marker-ignored`
-    plants a marker naming a process that has exited and requires the commit to go through, the
-    hook saying the marker was stale.
+    reported as failed and not as passing. Since #578 two more halves run this script itself, as its
+    own process, over stand-in gates in place of the real ones: `exit-code-names-failure` requires a
+    non-zero exit and the failing stand-in named in what it prints, and `exit-code-clean` requires
+    exit 0 when every stand-in passes. Deleting the branch that turns the failed list into an exit
+    code fails the first. Since #812 the stand-ins write to a scratch git repository watched in
+    place of this one: `tree-change-fails` has a passing stand-in edit a tracked file there and
+    requires a non-zero exit naming the file and that stand-in, and `ignored-write-clean` has one
+    write only a git-ignored file and requires exit 0. Since #872 every stand-in run also requires
+    that it left no .gates-running behind, a failing one's included; `commit-refused-during-run` has
+    a stand-in commit in its scratch tree through this repository's .githooks and requires
+    pre-commit to refuse it naming the process the marker holds; and `stale-marker-ignored` plants a
+    marker naming a process that has exited and requires the commit to go through, the hook saying
+    the marker was stale.
 
 .EXAMPLE
     pwsh -File scripts/run-gates.ps1
@@ -281,7 +279,7 @@ foreach ($suite in Get-ChildItem (Join-Path $repoRoot 'tests') -Filter 'test-*.l
     $gates += @{ Name = $suite.BaseName; Exe = 'lua'; Arguments = @($suite.FullName) }
 }
 # Named and not found: most of tools/*.py have no --self-test, and would read it as a file name.
-foreach ($tool in 'refuse-hanging-bash', 'review-usage', 'rewrap', 'review-coverage', 'mesh-overlap', 'compare-sheets') {
+foreach ($tool in 'review-usage', 'rewrap', 'review-coverage', 'mesh-overlap', 'compare-sheets') {
     $gates += @{ Name = $tool; Exe = 'python'
                  Arguments = @((Join-Path $repoRoot "tools/$tool.py"), '--self-test') }
 }

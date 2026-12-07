@@ -1,10 +1,9 @@
 <#
 .SYNOPSIS
     Fails if the claims the shipped mods make about themselves have stopped being true, if the
-    scripts in this directory have stopped answering Get-Help, if any prose cites one of our own
-    files by line number, if an accent named for a fluid has stopped being that fluid's colour,
-    or if a docs/ note or a script this repo cites
-    is not there to be read.
+    scripts in this directory have stopped answering Get-Help, if an accent named for a fluid has
+    stopped being that fluid's colour, or if a docs/ note or a script this repo cites is not there
+    to be read.
 
 .DESCRIPTION
     ADR 0003 and ADR 0006 each create an obligation that is a sentence rather than code: the clean
@@ -51,11 +50,6 @@
         not built while the mod is unpublished. Tracked separately; do not read a pass here as
         cover for it.
 
-    Since #303 the citation check in section 7 covers two of the three shapes ADR 0032 names -- a
-    path with a line number on it, and a bare `:155` continuation inheriting the path named earlier
-    on the same line. It reads every tracked .md, .lua, .ps1, .py and .js, which is wider than the
-    rest of this script, because ADR 0032 binds our own comments as well as docs/.
-
     Since #334 it also asserts that the two accents taken from a fluid's own colour still carry it.
     Three files type the same RGB triple -- the Core mod's prototypes/fluids.lua, the palette table
     in models/house-style.md and the PALETTE of each build script -- and nothing else in this
@@ -96,21 +90,7 @@
     Nor does it look at the mod portal, where the long description lives outside the zip. That copy
     is uploaded by hand and this repository cannot see it.
 
-    Section 7 cannot see ADR 0032's third shape -- "lines 196-197, 204, 208, 227, and 576-578"
-    written out in running prose. There is no handle in that a regex can trust, and a pattern loose
-    enough for it fires on every ADR quoting a predecessor by line. #302 found five of those by
-    reading, and reading is what will find the next. It also cannot see a continuation whose path
-    sits on an earlier line than the `:155` itself, nor an unbackticked one, both for the same
-    reason: the alternative attributes citations to files nobody named. The section comment carries
-    the measurements.
-
-    It also cannot judge whether a symbol is the RIGHT symbol, and that is ADR 0032's bet rather
-    than a shortfall: a wrong name greps to nothing and a reader notices, where a number landing two
-    lines off reads as correct. Two citations merged in #306 that neither half of this could see --
-    one naming the wrong field, one quoting a fragment that greps to nothing -- so read that bet as
-    a bet.
-
-    -SelfTest here does NOT re-prove sections 1 to 5, 7 or 8, unlike the checks that read a Factorio
+    -SelfTest here does NOT re-prove sections 1 to 5 or 8, unlike the checks that read a Factorio
     dump. Those need one because they can pass by finding nothing; sections 1 to 4 name every file
     and string they require, so a mistake in them fails rather than goes quiet. What it proves is
     the shared self-test runner the tools submodule holds, which every other gate's -SelfTest now
@@ -118,17 +98,15 @@
     a gate that did not execute, in all of them at once. It lives here because this gate starts no
     game.
 
-    SECTIONS 5 TO 9 ARE THE EXCEPTION, and are stated here rather than left to be discovered.
+    SECTIONS 5, 6 AND 8 ARE THE EXCEPTION, and are stated here rather than left to be discovered.
     Each selects by scanning and matching a predicate, so each is exactly the shape that can pass by
     finding nothing. What stands in for a self-test is a floor: section 5 fails when a script opens
-    with a comment block but is not in scope, sections 6 and 7 fail when they find too few
-    citations to believe -- each twice over, section 6 once per half and section 7 once per shape
-    it matches -- and section 8 carries
-    four: one on each of the three things it scans, and one on the pairing between two of them. That
-    is narrower than a -SelfTest would be, because a floor cannot see a mistake in the scan itself
-    -- break that and there is nothing left to check and so nothing left to fail. Section 6 has both
-    since #697: the dangling-script-caught half plants a page citing a deleted script and a deleted
-    tool beside citations that resolve.
+    with a comment block but is not in scope, section 6 fails when it finds too few citations to
+    believe, once per half, and section 8 carries four: one on each of the three things it scans,
+    and one on the pairing between two of them. That is narrower than a -SelfTest would be, because
+    a floor cannot see a mistake in the scan itself -- break that and there is nothing left to check
+    and so nothing left to fail. Section 6 has both since #697: the dangling-script-caught half
+    plants a page citing a deleted script and a deleted tool beside citations that resolve.
 
     SECTION 9 HAS NO FLOOR AND A -SelfTest INSTEAD (#416), because there is no count to hold it to:
     prose that cites a self-test half by ordinal should be absent, and after #411 through #415 it
@@ -207,17 +185,6 @@
     a second full run of the sections inside -SelfTest. It cannot see a file edited and put back
     between the two fingerprints, nor a change to a submodule's checkout.
 
-    SECTION 17 HAS A -SelfTest AND NO FLOOR (#817). It fails a word shaped like a commit hash, in
-    the prose section 9 reads and outside the records section 6 names, that names a commit here
-    which origin/main does not reach, and it fails a shallow clone or one with no origin/main. It
-    stands above section 16 in the file, which has to run last. There is no count to hold it to,
-    since a live page need cite no commit. The unreachable-hash-caught half plants a page citing a
-    commit on a scratch origin/main, one off it, a hex word that names none and a fenced run, and
-    requires the one off it alone, with its line; the record-hash-not-read half requires the same
-    commit in a record to go unread, and a missing origin/main and a shallow clone to be refused.
-    A fresh clone holds no commit that no ref reaches, so there it passes the pre-reword copy of a
-    commit as naming nothing; the section comment has the rest.
-
     SECTION 18 HAS A -SelfTest AND NO FLOOR (#805). It fails a file in a directory under models/
     that is not build.py, geometry.json, textures.json, the model's own .blend or a texture, a mesh
     in any format included, and a .jpg, .jpeg or .png whose record in textures.json is missing,
@@ -263,7 +230,7 @@
     or fail line, `ship-check: read <key>`: the head's tree, a hash of the Model-Growth machines
     section 19 accepts, and origin/main's commit, made from the values those reads use, so a log
     named for the key is the head's while none of the three has changed, but for what the section
-    comment says the key cannot see, the objects section 17 asks the clone for among it. A tree git
+    comment says the key cannot see. A tree git
     status --porcelain prints anything for has no key, and the line says so. -PrintKey prints the
     key alone. A plain or -SelfTest run scans this script's own git commands, and fails on one the
     key does not hold (Truls, on #907). The every-history-read-is-keyed half requires each git
@@ -273,8 +240,7 @@
     rewords that keep the trailers and to move with a trailer, origin/main and a file, each in its
     own part, and gives a shallow clone, an unborn branch, an edit in an ignore=all submodule, a
     clone whose git status fails and a pin whose tree is not the live HEAD's none. It cannot see
-    what a listed function's command reads, nor which objects the clone holds; the section comment
-    has the rest.
+    what a listed function's command reads; the section comment has the rest.
 
     SECTION 8 CARRIES ITS OWN, which is the one thing a floor cannot do: it exercises
     Test-SameColour on a known-equal and a known-unequal pair on every run, so a comparison that
@@ -285,18 +251,18 @@
     Test-SameColour itself failed the pair above.
 
 .PARAMETER SelfTest
-    Run the checks as usual, then prove fifteen things a green run cannot: the shared -SelfTest
+    Run the checks as usual, then prove fourteen things a green run cannot: the shared -SelfTest
     runner the tools submodule holds -- that it numbers halves from the list it was given and
     refuses a half it cannot show ran -- section 6's scripts/ and tools/ half, section 9, in both
     directions, section 10's two assertions, each in both directions, section 12's two scans of the
     lines, each in both directions, section 13 in both directions, section 14 in both directions,
     and section 15's two checks, the first in both directions and the second on a stand-in the
     library keeps no report for, and section 16 in both directions and through a run of this script,
-    and section 17 in both directions, and section 18 in both directions, and section 19 in both
+    and section 18 in both directions, and section 19 in both
     directions, and section 20 in both directions, and section 21 in both directions, and section
     22 in both directions, all on documents planted in a temporary directory. Nothing here plants
     anything in the repository; the runner's cases are built in memory and the planted documents
-    and the scratch repositories of sections 16, 17, 19, 21 and 22 live in the scratch directory
+    and the scratch repositories of sections 16, 19, 21 and 22 live in the scratch directory
     the run removes on its way out.
 
 .PARAMETER PrintKey
@@ -333,20 +299,20 @@ $repoRoot = Split-Path $PSScriptRoot -Parent
 #
 # Step 6 of /pre-pr-review sends a body quoting a run only while a log of that run stands for the
 # head (#884). Its name was a list of what this script reads, kept in the skill by hand, and on
-# #906 it was wrong twice: first the tree alone, then without origin/main, which sections 17 and
-# 19 read. So the script makes the key from the values its own reads use: the head's tree, the
-# Model-Growth machines section 19 accepts, through Get-AcceptedGrowth, which section 19 calls,
-# and $MAIN_AT, origin/main's commit read once by Get-PinnedMain, which the run hands every read
-# of origin/main below, so a fetch during the run moves none of them. A reword that keeps
-# the trailers keeps the key; a file changed, a trailer added or dropped, or a fetch that moves
-# origin/main changes it. The sections read the working tree, and section 11 the index, which
-# are the head's tree only when git status --porcelain prints nothing, so a tree it prints
-# anything for has no key: the run says so, and -PrintKey prints nothing and exits 1. Nor has a
-# shallow clone, which sections 17 and 19 fail, or a tree where a git command the key needs
-# fails, as on an unborn branch; git status is told to inspect submodules whatever their ignore
-# setting says, as the gate runs the shared scripts in vendor/. Nor has a pinned head whose tree
-# is not the live HEAD's, which a checkout since the pin leaves, as git status compares the index
-# with the live HEAD and not the pin.
+# #906 it was wrong twice: first the tree alone, then without origin/main, which section 19 read,
+# and section 17 too until #865. So the script makes the key from the values its own reads use:
+# the head's tree, the Model-Growth machines section 19 accepts, through Get-AcceptedGrowth, which
+# section 19 calls, and $MAIN_AT, origin/main's commit read once by Get-PinnedMain, which the run
+# hands every read of origin/main below, so a fetch during the run moves none of them. A reword that
+# keeps the trailers keeps the key; a file changed, a trailer added or dropped, or a fetch that
+# moves origin/main changes it. The sections read the working tree, and section 11 the index, which
+# are the head's tree only when git status --porcelain prints nothing, so a tree it prints anything
+# for has no key: the run says so, and -PrintKey prints nothing and exits 1. Nor has a shallow
+# clone, which section 19 fails, or a tree where a git command the key needs fails, as on an unborn
+# branch; git status is told to inspect submodules whatever their ignore setting says, as the gate
+# runs the shared scripts in vendor/. Nor has a pinned head whose tree is not the live HEAD's, which
+# a checkout since the pin leaves, as git status compares the index with the live HEAD and not the
+# pin.
 #
 # A plain or -SelfTest run reads this script's git commands, as the every-history-read-is-keyed half
 # does, outside the body of each if ($SelfTest), and fails on each whose verb is not one
@@ -361,24 +327,21 @@ $repoRoot = Split-Path $PSScriptRoot -Parent
 # git status fails, and a clean tree whose pin's tree is not the live HEAD's.
 #
 # WHAT IT CANNOT SEE: what a listed function's command reads, so a `git show HEAD:<path>` added to
-# Get-ModelGrowthRows passes; which objects the clone holds, which section 17's `cat-file` asks of
-# a cited hash, so a fetch that brings a commit main does not reach can change its result under
-# the same key; a file git ignores, which git status does not print, where a section lists a
-# directory, as several do, among them section 3 for a PNG in each code mod, section 6 under docs/
-# and section 19 for each rendered manifest, whose result the key's history reads also feed;
-# a git read outside this script's own text, since the half scans no other file: on 2026-11-22
+# Get-ModelGrowthRows passes; a file git ignores, which git status does not print, where a section
+# lists a directory, as several do, among them section 3 for a PNG in each code mod, section 6 under
+# docs/ and section 19 for each rendered manifest, whose result the key's history reads also feed; a
+# git read outside this script's own text, since the half scans no other file: on 2026-11-22
 # factorio-lib.ps1, which this script dot-sources, read git only through `ls-files -s`, of the
 # index; one whose command is not written as git or git.exe, as a git held in a variable or run
 # through Invoke-Expression, though none here is; a listed verb told to read a commit, as
 # `git ls-files --with-tree=origin/main`, and a verb behind another option that takes an argument,
 # whose argument the half reads as the verb; an edit to a file the index marks skip-worktree or
-# assume-unchanged, which git status does not print; the game, the shared scripts' own reads
-# beyond the tree, and the clock.
+# assume-unchanged, which git status does not print; the game, the shared scripts' own reads beyond
+# the tree, and the clock.
 $MAIN_REF = 'origin/main'
 $KEYED_READS = @{
     'Get-AcceptedGrowth'     = @('log')
     'Get-ModelGrowthRows'    = @('rev-parse', 'show')
-    'Find-UnreachableHashes' = @('rev-parse', 'rev-list', 'cat-file')
     'Get-ReadKey'            = @('rev-parse')
     'Get-PinnedMain'         = @('rev-parse')
     'Get-PinnedHead'         = @('rev-parse')
@@ -404,7 +367,7 @@ function Get-ReadKey {
     param([Parameter(Mandatory)] [string] $Root, [string] $Main = $MAIN_REF, [string] $Head = 'HEAD')
     $dirty = @(git -C $Root status --porcelain --ignore-submodules=none)
     if ($LASTEXITCODE -ne 0 -or $dirty.Count) { return $null }
-    # Sections 17 and 19 fail a shallow clone; it gets no key, so no log is named for one.
+    # Section 19 fails a shallow clone; it gets no key, so no log is named for one.
     if ((git -C $Root rev-parse --is-shallow-repository) -ne 'false') { return $null }
     $mainCommit = git -C $Root rev-parse --verify --quiet "$Main^{commit}" 2>$null
     if ($LASTEXITCODE -ne 0) { return $null }
@@ -472,8 +435,8 @@ function Get-PinnedHead {
     if ($LASTEXITCODE -eq 0 -and $commit) { $commit } else { 'HEAD (unresolved when the run began)' }
 }
 
-# One commit of origin/main for the whole run, read once here: the key and sections 17 and 19 are
-# each handed it, so a fetch during a run cannot give them two mains under one key (#907, the
+# One commit of origin/main for the whole run, read once here: the key and section 19 are each
+# handed it, so a fetch during a run cannot give them two mains under one key (#907, the
 # review panel's finding 2 on #911). The functions' defaults stay $MAIN_REF, as the self-test hands
 # them scratch repositories of their own. HEAD's commit is read once the same way, for the key and
 # section 19, so an amend during the run that changes a Model-Growth trailer cannot give the key one
@@ -780,8 +743,9 @@ foreach ($ps1 in $documented) {
 # or inside one of the three mods, where "scripts/" is a mod's own runtime directory. A path into
 # the tools submodule is checked when it is written from the root, as section 11's comment writes
 # the Markdown check's. A path with a line number after it, "constants.lua:37", is left alone: ADR
-# 0032 has this repository cite its own files by symbol, and section 7 fails one of ours cited by
-# line, so such a path is a predecessor's or a third party's.
+# 0032 has this repository cite its own files by symbol, and the gates workflow's
+# line-cite-check.ps1 fails one of ours cited by line, so such a path is a predecessor's or a third
+# party's.
 #
 # THE RULE FOR WHAT THIS HALF DOES NOT READ: a page that records how things stood is out of its
 # reach, and a page or script that says how things are is in it. The records are docs/adr/, where
@@ -795,7 +759,8 @@ foreach ($ps1 in $documented) {
 # records, because a note they cite is one a reader is sent to now.
 #
 # WHAT IT CANNOT SEE: a script deleted here whose name a mod's scripts/ still holds; a path without
-# an extension; a deleted script of ours cited by line, which section 7 fails; a path cited from a
+# an extension; a deleted script of ours cited by line, which line-cite-check.ps1 fails; a path
+# cited from a
 # record, or from any file outside scripts/ and docs/, CLAUDE.md and the skills among them; and a
 # live sentence placed in a record.
 $DOCS_CITED    = '(?<![\w./-])docs/[\w./-]+\.md'
@@ -867,192 +832,18 @@ if ($scriptsRead.Dangling) {
     $failures.Add("these scripts/ or tools/ paths are cited but do not exist: $shown")
 }
 
-# ----------------------------------------------------------------------------- our own files, by
-# line
+# ----------------------------------------------------------- the files the prose sections read
 #
-# 7. NOTHING IN PROSE MAY CITE ONE OF THIS REPOSITORY'S OWN FILES BY LINE NUMBER (#69, ADR 0032).
+# Sections 9 and 10 read these. Section 7 stood here until #865 and failed prose that cites one
+# of our own files by line number (ADR 0032); the gates workflow's line-cite-check.ps1 holds that
+# now, with section 7's whole-line pattern as its -Foreign and its floors (#863).
 #
-# Not a style rule. A line number is a claim about a file that no gate reads, and it goes wrong
-# silently the moment anyone adds a comment above the thing it points at -- which is the ordinary
-# way this repository changes. Two pull requests running, #256 and #259, each moved control.lua's
-# three get_capacity call sites and each left the research note pointing at the old lines; an audit
-# then found the same rot in twelve other documents, ten of them stale by more than a hundred lines,
-# some pointing at prose that had never been there. The repair was to name the function instead, and
-# a function name is checkable by grep in a way `:488` is not.
-#
-# WHAT IS LEFT ALONE, and why each is outside the rule:
-#   - the predecessor archives and vanilla -- ORIG/, PORT/, _reference/, RealisticFusion*, base/ --
-#     whose files this repo neither owns nor moves, where a line number is the only pointer there
-#     is;
-#   - verbatim game output, which prints `__mod-name__/control.lua:12:` and is a quotation;
-#   - a bare file name that several of our own files share -- `entities.lua`, `d-d.lua` -- because
-#     which one is meant cannot be decided here, and a gate that guesses would cry wolf on the
-#     predecessor citations that fill port-and-original-inspection.md. A citation is ours only when
-#     the path given resolves to exactly ONE tracked file.
-#
-# TWO OF ADR 0032'S THREE SHAPES ARE CHECKED, AND THE THIRD IS NOT (#303):
-#
-#   1. `prototypes/fluids.lua:119` -- a path and a colon. Matched, then subject to the ambiguity
-#      exemption above. ADR 0032 decision item 2 NARROWS that hole from the other side rather than
-#      closing it, and the difference matters: a path anchored at the REPO root resolves to one
-#      tracked file and fires here, while a MOD-relative one still names two and is still exempt.
-#      Five paths are ambiguous that way -- data.lua, prototypes/entities.lua,
-#      prototypes/fluids.lua, prototypes/categories.lua, prototypes/items.lua -- and the specimen on
-#      this very line is one of them, which is why writing it here is safe.
-#
-#      So: zero own-tree citations resolve to one tracked file today, and a pass is therefore the
-#      absence of violations rather than the exemption swallowing thirty of them -- demonstrable
-#      only by planting one, never by reading a green run, which is why #303's pull request plants
-#      one instead of asserting it. But prose still writes the bare mod-relative form more than
-#      twice as often as the repo-relative one, so THAT is the shape the next regression will most
-#      likely take and this check will not see it. Only a citation written the way item 2 asks is
-#      gated.
-#
-#   2. `:155` written bare in backticks -- a continuation inheriting the path named earlier on the
-#      SAME LINE. New in #303. THE BACKTICKS ARE THE DISCRIMINATOR AND ARE REQUIRED: unbackticked,
-#      a colon and a number cannot be told from a page range, a ratio or a timestamp --
-#      dag-layout-algorithms.md carries `11(2):109-125` and three more citations shaped exactly like
-#      it -- and measured on 2026-09-10 over the files this check actually reads, with the same skip
-#      filter, the loose `:\d+` matches around 250 places against this one's two dozen. (A tenfold
-#      larger figure is available by counting tools/endf/*.json too, and would be dishonest here:
-#      those are the datasets the list below excludes by name for exactly this reason.) A gate that
-#      cried wolf on bibliography entries gets switched off, which is the same failure the ambiguity
-#      exemption above already refuses to risk.
-#
-#   3. "lines 196-197, 204, 208, 227, and 576-578" -- running prose, no path and no colon. NOT
-#      ATTEMPTED, and that is a decision rather than an omission. There is no handle here a regex
-#      can trust: a pattern loose enough to catch it fires on every ADR that quotes a predecessor
-#      by line, which is most of port-and-original-inspection.md and predecessor-survey.md. #302
-#      found five such citations of ours by READING, and reading is what will have to find the next
-#      one. Stated in the help block as a gap so a green run does not imply otherwise.
-#
-# WHAT SHAPE 2 STILL MISSES, stated for the same reason:
-#   - a continuation whose path sits on an EARLIER line. Per-line is the whole design -- carrying
-#     state further means guessing where a sentence ended, and a wrong guess attributes a citation
-#     to a file nobody named. connection-category-reassignment.md has four that inherit a
-#     third-party data-final-fixes.lua from the line above, and they are correctly silent, but by
-#     being unattributable rather than by being classified. Reading is the backstop there too.
-#
-#     AND PER-LINE CAN MISATTRIBUTE IN ITS OWN DIRECTION, which is the honest other half: reword one
-#     of those four so any path of ours appears earlier on the same line, and this check fails on a
-#     continuation that was always the third party's. The wrong guess is cheaper in this direction
-#     -- a false failure is argued with, a false pass is not noticed -- but it is not no guess.
-#   - the specimens, and this is the one worth knowing before editing any of the three. ADR 0032,
-#     CLAUDE.md's conventions bullet and this comment each write the banned form out on purpose,
-#     because a rule against a shape cannot be stated without showing the shape. All of them are
-#     silent today either because no path precedes them on their line or because the path they
-#     inherit is one of the ambiguous ones -- which is luck, not a decision. Writing a specimen with
-#     a repo-relative path WILL fail this check. The fix then is to reword the specimen, NOT to
-#     exempt the file: exempting it would hide a genuinely broken citation inside the very document
-#     that bans them, and these three are where a reader is most likely to trust one.
-$tracked = @(& git -C $repoRoot ls-files | Where-Object { $_ })
-
-# This check reads more than $citing does, and has its own list on purpose (#303). ADR 0032 decision
-# item 5 binds our Lua and PowerShell comments as well as docs/, and nothing violated it when that
-# was written, so covering them now costs nothing and gets more expensive later. Every tracked .md,
-# .lua, .ps1, .py and .js -- 201 files on 2026-09-10 against the 123 $citing walks, and built from
-# git ls-files so an untracked generated tree is excluded by never appearing. .json is deliberately
-# out: tools/endf/*.json are cross-section datasets whose every row reads `,{"E":1.001E+06 ...}` and
-# matches a colon-and-digits pattern thousands of times.
-#
-# $citing is NOT widened to match. Section 6 is a different check answering a different question,
-# and coupling the two harder so they can share one list would make widening either one a change to
-# both -- which is exactly the trap this comment would then have to warn about instead.
-#
-# IT NARROWS AS WELL AS WIDENS, and only the widening is obvious. $citing reads EVERY file directly
-# in scripts/; this reads only tracked ones with the five extensions, so
-# scripts/mockup-machines.psd1 and scripts/mod-sets.psd1 leave scope, and so does any file not yet
-# `git add`ed. A new doc is therefore ungated until it is staged. Nothing violates the rule in
-# either place today; the trade is deliberate, because a list built from the index is what keeps the
-# generated trees out.
+# Every tracked .md, .lua, .ps1, .py and .js, built from git ls-files so an untracked generated
+# tree is left out by never appearing, and so a new file is read only once it is staged. .json is
+# deliberately out: tools/endf/*.json are cross-section datasets whose every row reads
+# `,{"E":1.001E+06 ...}`.
+$tracked    = @(& git -C $repoRoot ls-files | Where-Object { $_ })
 $citingCode = @($tracked | Where-Object { $_ -match '\.(?:md|lua|ps1|py|js)$' })
-
-# A path token, with the line number optional so shape 2 can inherit one that carries none.
-$OWN_PATH = '(?<![\w./-])([\w./-]+\.(?:lua|ps1|py|js|json|md))(:\d+(?:-\d+)?)?'
-$OWN_CONT = '`:(\d+(?:-\d+)?)`'
-
-$numbered = [System.Collections.Generic.List[object]]::new()
-$anyCite  = 0
-$anyCont  = 0
-foreach ($rel in $citingCode) {
-    # The list comes from the index and the content from the worktree, so the two can disagree: a
-    # file deleted or renamed but not yet staged is still tracked and no longer there. Get-Content
-    # then throws under the $ErrorActionPreference above, which killed the whole run -- no failure
-    # summary and every later section unrun, on nothing worse than an unstaged `rm`. Skipped rather
-    # than reported: this section checks prose, and worktree integrity is not its question.
-    $full = Join-Path $repoRoot $rel
-    if (-not (Test-Path -LiteralPath $full)) { continue }
-    $n = 0
-    foreach ($line in (Get-Content -LiteralPath $full)) {
-        $n++
-        # Verbatim log output, the predecessor archives and vanilla, per the note above. Whole-line,
-        # which is what keeps a shape-2 continuation inheriting one of those paths silent too.
-        if ($line -match '__|Script @|ORIG/|PORT/|_reference/|RealisticFusion|(?<![\w-])base/') { continue }
-
-        # Shape 1.
-        foreach ($m in [regex]::Matches($line, $OWN_PATH)) {
-            if (-not $m.Groups[2].Success) { continue }
-            $anyCite++
-            $path = $m.Groups[1].Value
-            $hits = @($tracked | Where-Object { $_ -eq $path -or $_.EndsWith('/' + $path) })
-            if ($hits.Count -eq 1) {
-                $numbered.Add([pscustomobject]@{
-                    Shown = "$($m.Value) (in ${rel}:$n)"; From = $rel; Line = $n })
-            }
-        }
-
-        # Shape 2. The last path token before the continuation, on this line, is the one it means.
-        foreach ($m in [regex]::Matches($line, $OWN_CONT)) {
-            $anyCont++
-            $before = [regex]::Matches($line.Substring(0, $m.Index), $OWN_PATH)
-            if (-not $before.Count) { continue }
-            $path = $before[$before.Count - 1].Groups[1].Value
-            $hits = @($tracked | Where-Object { $_ -eq $path -or $_.EndsWith('/' + $path) })
-            if ($hits.Count -eq 1) {
-                $numbered.Add([pscustomobject]@{
-                    Shown = "$($m.Value) inheriting $path (in ${rel}:$n)"; From = $rel; Line = $n })
-            }
-        }
-    }
-}
-
-# A floor per shape, for the same reason section 5 and section 6 carry one: both pass by finding
-# nothing, so a regex that stopped matching would print green while checking nothing at all.
-#
-# Shape 1's floor is unchanged at ten, and #303 confirmed it still bites rather than lowering it:
-# #302 removed forty-six own-tree citations and over ninety path:line matches remain, because the
-# predecessor and vanilla ones this check deliberately walks past are counted here too. That is
-# the point -- the floor measures whether the PATTERN still works, not whether the repo still
-# offends, so it survives the corpus being cleaned.
-#
-# EVERY COUNT IN THIS SECTION INCLUDES THE SPECIMENS IN ITS OWN COMMENTS, which is why none of them
-# is written exactly. Two drafts quoted precise figures -- 89 and 21, then 91 and 24 -- and each was
-# falsified by the prose that quoted it, because adding a sentence about a specimen adds a specimen.
-# Round numbers are not vagueness here, they are the only stable way to state this. Re-measure
-# before changing a floor; do not trust a figure in a comment the figure counts.
-$checks++
-if ($anyCite -lt 10) {
-    $failures.Add("only $anyCite path:line citation(s) found across $($citingCode.Count) files, " +
-        'which means the pattern above stopped matching rather than that the repo stopped citing')
-}
-
-# Shape 2's floor, at eight against the two dozen found on 2026-09-10. It cannot be a floor on
-# continuations judged OURS, because that number is zero and is meant to be -- every one in the tree
-# is either unattributable or inherits an ambiguous path. So it counts the shape being FOUND, which
-# is what proves the pattern still matches.
-$checks++
-if ($anyCont -lt 8) {
-    $failures.Add("only $anyCont bare-continuation citation(s) found across " +
-        "$($citingCode.Count) files, which means the shape-2 pattern above stopped matching " +
-        'rather than that the repo stopped writing them')
-}
-
-$checks++
-if ($numbered.Count) {
-    $shown = (($numbered | Sort-Object From, Line | ForEach-Object { $_.Shown }) -join '; ')
-    $failures.Add('these cite one of our own files by line number, which goes stale silently -- ' +
-        "name the function, field, constant or prototype instead (ADR 0032): $shown")
-}
 
 # ------------------------------------------------------------------- the accents that are a fluid's
 #
@@ -1226,7 +1017,8 @@ if ($inScope -lt 2) {
 # ----------------------------------------------------------------- our own halves, by name
 # 9. NOTHING IN PROSE MAY CITE A -SelfTest HALF BY ORDINAL (#411, #416).
 #
-# The same shape as section 7 and the same failure: a claim about code that no other gate reads,
+# The same shape as a line-number citation (ADR 0032) and the same failure: a claim about code
+# that no other gate reads,
 # which goes wrong silently the moment the code changes in its ordinary way. A half inserted above
 # another renumbers every half after it, and a sentence naming one by position then points at a
 # different half and still reads as true. It is not hypothetical -- CLAUDE.md named two of
@@ -1242,14 +1034,14 @@ if ($inScope -lt 2) {
 # expects. That is code
 # doing its job, and a gate that failed them would be asking prose rules of a string literal.
 #
-# WHAT IT CANNOT SEE, stated here rather than left to be discovered, exactly as section 7 states its
-# own gaps:
+# WHAT IT CANNOT SEE, stated here rather than left to be discovered:
 #   - a citation in a TRAILING comment, after code on the same line. Only a line whose first
 #     non-blank text opens a comment is read, because deciding whether a `#` sits inside a string
 #     needs a parser and a wrong guess reports a citation nobody wrote.
 #   - every way English can point at a half without the word: an ordinal on its own, "the one
 #     before the stall detector", "the last of them". There is no handle in those a regex can
-#     trust, which is the same decision section 7 records for its third shape.
+#     trust, which is the same decision #303 made for ADR 0032's third shape, a line number
+#     written out in running prose.
 #   - a half named in a file this check does not read -- anything outside the tracked .md, .lua,
 #     .ps1, .py and .js list, and anything not yet `git add`ed.
 #   - a citation inside a FENCED block in markdown, which is where a pasted run lives. Quoted output
@@ -1261,7 +1053,7 @@ if ($inScope -lt 2) {
 # self-test named with the ordinal-over-total an unconverted gate's comments used to carry.
 #
 # THE SPECIMENS ARE WRITTEN AS DESCRIPTIONS RATHER THAN AS EXAMPLES, which is the opposite of what
-# section 7 does and for the same reason section 7 explains: a rule against a shape wants to show
+# ADR 0032 and CLAUDE.md do for a line number: a rule against a shape wants to show
 # the shape, but this one would then fail on its own comment. Exempting this file would hide a
 # genuine citation inside the document that bans them, so the prose here spells none of them out and
 # the regexes are the specimens.
@@ -1965,7 +1757,7 @@ if (-not (Test-Path -LiteralPath $rootClaude)) {
 # `Model-Growth: <machine>` in the body of any commit origin/main..HEAD holds, the machine as its
 # manifest names it. That puts the reason in the reviewed history beside the change, and needs no
 # file in the model directory, where section 18 refuses anything a model is not made of. A shallow
-# clone, or one with no origin/main, fails the section, as it fails section 17.
+# clone, or one with no origin/main, fails the section.
 #
 # WHAT IT CANNOT SEE: a model that grows and is not rendered again, since the figures are the
 # render's; growth under double, however often repeated across branches; and a machine whose
@@ -2097,86 +1889,6 @@ $modelFiles = @(git -C $repoRoot ls-files --cached --others --exclude-standard -
 if ($LASTEXITCODE -ne 0) { $failures.Add('section 18 could not list the files under models/.') }
 foreach ($why in Find-UnprovenModelFiles -Root $repoRoot -Files $modelFiles) { $failures.Add($why) }
 
-# ----------------------------------------------------------------- commits cited, on main
-# 17. A COMMIT CITED IN LIVE PROSE IS ONE origin/main REACHES (#817).
-#
-# It stands above section 16 because that one has to read the tree after every other section.
-# On #815 a skill cited the pre-reword copy of #811's first commit: the rebase merge put the
-# reworded one on main, the copy is reachable from no ref, `git gc` can lose it, and a reader who
-# follows it finds nothing. Only a reviewer running `git branch -a --contains` caught it.
-# vendor/grado-factorio-tools/scripts/pr-body-check.ps1 refuses the same in a pull request's body,
-# and this asks git the same question of the tree: each word of 7 to 40 hexadecimal characters in
-# the prose section 9 reads, outside the pages $RECORDS names, that names a commit here and is not
-# an ancestor of origin/main fails with its file, line and word. A record may name such a commit on
-# purpose (Truls, 2026-10-27, on #817), so section 6's list is this section's too.
-#
-# A SHALLOW CLONE, OR ONE WITH NO origin/main, FAILS THE SECTION rather than passing it, as the body
-# check refuses one: there an ancestor cannot be told from a commit whose history was cut off. The
-# gates workflow's pwsh job checks out with fetch-depth 0.
-#
-# WHAT IT CANNOT SEE: a word that names no commit in this clone, which passes, and that is how a
-# fresh clone sees the pre-reword copy of a commit, since no ref brought it, so the workflow is
-# blind to the case #815 had and a clone that made the commit is not; a prefix two objects share; a
-# hash of 6 characters or fewer; origin/main as this clone last fetched it, so a commit that reached
-# main since is reported; whether a commit on main is the one the prose means; a hash in a record,
-# in a fenced block, in a trailing comment, or in a file section 9 does not read.
-$HASH_WORD = '(?<![0-9A-Za-z_])[0-9a-fA-F]{7,40}(?![0-9A-Za-z_])'
-
-function Find-UnreachableHashes {
-    <#  Every word shaped like a commit hash in the prose of these files, outside the records, that
-        names a commit of the repository at $Root which $Main does not reach.
-
-        Returns how many words were read and the ones that fail, each with its file, line and
-        word. Throws where the answer cannot be had: a shallow clone, or no $Main.  #>
-    param([Parameter(Mandatory)] [AllowEmptyCollection()] [string[]] $Files, [Parameter(Mandatory)] [string] $Root,
-          [string] $Main = $MAIN_REF)
-
-    if ((git -C $Root rev-parse --is-shallow-repository) -ne 'false') {
-        throw "$Root is a shallow clone, so a commit on $Main cannot be told from one whose history was cut off. Fetch the whole history (git fetch --unshallow)."
-    }
-    $null = git -C $Root rev-parse --verify --quiet "$Main^{commit}" 2>$null
-    if ($LASTEXITCODE -ne 0) { throw "git cannot resolve $Main in $Root, so no cited commit can be checked against it. Fetch it." }
-
-    $words = [System.Collections.Generic.List[object]]::new()
-    foreach ($rel in $Files) {
-        if ($rel -match $RECORDS) { continue }
-        $full = Join-Path $Root $rel
-        if (-not (Test-Path -LiteralPath $full)) { continue }   # tracked, deleted, not yet staged
-        foreach ($prose in (Get-ProseLines -Path $full -Extension ([IO.Path]::GetExtension($full)))) {
-            foreach ($m in [regex]::Matches($prose.Text, $HASH_WORD)) {
-                $words.Add([pscustomobject]@{ File = $rel; Line = $prose.Line; Hash = $m.Value })
-            }
-        }
-    }
-
-    # Two processes, not two per word: cat-file names each word's commit, or says it is missing
-    # or ambiguous, and rev-list lists every commit main reaches.
-    $unique = @($words | ForEach-Object Hash | Sort-Object -Unique)
-    $named  = @{}
-    if ($unique) {
-        $answers = @($unique | ForEach-Object { "$_^{commit}" } | git -C $Root cat-file --batch-check)
-        for ($i = 0; $i -lt $unique.Count; $i++) {
-            if ($answers[$i] -match '^([0-9a-f]{40}) commit ') { $named[$unique[$i]] = $Matches[1] }
-        }
-    }
-    $reached = [System.Collections.Generic.HashSet[string]]::new([string[]] @(git -C $Root rev-list $Main))
-    if ($LASTEXITCODE -ne 0) { throw "git could not list the commits $Main reaches in $Root." }
-
-    return @{
-        Words       = $words.Count
-        Unreachable = @($words | Where-Object { $named.ContainsKey($_.Hash) -and -not $reached.Contains($named[$_.Hash]) })
-    }
-}
-
-$checks++
-try {
-    $hashesRead = Find-UnreachableHashes -Files $citingCode -Root $repoRoot -Main $MAIN_AT
-    foreach ($cite in $hashesRead.Unreachable) {
-        $failures.Add(("$($cite.File), line $($cite.Line), cites commit $($cite.Hash), which no ref on origin/main " +
-            'reaches, so a rebase or `git gc` can take it away. Cite the commit main holds, or the pull request.'))
-    }
-} catch { $failures.Add("section 17 could not check the commits cited in prose: $($_.Exception.Message)") }
-
 # ----------------------------------------------------------------- the tree it read stood still
 # 16. NO TRACKED FILE CHANGED WHILE THE SECTIONS READ (#812).
 #
@@ -2234,23 +1946,6 @@ if ($SelfTest) {
             ($Halves | ForEach-Object { '    @{ Name = ' + "'$_'" + '; Body = { ''ok'' } }' })
             ')'
         ) | Set-Content -LiteralPath $Path -Encoding utf8
-    }
-
-    # Section 17's repository: two commits on main, which origin/main points at, so a clone of
-    # depth 1 is shallow, and one on a branch main never reached, as a reworded commit is not.
-    function New-HashFixture([string] $Parent) {
-        $root = Join-Path $Parent ('hashes-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
-        New-Item -ItemType Directory -Path "$root/docs" -Force | Out-Null
-        git -C $root init -q -b main
-        $commit = { param([string] $m) git -C $root -c user.name=t -c user.email=t@t commit -q --allow-empty -m $m; git -C $root rev-parse HEAD }
-        $null = & $commit 'the first on main'
-        $on   = & $commit 'the second on main'
-        git -C $root update-ref refs/remotes/origin/main $on
-        git -C $root switch -q -c side
-        $off  = & $commit 'on a branch main never reached'
-        git -C $root switch -q main
-        if ($LASTEXITCODE -ne 0) { throw "could not make section 17's fixture repository in $root" }
-        @{ Root = $root; On = $on; Off = $off }
     }
 
     # Section 19's repository: a manifest per machine committed on main, which origin/main points
@@ -2921,58 +2616,6 @@ if ($SelfTest) {
                 if (-not $clean) { throw 'a clean repository with a submodule had no key.' }
                 foreach ($k in $none.Keys) { if ($null -ne $none[$k]) { throw "$k had the key '$($none[$k])'." } }
                 'the key stays on a second reading and on rewords that keep the trailers, moves with a trailer, origin/main and a file, and a tree with an edit, a shallow clone, an unborn branch, an edit in a submodule set to ignore=all, a clone whose git status fails and a pin on another tree than the live HEAD have none.'
-            } }
-
-            @{ Name = 'unreachable-hash-caught'; Body = {
-                # Section 17 passes by finding nothing. A scratch repository has a commit on its
-                # origin/main and one on a branch main never reached; a live page cites both, a hex
-                # word that names no commit, and the branch's commit again inside a fence. Only the
-                # branch's commit in prose may be reported, with its line.
-                $repo = New-HashFixture -Parent $planted
-                $off  = $repo.Off.Substring(0, 7)
-                $page = 'docs' + '/live.md'   # built, because this file is one section 6 reads
-                @(
-                    "On main at $($repo.On.Substring(0, 9)), and the colour deadbeefcafe is not a commit."
-                    "Its first commit was $off, reworded since."
-                    '```'
-                    "HEAD $off"
-                    '```'
-                ) | Set-Content -LiteralPath "$($repo.Root)/$page" -Encoding utf8
-                $read = Find-UnreachableHashes -Files @($page) -Root $repo.Root
-                $rows = @($read.Unreachable | ForEach-Object { "$($_.File):$($_.Line):$($_.Hash)" })
-                if (($rows -join '; ') -cne "${page}:2:$off" -or $read.Words -ne 3) {
-                    throw ("a page citing a commit on main, a hex word naming no commit, and a commit main never " +
-                           "reached, once in prose and once in a fence, read $($read.Words) word(s) and reported: " +
-                           "'$($rows -join '; ')'. Wanted three words read and ${page}:2:$off alone.")
-                }
-                'a commit no ref on origin/main reaches is caught with its file and line; one on main, a hex word naming no commit and a fenced run are left alone.'
-            } }
-
-            @{ Name = 'record-hash-not-read'; Body = {
-                # The other direction: the same unreachable commit in a page $RECORDS matches is not
-                # read, and a repository with no origin/main, or a shallow one, fails rather than
-                # passes for having nothing to check against.
-                $repo = New-HashFixture -Parent $planted
-                $d = 'docs/agents'
-                New-Item -ItemType Directory -Force -Path "$($repo.Root)/$d" | Out-Null
-                "Its first commit was $($repo.Off.Substring(0, 7))." |
-                    Set-Content -LiteralPath "$($repo.Root)/$d/review-figures.md" -Encoding utf8
-                $read = Find-UnreachableHashes -Files @("$d/review-figures.md") -Root $repo.Root
-                if ($read.Words -or $read.Unreachable) {
-                    throw "a record citing a commit main never reached was read: $($read.Words) word(s), '$($read.Unreachable.Hash -join ', ')'."
-                }
-                $noMain = try { $null = Find-UnreachableHashes -Files @() -Root $repo.Root -Main 'origin/nowhere'; 'ran' } catch { 'refused' }
-                $shallow = Join-Path $planted 'shallow'
-                git clone --quiet --depth 1 "file:///$($repo.Root -replace '\\', '/')" $shallow 2>&1 | Out-Null
-                # A clone that failed would be refused too, for printing nothing, and prove nothing.
-                if ((git -C $shallow rev-parse --is-shallow-repository 2>$null) -ne 'true') {
-                    throw "git could not make the shallow fixture in $shallow."
-                }
-                $atShallow = try { $null = Find-UnreachableHashes -Files @() -Root $shallow -Main 'HEAD'; 'ran' } catch { 'refused' }
-                if ($noMain -ne 'refused' -or $atShallow -ne 'refused') {
-                    throw "with no origin/main the section $noMain, and in a shallow clone it $atShallow; both must refuse."
-                }
-                'a record citing a commit main never reached is not read, and a missing origin/main or a shallow clone is refused.'
             } }
 
             @{ Name = 'model-growth-caught'; Body = {

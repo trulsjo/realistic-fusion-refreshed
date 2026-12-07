@@ -73,12 +73,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # The runner's own Python: the four import nothing that has to be installed, and
+      # The runner's own Python: the three import nothing that has to be installed, and
       # review-coverage's builds a repository with the runner's git.
       - name: tools/*.py --self-test
         run: |
           failed=0
-          for tool in refuse-hanging-bash review-usage rewrap review-coverage; do
+          for tool in review-usage rewrap review-coverage; do
             echo "::group::$tool"
             python3 "tools/$tool.py" --self-test || { failed=1; echo "::error::$tool failed"; }
             echo "::endgroup::"
@@ -98,7 +98,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: true
-          fetch-depth: 0   # commit-check walks a range, and ship-check section 17 refuses a shallow clone
+          # commit-check walks a range; ship-check section 19 and cited-commit-check refuse a
+          # shallow clone.
+          fetch-depth: 0
       - name: ship-check.ps1
         shell: pwsh
         run: ./scripts/ship-check.ps1
@@ -133,13 +135,14 @@ jobs:
         if: ${{ !cancelled() }}
         shell: pwsh
         run: ./.githooks/dated-line.ps1 -SelfTest
-      # Three whole-tree checks from vendor/ that hold what ship-check.ps1 sections 7 and 17 hold,
-      # and section 12 for seven of its eight files, with this repository's own as their
-      # parameters (#863), so that #865 can delete sections 7 and 17. Section 12 alone still holds
-      # the eighth file, below. No hook runs the first two: a commit is never on origin/main
-      # before it is pushed, and the citation check reads the whole tree. The pages the commits
-      # check exempts are $RECORDS in ship-check.ps1; the citation check's -Foreign is section 7's
-      # whole-line pattern, and its floors section 7's.
+      # Three whole-tree checks from vendor/, with this repository's own as their parameters
+      # (#863). The first two are the only place line-number citations and cited commits are
+      # checked, since #865 deleted ship-check.ps1's sections 7 and 17; the third holds seven of
+      # the eight files section 12 holds, and section 12 alone still holds the eighth. No hook runs
+      # the first two: a commit is never on origin/main before it is pushed, and the citation
+      # check reads the whole tree. The pages the commits check exempts are $RECORDS in
+      # ship-check.ps1; the citation check's -Foreign is the whole-line pattern section 7 had, and
+      # its floors section 7's.
       - name: line-cite-check.ps1
         if: ${{ !cancelled() }}
         shell: pwsh

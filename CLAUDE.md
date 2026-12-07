@@ -40,9 +40,8 @@ about whether a change is safe. What each proves, in a line:
 - **Each `scripts/check-*.ps1`** creates a real map and asserts against it.
 - **`scripts/ship-check.ps1`** runs no game. It checks the claims the mods make about themselves:
   the two statements ADR 0003 and ADR 0006 oblige them to make, the credits, the licence files and
-  the assets dependency floor (ADR 0023). It also checks prose, part of which the workflow's three
-  shared checks also hold (#863): that a script
-  with a `.SYNOPSIS` answers `Get-Help`, the two citation rules under Conventions, the rows of a
+  the assets dependency floor (ADR 0023). It also checks prose: that a script
+  with a `.SYNOPSIS` answers `Get-Help`, the second citation rule under Conventions, the rows of a
   research note's `## Current figures` table, what the shared Markdown check reads in every
   tracked `.md` as staged (#658), the width of the files `docs/agents/code-review.md` names as
   wrapped, that a gate's `-SelfTest` help that names any of its halves names all of them
@@ -51,8 +50,7 @@ about whether a change is safe. What each proves, in a line:
   `scripts/factorio-lib.ps1`, and that a stand-in rig's run leaves its report in
   `.rig-reports/` (#794). It also fails a run during which a tracked file or the index changed,
   naming each path; one started beside a file git neither tracks nor ignores, naming it, where an
-  edit not yet committed passes (#896); a commit hash cited in prose outside the record pages that
-  `origin/main` does not reach, naming its file and line; a file in a model directory that is not
+  edit not yet committed passes (#896); a file in a model directory that is not
   one a model is made of, a mesh included, and a texture without a CC0 record in `textures.json`
   that matches its bytes (ADR 0043); a rendered model whose vertex count or `.blend` size more than
   doubles against `origin/main`'s manifest, unless a commit on the branch carries a `Model-Growth:`
@@ -94,9 +92,7 @@ anything that ships.
 `pwsh -File vendor/grado-factorio-tools/scripts/dev-launch.ps1 realistic-fusion-refreshed-assets
 realistic-fusion-refreshed-core realistic-fusion-refreshed`, with `-With space-age` for that load
 and `-Clean` to remove its mod directory. It junctions the three mods into a mod directory of its
-own, so an edit and a restart is the loop; its header says what it refuses and why. This
-repository's own `scripts/dev-launch.ps1` stays until #865 deletes it; hand play uses the shared
-one.
+own, so an edit and a restart is the loop; its header says what it refuses and why.
 
 **Before building the zips or anything that ships: read
 [`docs/agents/shipping.md`](docs/agents/shipping.md)**, which has the commands for the packer and
@@ -113,7 +109,7 @@ comment-line check, the four AST lints, the line-citation and cited-commit check
 in, so run it from the repository root.
 
 **`scripts/run-gates.ps1` runs them all in one step** (#567): the Lua suites, the `--self-test` of
-six scripts under `tools/` that are not gates and that nothing else checks, two of which need
+five scripts under `tools/` that are not gates and that nothing else checks, two of which need
 Blender or Pillow (#850, #853),
 `models/test_rf_blender.py` (#810), `ship-check.ps1`, the default `load-check.ps1` and every
 `scripts/check-*.ps1` it finds, one at a time, one line per gate, exiting non-zero and naming each
@@ -141,12 +137,12 @@ the only file under `.github/`, and it runs on a pull request and on a push to `
 commits that event brought, a step failing any `.githooks/` file not committed as mode 100755
 (#862), each session hook's `-SelfTest` against `.claude/settings.json` (#861), the `-SelfTest`
 of the `commit-msg` hook's `dated-line.ps1` (#913), three
-whole-tree checks from the tools submodule that hold what `ship-check.ps1` sections 7 and 17
-hold, and section 12 for seven of its eight files (#863) -- no line-number citation of our own
-code, no cited commit `origin/main` does not reach outside the record pages, and seven wrapped
-files' width -- and the `--self-test` of the
-four of those scripts under `tools/` that need nothing installed into Python,
-`refuse-hanging-bash.py`, `review-usage.py`, `rewrap.py` and `review-coverage.py`, and
+whole-tree checks from the tools submodule (#863) -- no line-number citation of our own code and
+no cited commit `origin/main` does not reach outside the record pages, which nothing else checks
+now that #865 deleted `ship-check.ps1` sections 7 and 17, and seven of the eight wrapped files'
+width, which section 12 holds for all eight -- and the `--self-test` of the
+three of those scripts under `tools/` that need nothing installed into Python,
+`review-usage.py`, `rewrap.py` and `review-coverage.py`, and
 `models/test_rf_blender.py`. **It
 can also be started by hand on any branch** with `gh workflow run gates.yml --ref <branch>` (#813),
 which runs what a push to `main` runs less the commit check. **It
@@ -235,15 +231,17 @@ material. Two rules are kept here because they rule material out outright:
   is in [`writing-agent-docs.md`](vendor/grado-factorio-tools/docs/writing-agent-docs.md)
   (on
   [GitHub](https://github.com/trulsjo/grado-factorio-tools/blob/main/docs/writing-agent-docs.md),
-  whose `main` may be ahead of the pin) (#864). `scripts/ship-check.ps1` gates, and in the workflow
-  the shared `line-cite-check.ps1` with this repository's exemptions, **two** of the three shapes
+  whose `main` may be ahead of the pin) (#864). The workflow's shared `line-cite-check.ps1`, with
+  this repository's exemptions, gates **two** of the three shapes
   this takes — a path with a line number on it, and a backticked `:155` continuation inheriting a
   path named earlier on the same line — across every tracked `.md`, `.lua`, `.ps1`, `.py` and
-  `.js`. Both stay blind to "lines 196-197" written out in prose, to a
+  `.js`. It stays blind to "lines 196-197" written out in prose, to a
   continuation whose path is on an earlier line, and to one written without backticks; and a
   **mod**-relative path like `prototypes/entities.lua:119` still names two files, so only a citation
-  anchored at the repo root is actually gated. See `docs/adr/0032-prose-cites-code-by-symbol.md`,
-  section 7 of `ship-check.ps1` and `line-cite-check.ps1`'s header.
+  anchored at the repo root is actually gated. No hook or gate here runs it, so such a citation is
+  first caught on the pull request, and the workflow blocks no merge. See
+  `docs/adr/0032-prose-cites-code-by-symbol.md` and `line-cite-check.ps1`'s header; the workflow's
+  step holds the command.
 - **Cite a `-SelfTest` half by its name, never by its position** (#411, #416). A gate declares its
   halves by name where they run and `Invoke-SelfTestHalves` numbers them as it goes, so inserting
   one moves the number printed for every half after it while the names stay put — and a sentence
