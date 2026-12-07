@@ -28,7 +28,10 @@ Before the first round `git worktree list` held only the main checkout and no `w
 branch existed. The session's `claude.exe` was pid 697504, by the shell's chain of parent
 processes: `pwsh` 233488, `cmd` 381708, `claude.exe` 697504. After each round, once every agent's
 completion notice had arrived, `git worktree list --porcelain`, `.claude/worktrees/`,
-`.git/worktrees/` and `git branch --list "worktree-agent-*"` were read from the main checkout.
+`.git/worktrees/` and `git branch --list "worktree-agent-*"` were read from the main checkout. In
+rounds 1b, 2a and 2b `git worktree list --porcelain` was also read from the main checkout between
+notices, and no command was run inside a worktree. What round 1a ran between notices is under
+Results.
 
 ## Results
 
@@ -69,8 +72,8 @@ still listed, which were two of the five, and then an `ls` loop that matched non
 Those two, `agent-a0d3e640e88d31041` and `agent-ab667292f761216fb`, were then left as a directory
 holding only a `.git` file, `gitdir: ../../../.git/worktrees/agent-<id>`, which named an entry that
 no longer existed. Their branches were also left, with no commit beyond `origin/main`. `git worktree
-list` no longer listed them, so no lock line was left either. In 1b, 2a and 2b the session read no
-worktree until every notice was in, and nothing was left behind.
+list` no longer listed them, so no lock line was left either. In 1b, 2a and 2b the session ran no
+command inside a worktree, and nothing was left behind.
 
 ## Cleanup
 
@@ -116,8 +119,8 @@ These suggestions are not decisions. Step 2 is not changed here.
   intermittent, so this does not rule the count out as one condition among others.
 - **The probe did not reproduce the conditions of a real pass.** A reviewer checks out the pull
   request's head and reads the change, on the two passes above for 45 to 153 seconds. A probe
-  agent did neither, and ran for 15 to 30 seconds. The refusal may depend on one of those, and this
-  probe cannot say which.
+  agent did neither, and by their completion notices ran for 15 to 30 seconds. The refusal may
+  depend on one of those, and this probe cannot say which.
 - **One thing the probe did see is close to two refusals.** #901's said that "the protected
   checkout C:/src/factorio/realistic-fusion-refreshed has git metadata that could not be
   resolved", and to "remove the corrupt .git entry"; #916's row says the two refused worktrees
