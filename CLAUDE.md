@@ -293,8 +293,10 @@ mechanics:
   line to `docs/agents/state-detail.md`, as the State section requires, carries it, its value
   opening with `none` and saying why, as `Dated-Line: none, it renames a variable`. It is written
   among the trailers, and the hook reads it on any line of the message, so a last paragraph that
-  also holds `Closes #N`, which git does not read as trailers, still carries it. The `commit-msg`
-  hook refuses such a commit without it, and says when it honoured one.
+  also holds `Refs #N`, which git does not read as trailers, still carries it. The `commit-msg`
+  hook refuses such a commit without it, and says when it honoured one. A message cites its
+  ticket with `Refs #N` and never a closing keyword, which the shared check refuses from the
+  tools pin `a5a905c` on: a pull request's body closes the ticket.
 
 Example:
 
