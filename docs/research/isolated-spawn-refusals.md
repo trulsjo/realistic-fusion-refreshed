@@ -7,13 +7,14 @@ herdr (`HERDR_ENV` unset). **A claim here was measured by this session, or read 
 
 ## The question
 
-The plugin pass spawns five reviewers with `isolation: "worktree"`, and on most passes since #870
-one or more of those spawns was refused, with "its git identity could not be verified". The refused
-place has moved: the fifth on #876, #881, #887 and #889, the second, fourth and fifth on #870, the
-first and fifth on #916, the third on #901. Other passes spawned five in one message and had none
-refused: #890, #894, #906 and #911, by their rows in `docs/agents/review-figures.md`. The ticket holds both refusal texts and the lock lines that followed them. The
-question here is whether the count of spawns in one message, or their arrangement over messages,
-makes the tool refuse.
+The plugin pass spawns five reviewers with `isolation: "worktree"`. By the passes' rows in
+`docs/agents/review-figures.md`, on most passes since #870 one or more of those spawns was refused,
+and the refused place has moved: the fifth on #876, #881, #887 and #889, the second, fourth and
+fifth on #870, the first and fifth on #916, the third on #901. By the same rows, other passes
+spawned five in one message and had none refused: #890, #894, #906 and #911. #882's body holds
+the refusal on #881's pass, "its git identity could not be verified", and the lock line that
+followed it; its comment on #901's pass holds that pass's. The question here is whether the count of spawns in one message, or
+their arrangement over messages, makes the tool refuse.
 
 ## Method
 
@@ -58,7 +59,8 @@ locked claude agent agent-a0d3e640e88d31041 (pid 697504)
 ```
 
 The other four were the same but for the id. That is the shape of the lock lines #881's and #901's
-passes left on refused worktrees, with the session's own pid.
+passes left on refused worktrees, as #882's body and its comment on #901's pass quote them, with
+the session's own pid.
 
 **A probe agent's worktree, clean and never checked out, was taken down by the harness when the
 agent finished**: the directory, its entry under `.git/worktrees/` and its branch. In rounds 1b, 2a
@@ -121,17 +123,18 @@ These suggestions are not decisions. Step 2 is not changed here.
   request's head and reads the change, on the two passes above for 45 to 153 seconds. A probe
   agent did neither, and by their completion notices ran for 15 to 30 seconds. The refusal may
   depend on one of those, and this probe cannot say which.
-- **One thing the probe did see is close to two refusals.** #901's said that "the protected
-  checkout C:/src/factorio/realistic-fusion-refreshed has git metadata that could not be
-  resolved", and to "remove the corrupt .git entry"; #916's row says the two refused worktrees
-  held no checkout. Round 1a left a `.git` file naming metadata that was gone, in the two worktrees
-  the session had read while the harness was removing them: in agent worktrees, not in the
-  protected checkout #901's names. *Inferred* from that likeness, and not tested: a git command
-  run in a reviewer's worktree while the harness tears it down can leave what a later isolation
-  check refuses. If so, step 2 would avoid
-  running anything in a reviewer's worktree until its completion notice has arrived.
+- **One thing the probe did see is close to two refusals.** #901's said, as #882's comment on
+  that pass quotes it, that "the protected checkout C:/src/factorio/realistic-fusion-refreshed has
+  git metadata that could not be resolved", and to "remove the corrupt .git entry"; #916's row
+  says the two refused worktrees held no checkout. Round 1a left a `.git` file naming metadata
+  that was gone, in the two worktrees the session had read while the harness was removing them:
+  in agent worktrees, not in the protected checkout #901's names. *Inferred* from that likeness,
+  and not tested: a git command run in a reviewer's worktree while the harness tears it down can
+  leave what a later isolation check refuses. If so, step 2 would avoid running anything in a
+  reviewer's worktree until its completion notice has arrived.
 - **The worktree starts at `origin/main`, not at the branch the session is on.** On #901 the
-  refused worktree sat at `main`'s head, and so did all twenty here. `docs/agents/plugin-pass.md`
+  refused worktree sat at `main`'s head, by #882's comment on that pass, and so did all twenty
+  here. `docs/agents/plugin-pass.md`
   already allows for it: a reviewer's brief gives the pull request's head, and its first command
   is `git checkout --detach` to it. This probe bears that out, and asks nothing new of step 2.
 
