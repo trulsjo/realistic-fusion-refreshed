@@ -1164,6 +1164,39 @@ function Get-RunReportName {
     return $name.Substring(0, [Math]::Min(150, $name.Length)) + '.txt'
 }
 
+function Get-ModFloor {
+    <# The version Power's info.json names after `base >=`, as major.minor.patch, or $null where
+       the text is missing, does not parse or names no such floor. ADR 0041 defines that floor as
+       the build the mods are tested on, so it is the one version the repository targets (#873). #>
+    param([AllowNull()] [AllowEmptyString()] [string] $InfoJsonText)
+    if (-not $InfoJsonText) { return $null }
+    $info = try { $InfoJsonText | ConvertFrom-Json } catch { return $null }
+    foreach ($dep in @($info.dependencies)) {
+        if ("$dep" -match '^\s*base\s*>=\s*(\d+\.\d+\.\d+)\s*$') { return $Matches[1] }
+    }
+    $null
+}
+
+function Get-FloorLine {
+    <# The line a run's report holds on the game against the mods' floor (#873): $null where the
+       game's major.minor.patch is the floor, a warning naming both where it is not, and what was
+       missing where either was not read. It warns and never fails: a newer game is no defect,
+       and a run on one still runs. $VersionLine is the first line `Factorio.exe --version`
+       printed, or the "not read: ..." Start-RunReport writes in its place. #>
+    param([AllowNull()] [AllowEmptyString()] [string] $VersionLine,
+          [AllowNull()] [AllowEmptyString()] [string] $Floor)
+    $label = '  floor       '
+    if ($VersionLine -notmatch '^Version:\s*(\d+\.\d+\.\d+)') {
+        return "${label}not compared: this run read no game version."
+    }
+    $game = $Matches[1]
+    if (-not $Floor) {
+        return "${label}not compared: no base >= version was read from realistic-fusion-refreshed/info.json."
+    }
+    if ($game -ceq $Floor) { return $null }
+    "${label}WARNING: this game is $game, and the mods' floor is $Floor, the build they are tested on (ADR 0041)."
+}
+
 function Start-RunReport {
     <# Keeps what a probe prints in .probe-reports/ at the repository's root (#589), and what a rig
        prints in .rig-reports/ (#794), so a figure in a research note can be checked against the run
@@ -1178,10 +1211,16 @@ function Start-RunReport {
        line, the date and the game's version, to match the sentence in a note that names them. Both
        directories are git-ignored and inside no mod, so nothing of them reaches a zip.
 
-       WHAT IT HOLDS THAT THE SCRIPT DID NOT PRINT. The five lines this function writes, which go
-       to the console as well. And PowerShell's own: four lines at the head of a transcript, four
-       at its foot, `PS>$global:?` and its answer before the foot of a run that finished, and a
-       `PS>TerminatingError()` line above the error of one that threw.
+       THE GAME AGAINST THE FLOOR (#873). Under the game's version it writes Get-FloorLine's line:
+       nothing where the version is Power's `base >=` floor, a warning naming both where it is not,
+       and what was missing where the game or the floor was not read. Steam moved this machine to
+       2.1.24 while the repository named 2.1.23, and nothing said so; a run that is not on the
+       floor now says so, and still runs.
+
+       WHAT IT HOLDS THAT THE SCRIPT DID NOT PRINT. The five or six lines this function writes,
+       which go to the console as well. And PowerShell's own: four lines at the head of a
+       transcript, four at its foot, `PS>$global:?` and its answer before the foot of a run that
+       finished, and a `PS>TerminatingError()` line above the error of one that threw.
 
        IT IS CALLED AT THE FOOT OF THIS FILE, for a script named probe-*.ps1 or check-*.ps1 that
        dot-sources it. No script calls it, so a new probe or rig has it without being told.
@@ -1213,6 +1252,10 @@ function Start-RunReport {
     Write-Host "  command     pwsh -File scripts/$(Split-Path -Leaf $script) $($given -join ' ')".TrimEnd()
     Write-Host "  date        $((Get-Date).ToString('yyyy-MM-dd HH:mm:ss zzz', [cultureinfo]::InvariantCulture))"
     Write-Host "  game        $version"
+    $info = Join-Path $root 'realistic-fusion-refreshed/info.json'
+    $infoText = if (Test-Path -LiteralPath $info) { Get-Content -Raw -LiteralPath $info }
+    $floorLine = Get-FloorLine -VersionLine $version -Floor (Get-ModFloor -InfoJsonText $infoText)
+    if ($floorLine) { Write-Host $floorLine }
     Write-Host ''
 }
 

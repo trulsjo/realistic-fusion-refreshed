@@ -706,3 +706,11 @@ One line for each change to a gate, newest last, with its date and its ticket.
   `$tracked` and `$citingCode`, which sections 9 and 10 read, stay where section 7 stood. Sections
   keep their numbers. `run-gates.ps1` and the workflow stop running
   `tools/refuse-hanging-bash.py --self-test`, as the script is deleted with `scripts/dev-launch.ps1`.
+- 2026-12-07, #873: `Start-RunReport` in `scripts/factorio-lib.ps1` writes, under a rig's or a
+  probe's game version, `Get-FloorLine`'s line against Power's `base >=` floor, which
+  `Get-ModFloor` reads from `realistic-fusion-refreshed/info.json`: nothing on the floor, a warning
+  naming both off it, and what was missing where the game or the floor was not read. It never
+  fails a run. `ship-check.ps1 -SelfTest` gains the game-floor-compared half, which hands in the
+  lines and starts no game, and passed 30 of 30 halves. `check-confinement.ps1` on this machine's
+  Steam 2.1.25 wrote the warning to its output and its report, and on `D:\factorio-2.1` at 2.1.24
+  wrote no floor line.
