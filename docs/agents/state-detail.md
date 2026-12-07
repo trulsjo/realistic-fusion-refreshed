@@ -690,7 +690,10 @@ One line for each change to a gate, newest last, with its date and its ticket.
   unreachable-hash-caught and record-hash-not-read halves, its fixture repository and its
   `Find-UnreachableHashes` row in `$KEYED_READS`; section 7 had no half. The workflow's
   `line-cite-check.ps1` and `cited-commit-check.ps1` steps, wired by #863 with those sections'
-  parameters, are now the only place either is checked, and the workflow blocks no merge.
+  parameters, are now the only place either is checked, and the workflow blocks no merge. A
+  cited commit that no ref reaches but a clone still holds, the case #815 had, is checked nowhere:
+  the workflow's fresh clone never fetched it, so `cited-commit-check.ps1` passes it there, as its
+  header says, and section 17 was what caught it in the clone that made the commit.
   `$tracked` and `$citingCode`, which sections 9 and 10 read, stay where section 7 stood. Sections
   keep their numbers. `run-gates.ps1` and the workflow stop running
   `tools/refuse-hanging-bash.py --self-test`, as the script is deleted with `scripts/dev-launch.ps1`.
