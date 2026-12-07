@@ -2,7 +2,7 @@
 
 Measured 2026-12-07 ([#882](https://github.com/trulsjo/realistic-fusion-refreshed/issues/882)) on
 **Claude Code 2.1.337** with git 2.56.1.windows.1, Windows 11, in a session not running under
-herdr (`HERDR_ENV` unset). **Measured, but where a claim is marked *Inferred*.** Nothing in `/plugin-pass` or
+herdr (`HERDR_ENV` unset). **A claim here was measured by this session, or read from the record it names (a review-figures row, the ticket, a page under `docs/agents/`); one marked *Inferred* is concluded from the claims it names.** Nothing in `/plugin-pass` or
 `docs/agents/plugin-pass.md` changes with this note.
 
 ## The question
