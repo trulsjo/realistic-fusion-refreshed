@@ -678,8 +678,9 @@ One line for each change to a gate, newest last, with its date and its ticket.
   changed its code, one of them only in three strings of the self-test, and let the one that
   changed comments and help alone pass.
 - 2026-12-07, the tools pin moves from `664cbbb` to `a5a905c`, on #865's branch, measured with
-  `pin-measure.ps1` and `scripts/pin-forms.psd1`: no form's exit changes. Two shared checks
-  the hooks and `ship-check.ps1` run change what they fail. The `commit-msg` hook's message
+  `pin-measure.ps1` and `scripts/pin-forms.psd1`: no form's exit changes. It changes 25 of
+  the shared scripts, the session hooks and `pr-body-check.ps1` among them; of the checks the git
+  hooks and `ship-check.ps1` run, three change what they fail. The `commit-msg` hook's message
   check and the workflow's `commit-check.ps1` refuse a closing keyword before an issue
   reference, so a commit cites its ticket with `Refs #N`. The Markdown check leaves front
   matter out of its length rule, and `variable-case-check.ps1` no longer reads `$Count` as

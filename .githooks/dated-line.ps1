@@ -41,7 +41,7 @@
     colon and the word none, ended by the line's end, a space or one of , ; . : so that
     `none-of-the-above` is not it, as `Dated-Line: none, the change is a rename`. It is written as a
     trailer, but is read on any line, since git interpret-trailers reads none in a last paragraph
-    that also holds a `Closes #N` line. The run says it honoured it, and names the scripts it let
+    that also holds a `Refs #N` line. The run says it honoured it, and names the scripts it let
     through.
 
     WHAT IT CANNOT SEE: the recovery command a refusal prints double-quotes the message file's path,
