@@ -684,3 +684,12 @@ One line for each change to a gate, newest last, with its date and its ticket.
   reference, so a commit cites its ticket with `Refs #N`. The Markdown check leaves front
   matter out of its length rule, and `variable-case-check.ps1` no longer reads `$Count` as
   spelt two ways, which refused #865's staging of `bench-reactors.ps1`.
+- 2026-12-07, #865: `ship-check.ps1` loses section 7, line-number citations of our own files,
+  and section 17, cited commits `origin/main` does not reach, with section 17's
+  unreachable-hash-caught and record-hash-not-read halves, its fixture repository and its
+  `Find-UnreachableHashes` row in `$KEYED_READS`; section 7 had no half. The workflow's
+  `line-cite-check.ps1` and `cited-commit-check.ps1` steps, wired by #863 with those sections'
+  parameters, are now the only place either is checked, and the workflow blocks no merge.
+  `$tracked` and `$citingCode`, which sections 9 and 10 read, stay where section 7 stood. Sections
+  keep their numbers. `run-gates.ps1` and the workflow stop running
+  `tools/refuse-hanging-bash.py --self-test`, as the script is deleted with `scripts/dev-launch.ps1`.

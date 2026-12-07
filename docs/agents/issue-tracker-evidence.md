@@ -25,13 +25,15 @@ written and one was cut short.
 A heredoc is not what makes a command hang, though (#645, reproduced 2026-10-09). The Bash tool's
 stdin is a pipe that is never closed, so a `cat` or a `python -` with nothing fed to it waits on
 that pipe, and `python -` with stdin from `/dev/null` starts the interactive prompt and never
-ends. `tools/refuse-hanging-bash.py` is written as a PreToolUse hook that refuses those two shapes
-before they run, with a message that says to use the Write tool. It applied on a machine whose
-`.claude/settings.local.json` registered it for the Bash tool, where #859 moved it from
+ends. `refuse-hanging-bash.py`, a Python script under `tools/`, was written as a PreToolUse hook
+that refused those two shapes before they ran, with a message that says to use the Write tool. It
+applied on a machine whose `.claude/settings.local.json` registered it for the Bash tool, where
+#859 moved it from
 `.claude/settings.json` when that file came to be tracked, so a fresh clone had no hook. Since #861
 the tracked `.claude/settings.json` wires its PowerShell port, the shared `refuse-hanging-bash.ps1`
-under `vendor/grado-factorio-tools/scripts/`, for every clone with the submodule initialised, and
-a `settings.local.json` that still registers the Python script runs both. The Python script was
+under `vendor/grado-factorio-tools/scripts/`, for every clone with the submodule initialised. #865
+deleted the Python script, so a `settings.local.json` that still registers it names a file that is
+not there. The Python script was
 registered on Truls's machine on 2026-10-09, and refused its first live call the same day:
 `if false; then cat; fi; echo ran-through`, before it ran.
 

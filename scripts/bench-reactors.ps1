@@ -59,10 +59,11 @@
     -Save IS THE SHAPE OF AN ANSWER TO "A RIG IS NOT A FACTORY", AND IT COSTS THE SLOPE (#64). It is
     not the switch that answered it -- -PlantInto below took #67's figure, and -Save structurally
     could not have, for the reason this paragraph gives. Pointed at a save
-    this script did not build, it reports the same categories over the same tick counts with the same
-    statistics -- and it can report no per-reactor figure at all, because there is no n = 0 baseline
-    for somebody else's factory and every per-reactor number here is a subtraction against one. What
-    it delivers instead is the absolute cost of that map and the reactor census behind it. See
+    this script did not build, it reports the same categories over the same tick counts with the
+    same statistics -- and it can report no per-reactor figure at all, because there is no n = 0
+    baseline for somebody else's factory and every per-reactor number here is a subtraction against
+    one. What it delivers instead is the absolute cost of that map and the reactor census behind it.
+    See
     .PARAMETER Save.
 
     -PlantInto BUYS THE SLOPE BACK (#65), by not asking anyone to un-build a factory. It builds the
@@ -111,31 +112,32 @@
     repo's. The script knows which mods it enabled and says which of the two the column means: on a
     save that enables nothing but this repo, scriptUpdate is this repo's Lua and the scenario script
     the map was started from, which runs as __level__ and is never absent. On any other save it is
-    that plus every other mod, and nothing here can separate them -- Factorio's per-mod time usage is
-    a debug view in the client, not a --benchmark column.
+    that plus every other mod, and nothing here can separate them -- Factorio's per-mod time usage
+    is a debug view in the client, not a --benchmark column.
 
     HOW THE MOD SET IS ESTABLISHED, and why it is read out of the save rather than left to the game.
     Factorio does not refuse a save whose mods are absent. Measured on 2.0.77, `--benchmark` over a
     twenty-five-mod Bob's-and-Space-Age save with base alone enabled loaded it, ran, exited 0 and
-    printed no warning of any kind -- so a run that silently measured a map with every mod's entities
-    stripped out of it would look exactly like a good one. The save's own mod list is therefore parsed
-    out of its level-init.dat header and each name resolved against -SaveModDirectory and the game's
-    bundled mods; anything unresolved is named and the run refuses to start. That is acceptance
-    criterion five of #64, and it is a check this script has to do because the engine will not.
+    printed no warning of any kind -- so a run that silently measured a map with every mod's
+    entities stripped out of it would look exactly like a good one. The save's own mod list is
+    therefore parsed out of its level-init.dat header and each name resolved against
+    -SaveModDirectory and the game's bundled mods; anything unresolved is named and the run refuses
+    to start. That is acceptance criterion five of #64, and it is a check this script has to do
+    because the engine will not.
 
     `--sync-mods` is the obvious alternative and is deliberately not used: it downloads from the mod
     portal, so it needs credentials, reaches the network from a benchmark, and can install a mod
     nobody asked for. Resolving against what is already on disk cannot do any of the three.
 
     Version differences are a warning rather than a refusal -- Factorio migrates a save across a mod
-    version, and measuring the WORKING TREE against a save built by an older build of the same mod is
-    a thing somebody will legitimately want to do. This repo's own mods are always junctioned from the
-    working tree and win over any installed copy of the same name, because measuring a released zip
-    while editing the repo is the one outcome nobody wants. The bundled mods -- space-age, quality,
-    elevated-rails -- are matched by name only and never by version: they ship inside the game, so
-    the installed build is the only one there is and a warning on every save older than the current
-    patch would be noise. The header line prints what the save asked for, so the difference is on
-    the record either way.
+    version, and measuring the WORKING TREE against a save built by an older build of the same mod
+    is a thing somebody will legitimately want to do. This repo's own mods are always junctioned
+    from the working tree and win over any installed copy of the same name, because measuring a
+    released zip while editing the repo is the one outcome nobody wants. The bundled mods --
+    space-age, quality, elevated-rails -- are matched by name only and never by version: they ship
+    inside the game, so the installed build is the only one there is and a warning on every save
+    older than the current patch would be noise. The header line prints what the save asked for, so
+    the difference is on the record either way.
 
 .PARAMETER PlantInto
     Build the rig on a surface of its own inside this save, and sweep -Counts against it (#65). The
@@ -201,12 +203,12 @@
     Where the save's third-party mods are found, for -Save and -PlantInto. Defaults to your own
     Factorio mod directory, which is where the saves next to it were built.
 
-    READ-ONLY, which is why this is allowed to default to it where scripts/dev-launch.ps1 refuses the
-    same directory outright: that one rewrites mod-list.json in place and would lose which mods you
-    have enabled, and nothing here writes to it at all. The mods the save names are copied (zips) or
-    junctioned (unpacked directories) into this run's throwaway mod directory, and only the ones the
-    save names -- so a mod directory holding several overhauls contributes whichever the save asked
-    for and none of the rest.
+    READ-ONLY, which is why this is allowed to default to it where the hand-play launcher refuses
+    the same directory outright: that one rewrites mod-list.json in place and would lose which mods
+    you have enabled, and nothing here writes to it at all. The mods the save names are copied
+    (zips) or junctioned (unpacked directories) into this run's throwaway mod directory, and only
+    the ones the save names -- so a mod directory holding several overhauls contributes whichever
+    the save asked for and none of the rest.
 
     Where the exact version is not there and another version of the same mod is, the other one is
     loaded and named in a warning. Which one, when there are several, is not a choice worth making
@@ -293,20 +295,21 @@
 
 .PARAMETER Mixed
     Run all four of ADR 0010's reactions rather than D-D alone: D-D and D-T in rf-reactor, D-He3 and
-    He3-He3 in rf-aneutronic-reactor, one reaction per row of the grid. This is what #34 asks for and
-    what #24 could not do, because only D-D existed then.
+    He3-He3 in rf-aneutronic-reactor, one reaction per row of the grid. This is what #34 asks for
+    and what #24 could not do, because only D-D existed then.
 
-    Off by default, and that is deliberate: an unmixed run is the rig #24 measured, down to the power
-    it supplies, so the two readings stay comparable. A mixed run changes three things and says so --
-    four plasmas instead of one and four times the power per cell so the aneutronic reactors are not
-    clamped. It used to change the footprints too, when rf-aneutronic-reactor was ten tiles against
-    rf-reactor's fifteen; ADR 0022 made both fifteen.
+    Off by default, and that is deliberate: an unmixed run is the rig #24 measured, down to the
+    power it supplies, so the two readings stay comparable. A mixed run changes three things and
+    says so -- four plasmas instead of one and four times the power per cell so the aneutronic
+    reactors are not clamped. It used to change the footprints too, when rf-aneutronic-reactor was
+    ten tiles against rf-reactor's fifteen; ADR 0022 made both fifteen.
 
     Reactions are assigned by ROW rather than round-robin by index, because a pooled row is a single
     fluid segment and a segment carries one fluid. The consequence is that small counts are not
     mixed at all -- at n below GRID every reactor is in row 0 and burns D-D. Only the larger counts
-    carry the full set, which is where the slope is taken from anyway: all four reactions are present
-    once n passes 3 * GRID, and the run refuses to report a mixed figure above that if they are not.
+    carry the full set, which is where the slope is taken from anyway: all four reactions are
+    present once n passes 3 * GRID, and the run refuses to report a mixed figure above that if they
+    are not.
 
     THE MIX AT A GIVEN n DEPENDS ON THE GRID, AND THE GRID ON THE LARGEST COUNT REQUESTED. Rows are
     GRID wide, so -Mixed -Counts 0,50 splits n = 50 as 16/16/10/8 while -Mixed -Counts 0,50,200
@@ -347,8 +350,8 @@
         read     + entity.fluidbox[1] and entity.energy. Two boundary crossings, one of which
                  allocates a table.
         physics  + reactor-logic.step(). The arithmetic, and nothing else -- the module is required
-                 straight out of __realistic-fusion-refreshed__, so this is the shipped physics rather than a
-                 copy of it.
+                 straight out of __realistic-fusion-refreshed__, so this is the shipped physics
+                 rather than a copy of it.
         write    + the per-reactor pending table, then box[1], get_capacity(2) and box[2] at the
                  interval, AND one energy read and one energy write per reactor per TICK. The rest
                  of the crossings, and one allocation bundled in with them.
@@ -371,15 +374,15 @@
     -- so `write` minus `physics` is what the write crossings cost, and `physics` minus `read` is
     what the arithmetic costs. The first of those two is an upper bound rather than a figure: the
     write rung also carries the pending table control.lua's two-pass update builds, and nothing here
-    separates the allocation from the writes. That difference is the whole point: the claim on record was that
-    crossings dominate, and it was inferred from the arithmetic being too cheap to explain the
-    figure rather than measured.
+    separates the allocation from the writes. That difference is the whole point: the claim on
+    record was that crossings dominate, and it was inferred from the arithmetic being too cheap to
+    explain the figure rather than measured.
 
-    Ablated runs place their reactors with raise_built = false, so realistic-fusion-refreshed never registers
-    them and its own update() walks an empty register. The rig owns the whole step, at the shipped
-    cadence, read from control.lua rather than remembered. What the rungs therefore do NOT include
-    is the collector lookup and the circuit publish -- both per reactor, both in the shipped path --
-    so `write` is a floor on the shipped cost, not a reproduction of it.
+    Ablated runs place their reactors with raise_built = false, so realistic-fusion-refreshed never
+    registers them and its own update() walks an empty register. The rig owns the whole step, at the
+    shipped cadence, read from control.lua rather than remembered. What the rungs therefore do NOT
+    include is the collector lookup and the circuit publish -- both per reactor, both in the shipped
+    path -- so `write` is a floor on the shipped cost, not a reproduction of it.
 
 .PARAMETER Collectors
     Bolt an rf-isotope-collector to every reactor, so the by-product path actually runs (#62).
@@ -774,7 +777,8 @@ function Resolve-SaveMods {
             # rather than trusted. `-Filter "LTN_*.zip"` matches LTN_Combinator_2.0.1.zip, so a save
             # wanting LTN on a machine that has only the Combinator would resolve LTN to the
             # Combinator's zip and be reported RESOLVED -- the same silent failure the case rule
-            # above describes, by a third route. Found in review; -SelfTest's name-suffix-decoy half.
+            # above describes, by a third route. Found in review; -SelfTest's name-suffix-decoy
+            # half.
             #
             # -Filter is the file system's own glob and folds case like the rest of NTFS, so it can
             # only ever return a superset here. The -cmatch is what narrows it back.
@@ -966,7 +970,8 @@ function Find-StalledRuns {
         whether the tick is an outlier against the SAME TICK INDEX in the other runs. A stall lands
         in one run; startup, the first publish and anything cadence-driven land in all of them.
 
-        That makes -Runs 1 undecidable, and it says so by reporting nothing rather than guessing.  #>
+        That makes -Runs 1 undecidable, and it says so by reporting nothing rather than
+        guessing.  #>
     param(
         [Parameter(Mandatory)] $Samples,      # scriptUpdate, nanoseconds, every tick of every run
         [Parameter(Mandatory)] [int] $Ticks,
@@ -1364,14 +1369,14 @@ if ($SelfTest) {
 
         @{ Name = 'census-cadence'; Body = {
             # THE CENSUS CADENCE GUARD (#235, #325). The regression it stands against was a variable
-            # whose name differed from the -ReportEvery PARAMETER only in case, which PowerShell does
-            # not distinguish: the rig's census then ran every 5 ticks rather than every 500, putting
-            # 2.18 us per reactor of the harness's own instrumentation into every figure it
+            # whose name differed from the -ReportEvery PARAMETER only in case, which PowerShell
+            # does not distinguish: the rig's census then ran every 5 ticks rather than every 500,
+            # putting 2.18 us per reactor of the harness's own instrumentation into every figure it
             # published. The guard was proved to fire once, by hand, on a copy of this script -- and
             # that proof was committed nowhere, which is what this half fixes.
             #
-            # Assert-CensusCadence is a pure comparison and is called by Write-Rig; it was lifted out
-            # of that function precisely so a half could reach it without generating a rig or
+            # Assert-CensusCadence is a pure comparison and is called by Write-Rig; it was lifted
+            # out of that function precisely so a half could reach it without generating a rig or
             # starting a game.
             $cadenceFired = {
                 param($Actual, $Asked, $Ablate, $Interval)
@@ -1379,8 +1384,8 @@ if ($SelfTest) {
                 catch { return $_.Exception.Message }
             }
 
-            # a. The collision itself. This is #235 reintroduced: something wrote 5 over the 500 that
-            # was asked for.
+            # a. The collision itself. This is #235 reintroduced: something wrote 5 over the 500
+            # that was asked for.
             $msg = & $cadenceFired 5 500 'none' 6
             if (-not $msg) {
                 throw ('a census cadence of 5 against -ReportEvery 500 was accepted. That is #235 ' +
@@ -1399,8 +1404,8 @@ if ($SelfTest) {
             }
 
             # c. THE ABLATION REWRITE IS LICENSED. -Ablate with -ReportEvery landing on
-            # UPDATE_INTERVAL is rewritten to INTERVAL + 1, because on_nth_tick handlers are keyed by
-            # period and the two would collide. The guard must not fire on the one rewrite the
+            # UPDATE_INTERVAL is rewritten to INTERVAL + 1, because on_nth_tick handlers are keyed
+            # by period and the two would collide. The guard must not fire on the one rewrite the
             # script makes on purpose.
             if (& $cadenceFired 7 6 'collectorless' 6) {
                 throw ('the licensed -Ablate rewrite to UPDATE_INTERVAL + 1 was called a ' +
@@ -1454,10 +1459,10 @@ if ($SelfTest) {
             # A REGRESSION HERE IS THE #235 FAILURE ONE STEP LATER. The detector fires, the warning
             # prints, and the published mean still carries four tenths of a second of file system
             # divided by a thousand ticks. The second direction matters as much as the first and is
-            # easier to lose: a clean sitting must come back untouched, because ADR 0037 rests on the
-            # two statistics being identical where nothing stalled -- if this filter ever trimmed a
-            # clean sitting, every figure in reactor-runtime-cost.md would silently stop meaning
-            # what it says.
+            # easier to lose: a clean sitting must come back untouched, because ADR 0037 rests on
+            # the two statistics being identical where nothing stalled -- if this filter ever
+            # trimmed a clean sitting, every figure in reactor-runtime-cost.md would silently stop
+            # meaning what it says.
             $five = [System.Collections.Generic.List[double]]::new()
             for ($r = 1; $r -le 5; $r++) {
                 for ($i = 0; $i -lt 1000; $i++) { $five.Add(11600.0) }
@@ -1495,13 +1500,13 @@ if ($SelfTest) {
             }
 
             # The floor. Four of five gone leaves one, which is refused; three of five leaves two,
-            # which is allowed. And -Runs 1, where nothing was discarded, is not the same case and is
-            # not refused.
+            # which is allowed. And -Runs 1, where nothing was discarded, is not the same case and
+            # is not refused.
             #
             # THE REFUSAL IS RETURNED, NOT THROWN, AND THAT IS ASSERTED HERE RATHER THAN ASSUMED. A
-            # throw from inside the per-count sweep takes every count already measured with it, which
-            # is the fault the $missingBaseline note was written to stop; a regression to throwing
-            # would pass every other check in this file.
+            # throw from inside the per-count sweep takes every count already measured with it,
+            # which is the fault the $missingBaseline note was written to stop; a regression to
+            # throwing would pass every other check in this file.
             $refusal = $null
             try { $refusal = Get-SurvivingRunsRefusal -Reactors 200 -Runs 5 -Drop ([int[]] @(1, 2, 3, 4)) }
             catch {
@@ -1530,8 +1535,8 @@ if ($SelfTest) {
         @{ Name = 'single-reaction'; Body = {
             # THE SINGLE-REACTION GATE (#435). Without it a -Reaction run that degenerated -- a case
             # table fed the wrong plasma, a feed pipe that never reached its reactor -- would report
-            # the right reactor count and a per-reactor figure for a fleet that was not the one asked
-            # for, which is the mixture the switch exists to get away from.
+            # the right reactor count and a per-reactor figure for a fleet that was not the one
+            # asked for, which is the mixture the switch exists to get away from.
             $fired = {
                 param($Burning, $Plasma, $Count)
                 try { Assert-SingleReaction -Burning $Burning -Plasma $Plasma -Count $Count; return $null }
@@ -2418,16 +2423,17 @@ function Get-ForeignLoad {
 
         Taken BEFORE Factorio is launched, and that timing is the whole design. Sampled during the
         run it would be measuring us: Factorio starts up and loads a save multi-threaded, and on an
-        invocation this short that burst is most of what there is to see -- which is how a during-run
-        version of this guard came to warn on every run, including runs on an idle machine. Before
-        the launch there is no Factorio of ours, so whatever the counter reports is somebody else's.
+        invocation this short that burst is most of what there is to see -- which is how a
+        during-run version of this guard came to warn on every run, including runs on an idle
+        machine. Before the launch there is no Factorio of ours, so whatever the counter reports is
+        somebody else's.
 
         WHAT IT CANNOT SEE is work that begins after the launch and ends before the process exits.
         Over a sweep that gap is small and self-closing: each count takes its own reading, so a
         compile long enough to matter is caught by the next one. A compile that fits entirely inside
-        a five-second invocation is not, and no reading taken from outside the process would separate
-        it from Factorio's own threads anyway. Read the warning as "this count was launched onto a
-        busy machine", which is the claim it can actually support.  #>
+        a five-second invocation is not, and no reading taken from outside the process would
+        separate it from Factorio's own threads anyway. Read the warning as "this count was launched
+        onto a busy machine", which is the claim it can actually support.  #>
     try {
         [math]::Round((Get-Counter $LOAD_COUNTER -ErrorAction Stop).CounterSamples[0].CookedValue, 1)
     } catch { [double]::NaN }
@@ -2571,7 +2577,8 @@ function Write-StatTables {
         costs exactly what it did before divided by six. The median is what a tick feels like, and
         it is the honest one for per-tick work because a benchmark run carries spikes an order of
         magnitude above the typical tick. Under throttling the median collapses towards the
-        baseline -- five ticks in six now do nothing -- so per-reactor cost is taken from the mean.  #>
+        baseline -- five ticks in six now do nothing -- so per-reactor cost is taken from the
+        mean.  #>
     param([Parameter(Mandatory)] [AllowEmptyCollection()] [object[]] $Results)
 
     foreach ($stat in @('median', 'mean')) {
@@ -2645,10 +2652,10 @@ function Write-Survey {
         explicitly disabled, and the cost it adds to the reported figures is none.
 
         THAT SUBTRACTION IS NOT A GET-OUT FOR THE RIG, and this note used to imply it was: it said
-        the rig "can charge its own report walk to a delta", which is true only of a walk costing the
-        same at every count. The rig's walk loops the reactor, collector and blanket registers, so
-        the baseline cancels its CONSTANT part and leaves everything that scales with n sitting in
-        the numerator. Measured at #235: 2.18 us per reactor. See docs/research/borrowed-base.md.
+        the rig "can charge its own report walk to a delta", which is true only of a walk costing
+        the same at every count. The rig's walk loops the reactor, collector and blanket registers,
+        so the baseline cancels its CONSTANT part and leaves everything that scales with n sitting
+        in the numerator. Measured at #235: 2.18 us per reactor. See docs/research/borrowed-base.md.
 
         What it costs instead is one more load of the save and one more run of it, which is why the
         walk happens twice in that run rather than every tick. See the census run's own note for
@@ -3289,13 +3296,13 @@ try {
 
         # And the only one of the three that proves the simulation ran. The two above cannot:
         # reactors= counts the rig's own table, which it fills itself whether or not
-        # realistic-fusion-refreshed ever registered the entity, and hot= reads a temperature the infinity
-        # pipe pins at 6e8 regardless. So if registration silently stopped working -- an event
-        # dropped from the list, a filter the game stops accepting -- every reactor would still be
-        # present and hot, and this script would report a near-zero cost as a measurement instead
-        # of as a bug. rf-reactor-energy exists only because control.lua's apply() put it there.
-        # Skipped below the `write` rung, which is the only ablation that writes anything to the
-        # world at all -- the steps=/touched= gate below is what proves those ran.
+        # realistic-fusion-refreshed ever registered the entity, and hot= reads a temperature the
+        # infinity pipe pins at 6e8 regardless. So if registration silently stopped working -- an
+        # event dropped from the list, a filter the game stops accepting -- every reactor would
+        # still be present and hot, and this script would report a near-zero cost as a measurement
+        # instead of as a bug. rf-reactor-energy exists only because control.lua's apply() put it
+        # there. Skipped below the `write` rung, which is the only ablation that writes anything to
+        # the world at all -- the steps=/touched= gate below is what proves those ran.
         if ($count -gt 0 -and ($Ablate -eq 'none' -or $Ablate -eq 'write')) {
             $produced = if ("$state" -match 'output=([0-9.eE+-]+)') { [double]$Matches[1] } else { 0 }
             if ($produced -le 0) {

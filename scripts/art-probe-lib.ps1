@@ -410,9 +410,10 @@ autosave-interval=0
         $shotDir    = Join-Path $temp 'write-data/script-output/rf-art'
         $doneFile   = Join-Path $shotDir 'done.txt'
 
-        # Launched from a scratch directory holding steam_appid.txt, for the reason dev-launch.ps1
-        # gives: the Steam API reads that file from the WORKING directory and otherwise relaunches
-        # the game through Steam, dropping --mod-directory and --config on the floor.
+        # Launched from a scratch directory holding steam_appid.txt, for the reason the shared
+        # vendor/grado-factorio-tools/scripts/dev-launch.ps1 gives: the Steam API reads that file
+        # from the WORKING directory and otherwise relaunches the game through Steam, dropping
+        # --mod-directory and --config on the floor.
         $launchDir = Join-Path $temp 'launch'
         New-Item -ItemType Directory -Path $launchDir -Force | Out-Null
         '427520' | Set-Content -Path (Join-Path $launchDir 'steam_appid.txt') -Encoding ascii -NoNewline
