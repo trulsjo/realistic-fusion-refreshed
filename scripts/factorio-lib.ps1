@@ -1171,7 +1171,12 @@ function Get-ModFloor {
     param([AllowNull()] [AllowEmptyString()] [string] $InfoJsonText)
     if (-not $InfoJsonText) { return $null }
     $info = try { $InfoJsonText | ConvertFrom-Json } catch { return $null }
-    foreach ($dep in @($info.dependencies)) {
+    # Read through PSObject, so a document with no dependencies field returns $null under a caller's
+    # strict mode instead of throwing: probe-hidden-prototypes.ps1 sets it before it dot-sources.
+    if ($null -eq $info) { return $null }
+    $deps = $info.PSObject.Properties['dependencies']
+    if (-not $deps) { return $null }
+    foreach ($dep in @($deps.Value)) {
         if ("$dep" -match '^\s*base\s*>=\s*(\d+\.\d+\.\d+)\s*$') { return $Matches[1] }
     }
     $null

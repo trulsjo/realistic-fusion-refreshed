@@ -172,10 +172,11 @@
     report in .rig-reports/ there holding its head, its printed line and its throw. The
     unsourcing-rig-caught half plants a rig of each kind, and the unreported-run-caught half
     requires a stand-in named as no rig is to be caught leaving no report. The stand-in's report
-    also compares the game with the mods' floor (#873), and the game-floor-compared half hands that
-    comparison a version line and a floor that match, differ and are missing, and requires
-    nothing, a warning naming both, and what was missing. It loads no map, so it cannot see a real
-    rig's report; the section comment has the rest.
+    goes through the same comparison of the game with the mods' floor (#873), but its scratch
+    directory holds no info.json, so it says no floor was read and compares nothing; the
+    game-floor-compared half hands the comparison a version line and a floor that match, differ
+    and are missing, and requires nothing, a warning naming both, and what was missing. It loads no
+    map, so it cannot see a real rig's report; the section comment has the rest.
 
     SECTION 16 HAS A -SelfTest AND NO FLOOR (#812). It fails the run, naming each path, when a
     tracked file's contents or its index entry differ from what they were before section 1 read
@@ -264,7 +265,8 @@
     lines handed in, and section 16 in both directions and through a run of this script,
     and section 18 in both directions, and section 19 in both
     directions, and section 20 in both directions, and section 21 in both directions, and section
-    22 in both directions, all on documents planted in a temporary directory. Nothing here plants
+    22 in both directions, all but the floor comparison, which is handed its lines, on documents
+    planted in a temporary directory. Nothing here plants
     anything in the repository; the runner's cases are built in memory and the planted documents
     and the scratch repositories of sections 16, 19, 21 and 22 live in the scratch directory
     the run removes on its way out.
@@ -676,10 +678,10 @@ $documented = @($allScripts | Where-Object { (Get-Content $_.FullName -Raw) -mat
 # never had, which #151 put out of scope.
 $checks++
 $undeclared = @($allScripts | Where-Object {
-    (Get-Content $_.FullName -TotalCount 1) -eq '<#' -and $_.Name -notin $documented.Name })
+    (Get-Content $_.FullName -TotalCount 1) -eq '<#' -and $_.Name -notin @($documented | ForEach-Object Name) })
 if ($undeclared) {
     $failures.Add('these open with a comment block but declare no .SYNOPSIS, so nothing below ' +
-        "checks their help: $(($undeclared.Name) -join ', ')")
+        "checks their help: $(@($undeclared | ForEach-Object Name) -join ', ')")
 }
 
 foreach ($ps1 in $documented) {
@@ -2421,9 +2423,10 @@ if ($SelfTest) {
 
             @{ Name = 'game-floor-compared'; Body = {
                 # The stand-in's report holds whatever line Get-FloorLine gives, as every rig's and
-                # probe's does (#873), and none where the game is on its floor; where the game is
-                # not installed it is the no-version line, so the comparison itself is proved here
-                # on lines handed in, starting no game.
+                # probe's does (#873), and none where the game is on its floor. Its scratch
+                # directory holds no info.json, so the stand-in's line says no floor was read, or no
+                # version where the game is not installed; the comparison itself is proved here on
+                # lines handed in, starting no game.
                 $line  = 'Version: 2.1.24 (build 87808, win64, steam, space-age)'
                 $floor = Get-ModFloor -InfoJsonText '{ "dependencies": ["base >= 2.1.24", "x >= 0.1.0"] }'
                 if ($floor -cne '2.1.24') { throw "the floor of base >= 2.1.24 was read as '$floor'." }
@@ -2437,13 +2440,17 @@ if ($SelfTest) {
                     'no game'  = (Get-FloorLine -VersionLine 'not read: no Factorio.exe' -Floor '2.1.24')
                     'no floor' = (Get-FloorLine -VersionLine $line -Floor (Get-ModFloor -InfoJsonText '{ "dependencies": ["base"] }'))
                     'no file'  = (Get-FloorLine -VersionLine $line -Floor (Get-ModFloor -InfoJsonText $null))
+                    # Read under strict mode, as probe-hidden-prototypes.ps1 dot-sources the
+                    # library.
+                    'no dependencies field' = (Get-FloorLine -VersionLine $line -Floor (& {
+                        Set-StrictMode -Version Latest; Get-ModFloor -InfoJsonText '{ "name": "x" }' }))
                 }
                 foreach ($k in $cases.Keys) {
                     if (-not $cases[$k] -or $cases[$k] -match 'WARNING' -or $cases[$k] -notmatch 'not compared') {
                         throw "with $k the line was '$($cases[$k])': wanted what was missing, and no mismatch warning."
                     }
                 }
-                'a game on its floor prints nothing, one off it a warning naming both versions, and a missing game, floor or info.json what was missing and no warning.'
+                'a game on its floor prints nothing, one off it a warning naming both versions, and a missing game, floor, dependencies field or info.json what was missing and no warning.'
             } }
 
             @{ Name = 'tree-change-caught'; Body = {
