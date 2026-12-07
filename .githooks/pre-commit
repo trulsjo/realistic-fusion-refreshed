@@ -71,9 +71,10 @@ pwsh -NoProfile -File "$tools/markdown-check.ps1" || status=1
 
 pwsh -NoProfile -File "$tools/comment-line-check.ps1" -Path 'scripts/*.ps1,.githooks/*,.github/workflows/*.yml,tools/*.py' || status=1
 
-# The wrapped files, as docs/agents/code-review.md names them, less the review skill: its front
-# matter's description is one long line, which ship-check.ps1 section 12 leaves alone and the
-# shared check does not (grado-factorio-tools#496).
+# The wrapped files, as docs/agents/code-review.md names them, less the review skill, which
+# ship-check.ps1 section 12 alone holds until #917 moves it here. Its front matter's description
+# is one long line, which the shared check has left out of its length rule since the tools pin
+# a5a905c (grado-factorio-tools#496), so it no longer fails it.
 wrapped='docs/agents/code-review.md docs/agents/review-figures.md docs/agents/code-review-history.md docs/agents/code-review-evidence.md docs/agents/plugin-pass.md CLAUDE.md scripts/CLAUDE.md'
 staged_all="$(git -c core.quotePath=false diff --cached --name-only --diff-filter=ACMR)"
 wide=""

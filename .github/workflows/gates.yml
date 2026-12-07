@@ -152,7 +152,8 @@ jobs:
         shell: pwsh
         run: ./vendor/grado-factorio-tools/scripts/cited-commit-check.ps1 -Exempt 'docs/adr/,docs/agents/state-detail.md,docs/agents/code-review-history.md,docs/agents/code-review-evidence.md,docs/agents/review-figures.md'
       # The wrapped files docs/agents/code-review.md names, less the pre-PR review's SKILL.md,
-      # whose front matter section 12 leaves alone and the shared check does not.
+      # which section 12 alone holds until #917 moves it here. The shared check has left front
+      # matter out of its length rule since the tools pin a5a905c, so it no longer fails it.
       - name: markdown-check.ps1 on the wrapped files
         if: ${{ !cancelled() }}
         shell: pwsh
