@@ -82,6 +82,26 @@ As `/plugin-pass` step 4 does, and only for the probe's own:
 
 Nothing the probe made is left.
 
+## Two real passes the same day
+
+The same session ran two plugin passes after the probe, on
+[#918](https://github.com/trulsjo/realistic-fusion-refreshed/pull/918) and
+[#919](https://github.com/trulsjo/realistic-fusion-refreshed/pull/919), each with its five
+reviewers spawned in one message with `isolation: "worktree"`, and on #919 a verifier after them.
+In both the session ran nothing in a reviewer's worktree until every completion notice had arrived.
+
+| Pass | Isolated spawns | Refused | Left after the notices |
+|---|---|---|---|
+| #918 | 5 | 0 | the five worktrees, each clean, and their branches |
+| #919 | 6 | 0 | the six worktrees, each clean and unlocked, and their branches |
+
+**Unlike the probe's, these worktrees were not taken down when their agents finished.** Each
+pass's brief has its agent run `git checkout --detach` to the pull request's head first, and on
+#919 `git worktree list` showed each of the six detached at that head afterwards; a probe agent ran
+no checkout. Where #918's worktrees stood was not read. The session removed both passes' as
+`/plugin-pass` step 4 says. On #919 each reviewer ran for 45 to 55 seconds and the
+verifier for 27, by their completion notices.
+
 ## What it suggests for `/plugin-pass` step 2
 
 These suggestions are not decisions. Step 2 is not changed here.
@@ -89,10 +109,10 @@ These suggestions are not decisions. Step 2 is not changed here.
 - **The count is not the cause on its own.** Five isolated spawns in one message went through
   twice, and so did three and then two. The refusals the review figures record did not come from
   asking for five.
-- **The probe did not reproduce the conditions of a real pass.** A reviewer runs for minutes and
-  reads widely, and its session does git work in its own checkout meanwhile. A probe agent ran
-  for 15 to 30 seconds. The refusal may depend on one of
-  those, and this probe cannot say which.
+- **The probe did not reproduce the conditions of a real pass.** A reviewer checks out the pull
+  request's head and reads the change, and its session does git work in its own checkout
+  meanwhile. A probe agent did neither, and ran for 15 to 30 seconds. The refusal may depend on one
+  of those, and this probe cannot say which.
 - **One thing the probe did see is close to #901's refusal text.** That refusal said to "remove
   the corrupt .git entry". Round 1a produced exactly such an entry, a `.git` file naming metadata
   that was gone, in the two worktrees the session had read while the harness was removing them.
