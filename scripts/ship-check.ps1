@@ -759,10 +759,10 @@ foreach ($ps1 in $documented) {
 # records, because a note they cite is one a reader is sent to now.
 #
 # WHAT IT CANNOT SEE: a script deleted here whose name a mod's scripts/ still holds; a path without
-# an extension; a deleted script of ours cited by line, which line-cite-check.ps1 fails; a path
-# cited from a
-# record, or from any file outside scripts/ and docs/, CLAUDE.md and the skills among them; and a
-# live sentence placed in a record.
+# an extension; a deleted script of ours cited by line, which line-cite-check.ps1 does not see
+# either, since it counts a citation ours only when its path names exactly one tracked file; a path
+# cited from a record, or from any file outside scripts/ and docs/, CLAUDE.md and the skills among
+# them; and a live sentence placed in a record.
 $DOCS_CITED    = '(?<![\w./-])docs/[\w./-]+\.md'
 $SCRIPTS_CITED = '(?<![\w./-])(?:vendor/grado-factorio-tools/)?(?:scripts|tools)/[\w./-]+\.\w+(?![\w*]|:\d)'
 $RECORDS       = '^docs/adr/|^docs/agents/(?:state-detail|code-review-history|code-review-evidence|review-figures)\.md$'
@@ -872,14 +872,14 @@ $citingCode = @($tracked | Where-Object { $_ -match '\.(?:md|lua|ps1|py|js)$' })
 # none of the four names a fluid this repository declares. It is also the right rule rather than a
 # convenient one -- an accent named after one of our fluids should agree with it, whoever adds it.
 #
-# THE FLOORS, for the reason sections 5, 6 and 7 carry one: a scan passes by finding nothing, so a
+# THE FLOORS, for the reason sections 5 and 6 carry one: a scan passes by finding nothing, so a
 # regex that stopped matching would print green while checking nothing at all. There are FOUR --
 # one on each of the three things scanned (the fluid declarations, the palette rows, the machines
 # whose geometry says which accents their build script must hold) and one on the pairing of an
 # accent to a fluid, which is derived from the first two rather than scanned for. The two files
 # themselves are named rather than searched for, so a missing one throws instead of going quiet.
 #
-# A FLOOR CANNOT SEE A BROKEN COMPARISON, which is the hole sections 5 to 7 live with and this one
+# A FLOOR CANNOT SEE A BROKEN COMPARISON, which is the hole sections 5 and 6 live with and this one
 # does not have to: Test-SameColour is exercised on a known-equal and a known-unequal pair below,
 # every run. That is the self-test half #334 asked for, at the size the thing being proved deserves.
 $fluidsLua  = Join-Path $repoRoot 'realistic-fusion-refreshed-core/prototypes/fluids.lua'
@@ -2708,7 +2708,7 @@ Write-Host 'no prose line of the wrapped files is over the width they are wrappe
 Write-Host 'grouped figure across its end, every -SelfTest help that names a half names all of them,'
 Write-Host 'neither the review skills nor the markdown-only test reads the local main, and every rig'
 Write-Host 'dot-sources the library that keeps its report, which a stand-in rig was seen to leave,'
-Write-Host 'no live prose cites a commit origin/main does not reach, every texture in a model'
+Write-Host 'every texture in a model'
 Write-Host 'directory is recorded as CC0 with its own bytes and nothing else is imported there,'
 Write-Host 'no rendered model more than doubled against origin/main without a commit saying so,'
 Write-Host 'the root CLAUDE.md holds no more clauses dating something by ticket than its floor allows,'

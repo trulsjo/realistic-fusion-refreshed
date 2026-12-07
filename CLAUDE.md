@@ -109,7 +109,8 @@ comment-line check, the four AST lints, the line-citation and cited-commit check
 in, so run it from the repository root.
 
 **`scripts/run-gates.ps1` runs them all in one step** (#567): the Lua suites, the `--self-test` of
-five scripts under `tools/` that are not gates and that nothing else checks, two of which need
+five scripts under `tools/` that are not gates, three of which the workflow also runs and two of
+which need
 Blender or Pillow (#850, #853),
 `models/test_rf_blender.py` (#810), `ship-check.ps1`, the default `load-check.ps1` and every
 `scripts/check-*.ps1` it finds, one at a time, one line per gate, exiting non-zero and naming each

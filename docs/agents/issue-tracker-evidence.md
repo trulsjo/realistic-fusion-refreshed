@@ -33,13 +33,15 @@ applied on a machine whose `.claude/settings.local.json` registered it for the B
 the tracked `.claude/settings.json` wires its PowerShell port, the shared `refuse-hanging-bash.ps1`
 under `vendor/grado-factorio-tools/scripts/`, for every clone with the submodule initialised. #865
 deleted the Python script, so a `settings.local.json` that still registers it names a file that is
-not there. The Python script was
+not there: Python exits 2 on a missing script, and a PreToolUse hook that exits 2 refuses the call,
+so every Bash call it is registered for is refused. The Python script was
 registered on Truls's machine on 2026-10-09, and refused its first live call the same day:
 `if false; then cat; fi; echo ran-through`, before it ran.
 
 Since #660 each refusal is appended to `.claude/refused-bash.log`, which is git-ignored, as one
 line of JSON with the time, the reason and the command. A refusal that looks false is read from
-that file, and the script's docstring lists the false refusals already known. Since #666 the hook
+that file, and the shared `refuse-hanging-bash.ps1`'s header lists the false refusals
+already known. Since #666 the hook
 also refuses a heredoc whose body is over 60 lines, with the same message; a shorter one is let
 through, and this line still says to write the file.
 
@@ -49,7 +51,7 @@ inside a quoted heredoc as well: `echo 'Z\\Z'` printed `Z\Z` (reproduced 2026-10
 2026-10-12, GNU bash 5.1.16 (msys)). So a heredoc of 11 lines that held `r"\\s+"` reached Python
 as `r"\s+"`, and an edit script stopped with two of six files edited. A file written with the
 Write tool keeps both backslashes, and so does a command sent through the PowerShell tool. The
-script's docstring says where the halving happens, which upstream report has the cause, and what
+shared hook's header says where the halving happens, which upstream report has the cause, and what
 is refused though it would have run.
 
 ## A comment that records Truls's decisions
