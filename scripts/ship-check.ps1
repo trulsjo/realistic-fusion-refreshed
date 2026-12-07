@@ -173,7 +173,8 @@
     unsourcing-rig-caught half plants a rig of each kind, and the unreported-run-caught half
     requires a stand-in named as no rig is to be caught leaving no report. The stand-in's report
     goes through the same comparison of the game with the mods' floor (#873), but its scratch
-    directory holds no info.json, so it says no floor was read and compares nothing; the
+    directory holds no info.json, so it says no floor was read, or no version where the game is
+    not installed, and compares nothing; the
     game-floor-compared half hands the comparison a version line and a floor that match, differ
     and are missing, and requires nothing, a warning naming both, and what was missing. It loads no
     map, so it cannot see a real rig's report; the section comment has the rest.
