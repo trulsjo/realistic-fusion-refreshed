@@ -684,7 +684,13 @@ One line for each change to a gate, newest last, with its date and its ticket.
   check and the workflow's `commit-check.ps1` refuse a closing keyword before an issue
   reference, so a commit cites its ticket with `Refs #N`. The Markdown check leaves front
   matter out of its length rule, and `variable-case-check.ps1` no longer reads `$Count` as
-  spelt two ways, which refused #865's staging of `bench-reactors.ps1`.
+  spelt two ways, which refused #865's staging of `bench-reactors.ps1`. Of the session hooks,
+  `warn-skipped-install.ps1` names the scope a hooks path was read from, no longer warns of the
+  full path to the clone's own `.githooks`, and says when it could not check a path, where it
+  said the clone skipped a step; each hook's `-SelfTest -Settings` credits a matcher only for the
+  entries that run the command its cases ran, and a script's name only as a whole file name.
+  `pr-body-check.ps1` gains `-CheckClosing` (tools `3d40324`), `-MaxLineLength` and `-Fragment`,
+  each off unless passed, and the workflow passes none, so its body step fails what it failed.
 - 2026-12-07, #865: `ship-check.ps1` loses section 7, line-number citations of our own files,
   and section 17, cited commits `origin/main` does not reach, with section 17's
   unreachable-hash-caught and record-hash-not-read halves, its fixture repository and its
