@@ -171,8 +171,11 @@
     dot-source factorio-lib.ps1, and runs a stand-in rig in a scratch directory that must leave a
     report in .rig-reports/ there holding its head, its printed line and its throw. The
     unsourcing-rig-caught half plants a rig of each kind, and the unreported-run-caught half
-    requires a stand-in named as no rig is to be caught leaving no report. It loads no map, so it
-    cannot see a real rig's report; the section comment has the rest.
+    requires a stand-in named as no rig is to be caught leaving no report. The stand-in's report
+    also compares the game with the mods' floor (#873), and the game-floor-compared half hands that
+    comparison a version line and a floor that match, differ and are missing, and requires
+    nothing, a warning naming both, and what was missing. It loads no map, so it cannot see a real
+    rig's report; the section comment has the rest.
 
     SECTION 16 HAS A -SelfTest AND NO FLOOR (#812). It fails the run, naming each path, when a
     tracked file's contents or its index entry differ from what they were before section 1 read
@@ -251,13 +254,14 @@
     Test-SameColour itself failed the pair above.
 
 .PARAMETER SelfTest
-    Run the checks as usual, then prove fourteen things a green run cannot: the shared -SelfTest
+    Run the checks as usual, then prove fifteen things a green run cannot: the shared -SelfTest
     runner the tools submodule holds -- that it numbers halves from the list it was given and
     refuses a half it cannot show ran -- section 6's scripts/ and tools/ half, section 9, in both
     directions, section 10's two assertions, each in both directions, section 12's two scans of the
     lines, each in both directions, section 13 in both directions, section 14 in both directions,
     and section 15's two checks, the first in both directions and the second on a stand-in the
-    library keeps no report for, and section 16 in both directions and through a run of this script,
+    library keeps no report for, and its report's comparison of the game with the mods' floor, on
+    lines handed in, and section 16 in both directions and through a run of this script,
     and section 18 in both directions, and section 19 in both
     directions, and section 20 in both directions, and section 21 in both directions, and section
     22 in both directions, all on documents planted in a temporary directory. Nothing here plants
@@ -1643,7 +1647,11 @@ foreach ($row in Find-LocalMainReads -Files @($mainReaders | Where-Object { $_ -
 # directory above the script's own, so the stand-in's lands in the scratch directory and not here.
 #
 # The stand-in's report reads the game's version as a probe's does, so where Factorio is installed
-# it is started with --version, and where it is not the report says the version was not read.
+# it is started with --version, and where it is not the report says the version was not read. The
+# report then compares that version with the mods' floor through Get-FloorLine (#873); the
+# scratch directory holds no info.json, so the stand-in's line says no floor was read, or no
+# version where the game is not installed, and the game-floor-compared half proves the
+# comparison on lines it hands in.
 #
 # WHAT IT CANNOT SEE: a real rig's report, which needs the game; run-gates.ps1 leaves one per rig.
 # A probe's: the probe branch is the same call with another directory. A dot-source written any
@@ -2409,6 +2417,33 @@ if ($SelfTest) {
                     throw "a stand-in the library keeps no report for was reported as: '$($lack -join '; ')'."
                 }
                 'a run that leaves no report in .rig-reports/ is caught.'
+            } }
+
+            @{ Name = 'game-floor-compared'; Body = {
+                # The stand-in's report holds whatever line Get-FloorLine gives, as every rig's and
+                # probe's does (#873), and none where the game is on its floor; where the game is
+                # not installed it is the no-version line, so the comparison itself is proved here
+                # on lines handed in, starting no game.
+                $line  = 'Version: 2.1.24 (build 87808, win64, steam, space-age)'
+                $floor = Get-ModFloor -InfoJsonText '{ "dependencies": ["base >= 2.1.24", "x >= 0.1.0"] }'
+                if ($floor -cne '2.1.24') { throw "the floor of base >= 2.1.24 was read as '$floor'." }
+                $same = Get-FloorLine -VersionLine $line -Floor '2.1.24'
+                if ($null -ne $same) { throw "a game on its floor printed '$same'." }
+                $differs = Get-FloorLine -VersionLine $line -Floor '2.1.23'
+                if ($differs -notmatch 'WARNING' -or -not $differs.Contains('2.1.24') -or -not $differs.Contains('2.1.23')) {
+                    throw "a game of 2.1.24 on a floor of 2.1.23 printed '$differs', which names not both or warns not."
+                }
+                $cases = [ordered]@{
+                    'no game'  = (Get-FloorLine -VersionLine 'not read: no Factorio.exe' -Floor '2.1.24')
+                    'no floor' = (Get-FloorLine -VersionLine $line -Floor (Get-ModFloor -InfoJsonText '{ "dependencies": ["base"] }'))
+                    'no file'  = (Get-FloorLine -VersionLine $line -Floor (Get-ModFloor -InfoJsonText $null))
+                }
+                foreach ($k in $cases.Keys) {
+                    if (-not $cases[$k] -or $cases[$k] -match 'WARNING' -or $cases[$k] -notmatch 'not compared') {
+                        throw "with $k the line was '$($cases[$k])': wanted what was missing, and no mismatch warning."
+                    }
+                }
+                'a game on its floor prints nothing, one off it a warning naming both versions, and a missing game, floor or info.json what was missing and no warning.'
             } }
 
             @{ Name = 'tree-change-caught'; Body = {
