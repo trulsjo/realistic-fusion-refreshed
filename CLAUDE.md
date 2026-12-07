@@ -273,7 +273,10 @@ prefix. One format, no exceptions:
 to. That page is shared with `grado-factorio-modpack` and the tooling repo, so a rule change is one
 edit instead of three. If the submodule is not initialised, read it at
 <https://github.com/trulsjo/grado-factorio-tools/blob/main/docs/commit-convention.md> — but that
-shows `main`, which may be ahead of the commit this repo has pinned.
+shows `main`, which may be ahead of the commit this repo has pinned. One of its rules, under
+*Citing a ticket*: a message cites its ticket with `Refs #N` and never a closing keyword, which
+the shared check refuses from the tools pin `a5a905c` on, and a pull request's body closes the
+ticket.
 
 Four things are this repository's own, because all four are its domain rather than shared
 mechanics:
@@ -293,9 +296,7 @@ mechanics:
   opening with `none` and saying why, as `Dated-Line: none, it renames a variable`. It is written
   among the trailers, and the hook reads it on any line of the message, so a last paragraph that
   also holds `Refs #N`, which git does not read as trailers, still carries it. The `commit-msg`
-  hook refuses such a commit without it, and says when it honoured one. A message cites its
-  ticket with `Refs #N` and never a closing keyword, which the shared check refuses from the
-  tools pin `a5a905c` on: a pull request's body closes the ticket.
+  hook refuses such a commit without it, and says when it honoured one.
 
 Example:
 
