@@ -50,9 +50,11 @@ with what it printed. The shell's chain of parent processes, the Claude Code and
 #919's commit "✨ feat(repo): warn when a run's game is not the mods' floor", as it stood then,
 three commits beyond `6baf81b`; #919 was rebased afterwards, so that copy is on no branch now. The
 branch's next commit was at 16:58:27, after the last round, so every spawn was made from that
-commit. Its tree bears on no result here: no agent read it, each worktree started at `6baf81b`, and
-the one thing the note draws from the checkout, that the worktrees did not start from it, rests on
-the agents' reports of `6baf81b`, which `origin/main` reaches.
+commit. Its tree is not needed to check the agents' reported starting commit: each reported
+`6baf81b`, which `origin/main` reaches, and that is what shows the worktrees did not start from
+the checkout. Whether the checkout bears on a spawn being refused, this probe does not say: what
+the tool reads from it while setting up isolation was not read, and #901's refusal named the
+protected checkout.
 
 **Each of the twenty spawns** asked for a background agent on the Haiku model with
 `isolation: "worktree"`, named `Isolated spawn probe <round>-<n>`, with this prompt, the same for
