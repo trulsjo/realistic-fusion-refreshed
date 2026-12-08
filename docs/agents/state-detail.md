@@ -737,3 +737,8 @@ One line for each change to a gate, newest last, with its date and its ticket.
   Section 15 runs its stand-in a third time with a directory named `info.json`, and counts four
   checks; with the read unguarded it failed, its report lacking the stand-in's line, its throw
   and the not-read line, 3 of 235 checks.
+- 2026-12-08, #873, from #919's panel review: the game-floor-compared half requires each line not
+  compared to be its own reason, word for word, where it had required only "not compared", and
+  gains an `info.json` that does not parse and one that cannot be read. Run alone, it failed with
+  the no-game reason swapped for the no-floor one, and with `Get-ModFloor`'s `catch` removed,
+  both of which the half before passed.

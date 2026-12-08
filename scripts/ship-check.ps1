@@ -2456,11 +2456,10 @@ if ($SelfTest) {
             } }
 
             @{ Name = 'game-floor-compared'; Body = {
-                # The stand-in's report holds whatever line Get-FloorLine gives, as every rig's and
-                # probe's does (#873), and none where the game is on its floor. Its scratch
-                # directory holds no info.json, so the stand-in's line says no floor was read, or no
-                # version where the game is not installed; the comparison itself is proved here on
-                # lines handed in, starting no game.
+                # Section 15's stand-in holds the line Start-RunReport writes, off the floor, on it
+                # and with an info.json it cannot read (#873). This holds the lines for each other
+                # thing that can be missing, handed in, starting no game: each must give its own
+                # reason, so a reason given for another case, or a parse error let through, fails.
                 $line  = 'Version: 2.1.24 (build 87808, win64, steam, space-age)'
                 $floor = Get-ModFloor -InfoJsonText '{ "dependencies": ["base >= 2.1.24", "x >= 0.1.0"] }'
                 if ($floor -cne '2.1.24') { throw "the floor of base >= 2.1.24 was read as '$floor'." }
@@ -2485,19 +2484,26 @@ if ($SelfTest) {
                     # library.
                     'no dependencies field' = (Get-FloorLine -VersionLine $line -Floor (& {
                         Set-StrictMode -Version Latest; Get-ModFloor -InfoJsonText '{ "name": "x" }' }))
+                    # Get-ModFloor's catch turns a parse error into no floor, and must not throw.
+                    'an info.json that does not parse' = (Get-FloorLine -VersionLine $line -Floor (Get-ModFloor -InfoJsonText '{ bad'))
+                    'an info.json that cannot be read' = (Get-FloorLine -VersionLine $line -Floor $null -FloorUnread 'locked')
                 }
-                # A line the game printed, in a shape not taken, is not said to be no version.
-                foreach ($k in 'a four-part version', 'a patch run into letters', 'a version line in another shape') {
-                    if ($cases[$k] -notmatch 'holds no major\.minor\.patch') {
-                        throw "with $k the line was '$($cases[$k])': wanted that the version line holds no major.minor.patch."
+                $noVersion = 'not compared: this run read no game version.'
+                $noPatch   = 'not compared: the game''s version line holds no major.minor.patch after "Version:".'
+                $noFloor   = 'not compared: no base >= version was read from realistic-fusion-refreshed/info.json.'
+                $want = [ordered]@{
+                    'no game' = $noVersion; 'a four-part version' = $noPatch
+                    'a patch run into letters' = $noPatch; 'a version line in another shape' = $noPatch
+                    'no floor' = $noFloor; 'no file' = $noFloor; 'no dependencies field' = $noFloor
+                    'an info.json that does not parse' = $noFloor
+                    'an info.json that cannot be read' = 'not compared: realistic-fusion-refreshed/info.json could not be read: locked'
+                }
+                foreach ($k in $want.Keys) {
+                    if ($cases[$k] -cne "  floor       $($want[$k])") {
+                        throw "with $k the line was '$($cases[$k])': wanted '  floor       $($want[$k])'."
                     }
                 }
-                foreach ($k in $cases.Keys) {
-                    if (-not $cases[$k] -or $cases[$k] -match 'WARNING' -or $cases[$k] -notmatch 'not compared') {
-                        throw "with $k the line was '$($cases[$k])': wanted what was missing, and no mismatch warning."
-                    }
-                }
-                'a game on its floor prints nothing, one off it a warning naming both versions, and a missing game, floor, dependencies field or info.json what was missing and no warning.'
+                'a game on its floor prints nothing, one off it a warning naming both versions, and each thing missing its own reason and no warning.'
             } }
 
             @{ Name = 'tree-change-caught'; Body = {
