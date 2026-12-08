@@ -1193,7 +1193,12 @@ function Get-FloorLine {
     $label = '  floor       '
     # The patch ends at a space or the line's end, so 2.1.24.7 or 2.1.24junk is not read as 2.1.24.
     if ($VersionLine -notmatch '^Version:\s*(\d+\.\d+\.\d+)(?=\s|$)') {
-        return "${label}not compared: this run read no game version."
+        # Start-RunReport writes "not read: ..." where the game did not run; any other line is one
+        # the game printed in a shape this does not take, and the report's game line shows it.
+        if (-not $VersionLine -or $VersionLine.StartsWith('not read:')) {
+            return "${label}not compared: this run read no game version."
+        }
+        return "${label}not compared: the game's version line holds no major.minor.patch after ""Version:""."
     }
     $game = $Matches[1]
     if (-not $Floor) {
