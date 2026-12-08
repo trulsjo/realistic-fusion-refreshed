@@ -1187,9 +1187,11 @@ function Get-FloorLine {
        game's major.minor.patch is the floor, a warning naming both where it is not, and what was
        missing where either was not read. It warns and never fails: a newer game is no defect,
        and a run on one still runs. $VersionLine is the first line `Factorio.exe --version`
-       printed, or the "not read: ..." Start-RunReport writes in its place. #>
+       printed, or the "not read: ..." Start-RunReport writes in its place. $FloorUnread is why
+       info.json, there, could not be read, which is said in place of a comparison. #>
     param([AllowNull()] [AllowEmptyString()] [string] $VersionLine,
-          [AllowNull()] [AllowEmptyString()] [string] $Floor)
+          [AllowNull()] [AllowEmptyString()] [string] $Floor,
+          [AllowNull()] [AllowEmptyString()] [string] $FloorUnread)
     $label = '  floor       '
     # The patch ends at a space or the line's end, so 2.1.24.7 or 2.1.24junk is not read as 2.1.24.
     if ($VersionLine -notmatch '^Version:\s*(\d+\.\d+\.\d+)(?=\s|$)') {
@@ -1201,6 +1203,9 @@ function Get-FloorLine {
         return "${label}not compared: the game's version line holds no major.minor.patch after ""Version:""."
     }
     $game = $Matches[1]
+    if ($FloorUnread) {
+        return "${label}not compared: realistic-fusion-refreshed/info.json could not be read: $FloorUnread"
+    }
     if (-not $Floor) {
         return "${label}not compared: no base >= version was read from realistic-fusion-refreshed/info.json."
     }
@@ -1264,8 +1269,15 @@ function Start-RunReport {
     Write-Host "  date        $((Get-Date).ToString('yyyy-MM-dd HH:mm:ss zzz', [cultureinfo]::InvariantCulture))"
     Write-Host "  game        $version"
     $info = Join-Path $root 'realistic-fusion-refreshed/info.json'
-    $infoText = if (Test-Path -LiteralPath $info) { Get-Content -Raw -LiteralPath $info }
-    $floorLine = Get-FloorLine -VersionLine $version -Floor (Get-ModFloor -InfoJsonText $infoText)
+    # A file that is there and cannot be read, locked or a directory of that name, is said so: the
+    # rigs set $ErrorActionPreference to Stop, and this line must not end a run (#873).
+    $infoText = $null
+    $infoUnread = $null
+    if (Test-Path -LiteralPath $info) {
+        try { $infoText = Get-Content -Raw -LiteralPath $info -ErrorAction Stop }
+        catch { $infoUnread = $_.Exception.Message }
+    }
+    $floorLine = Get-FloorLine -VersionLine $version -Floor (Get-ModFloor -InfoJsonText $infoText) -FloorUnread $infoUnread
     if ($floorLine) { Write-Host $floorLine }
     Write-Host ''
 }

@@ -730,3 +730,10 @@ One line for each change to a gate, newest last, with its date and its ticket.
   not take, as `Factorio 2.1.25`, is said to hold no major.minor.patch after "Version:". The
   game-floor-compared half requires that wording of the three lines that are not taken, and
   failed on the message before.
+- 2026-12-08, #873, from #919's panel review: `Start-RunReport` reads `info.json` in a `try`, so
+  one that is there and cannot be read, locked or a directory of that name, gives "not compared:
+  realistic-fusion-refreshed/info.json could not be read" through `Get-FloorLine`'s new
+  `-FloorUnread`, where it had ended the run under the rigs' `$ErrorActionPreference = 'Stop'`.
+  Section 15 runs its stand-in a third time with a directory named `info.json`, and counts four
+  checks; with the read unguarded it failed, its report lacking the stand-in's line, its throw
+  and the not-read line, 3 of 235 checks.

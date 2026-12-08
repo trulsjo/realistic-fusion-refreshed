@@ -172,11 +172,13 @@
     report in .rig-reports/ there holding its head, its printed line and its throw. The
     unsourcing-rig-caught half plants a rig of each kind, and the unreported-run-caught half
     requires a stand-in named as no rig is to be caught leaving no report. The stand-in runs
-    twice, on a game that is a script printing `Version: 2.1.24`, handed to it in FACTORIO_EXE,
-    against an info.json planted in its scratch directory: with a floor of 0.0.1 its report must
-    hold the warning naming both versions, and with a floor of 2.1.24 no floor line (#873). So it
-    starts no game. The game-floor-compared half hands the comparison the lines that are missing.
-    It loads no map, so it cannot see a real rig's report; the section comment has the rest.
+    three times, on a game that is a script printing `Version: 2.1.24`, handed to it in
+    FACTORIO_EXE, so it starts no game, against an info.json planted in its scratch directory
+    (#873): with a floor of 0.0.1 its report must hold the warning naming both versions; with a
+    floor of 2.1.24, no floor line; and with a directory named info.json, which cannot be read, a
+    line saying so and the stand-in's own line and throw after it, so the read ended no run. The
+    game-floor-compared half hands the comparison the lines that are missing. It loads no map, so
+    it cannot see a real rig's report; the section comment has the rest.
 
     SECTION 16 HAS A -SelfTest AND NO FLOOR (#812). It fails the run, naming each path, when a
     tracked file's contents or its index entry differ from what they were before section 1 read
@@ -1675,10 +1677,15 @@ function Test-RigReport {
         `Version: $GameVersion`, handed to the stand-in in FACTORIO_EXE, and the floor an info.json
         planted where Start-RunReport reads Power's, so no game is started (#873).  #>
     param([Parameter(Mandatory)] [string] $Root, [Parameter(Mandatory)] [string] $Name,
-          [string] $GameVersion = '2.1.24', [string] $Floor = '0.0.1')
+          [string] $GameVersion = '2.1.24', [string] $Floor = '0.0.1', [switch] $InfoJsonUnreadable)
     $dir = New-Item -ItemType Directory -Force -Path (Join-Path $Root 'scripts')
     $mod = New-Item -ItemType Directory -Force -Path (Join-Path $Root 'realistic-fusion-refreshed')
-    "{ ""dependencies"": [""base >= $Floor""] }" | Set-Content -LiteralPath (Join-Path $mod 'info.json') -Encoding utf8
+    if ($InfoJsonUnreadable) {
+        # A directory where the file should be: Test-Path finds it and Get-Content cannot read it.
+        New-Item -ItemType Directory -Force -Path (Join-Path $mod 'info.json') | Out-Null
+    } else {
+        "{ ""dependencies"": [""base >= $Floor""] }" | Set-Content -LiteralPath (Join-Path $mod 'info.json') -Encoding utf8
+    }
     $game = Join-Path $Root 'game-stand-in.ps1'
     "'Version: $GameVersion (build 0, stand-in)'" | Set-Content -LiteralPath $game -Encoding utf8
     $lib = Join-Path $PSScriptRoot 'factorio-lib.ps1'
@@ -1698,7 +1705,10 @@ function Test-RigReport {
     @('rig report', '  command     pwsh -File scripts/', '  date        ', '  game        ',
       'rf-planted-line', 'rf-planted-throw') | Where-Object { -not $text.Contains($_) } |
         ForEach-Object { "the report lacks '$_'" }
-    if ($GameVersion -ceq $Floor) {
+    if ($InfoJsonUnreadable) {
+        $unread = '  floor       not compared: realistic-fusion-refreshed/info.json could not be read: '
+        if (-not $text.Contains($unread)) { "the report lacks '$unread'" }
+    } elseif ($GameVersion -ceq $Floor) {
         if ($text.Contains('  floor       ')) { "a game on its floor, $Floor, still left a floor line" }
     } else {
         $warning = "  floor       WARNING: this game is $GameVersion, and the mods' floor is $Floor"
@@ -1706,15 +1716,18 @@ function Test-RigReport {
     }
 }
 
-$checks += 3
+$checks += 4
 foreach ($rig in Find-UnsourcedRigs -Files @(Get-ChildItem $PSScriptRoot -Filter 'check-*.ps1' | ForEach-Object FullName)) {
     $failures.Add("scripts/$(Split-Path -Leaf $rig) does not dot-source factorio-lib.ps1, so its runs leave no report in .rig-reports/.")
 }
-# Off the floor, then on it: a warning naming both versions, then no floor line at all.
-foreach ($run in @(@{ Floor = '0.0.1'; Said = 'off its floor' }, @{ Floor = '2.1.24'; Said = 'on its floor' })) {
+# Off the floor, then on it: a warning naming both versions, then no floor line at all. Then with
+# an info.json that cannot be read: a line saying so, and the stand-in's own line and throw after
+# it, so the read did not end the run.
+foreach ($run in @(@{ Floor = '0.0.1'; Said = 'off its floor' }, @{ Floor = '2.1.24'; Said = 'on its floor' },
+                   @{ Floor = '2.1.24'; Said = 'with an info.json it cannot read'; Unreadable = $true })) {
     $rigScratch = Join-Path ([IO.Path]::GetTempPath()) ('rf-rigreport-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
     try {
-        foreach ($lack in Test-RigReport -Root $rigScratch -Name 'check-planted.ps1' -GameVersion '2.1.24' -Floor $run.Floor) {
+        foreach ($lack in Test-RigReport -Root $rigScratch -Name 'check-planted.ps1' -GameVersion '2.1.24' -Floor $run.Floor -InfoJsonUnreadable:([bool] $run.Unreadable)) {
             $failures.Add("section 15's stand-in rig, which prints a line and throws, on a game $($run.Said): $lack. See Start-RunReport in scripts/factorio-lib.ps1.")
         }
     } finally { Remove-Item -LiteralPath $rigScratch -Recurse -Force -ErrorAction SilentlyContinue }
