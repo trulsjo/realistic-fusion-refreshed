@@ -47,9 +47,10 @@ with what it printed. The shell's chain of parent processes, the Claude Code and
 `C:/src/factorio/_probe-882-1a.txt`, outside the repository.
 
 **The session's checkout** was the branch `probe-isolated-spawns-882`, made at 16:18:53 UTC at
-`0ebd9a2`, "✨ feat(repo): warn when a run's game is not the mods' floor", three commits beyond
-`6baf81b`. Its next commit was at 16:58:27, after the last round, so every spawn was made from
-`0ebd9a2`.
+#919's commit "✨ feat(repo): warn when a run's game is not the mods' floor", as it stood then,
+three commits beyond `6baf81b`; #919 was rebased afterwards, so that copy is on no branch now. The
+branch's next commit was at 16:58:27, after the last round, so every spawn was made from that
+commit.
 
 **Each of the twenty spawns** asked for a background agent on the Haiku model with
 `isolation: "worktree"`, named `Isolated spawn probe <round>-<n>`, with this prompt, the same for
