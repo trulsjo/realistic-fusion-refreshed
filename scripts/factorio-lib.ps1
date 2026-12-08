@@ -1191,7 +1191,8 @@ function Get-FloorLine {
     param([AllowNull()] [AllowEmptyString()] [string] $VersionLine,
           [AllowNull()] [AllowEmptyString()] [string] $Floor)
     $label = '  floor       '
-    if ($VersionLine -notmatch '^Version:\s*(\d+\.\d+\.\d+)') {
+    # The patch ends at a space or the line's end, so 2.1.24.7 or 2.1.24junk is not read as 2.1.24.
+    if ($VersionLine -notmatch '^Version:\s*(\d+\.\d+\.\d+)(?=\s|$)') {
         return "${label}not compared: this run read no game version."
     }
     $game = $Matches[1]

@@ -721,3 +721,7 @@ One line for each change to a gate, newest last, with its date and its ticket.
   both versions, and on it, whose report must hold no floor line, and counts three checks where it
   counted two. Section 15 failed with the line's write disabled, naming the missing warning, and
   with the floor test made never to match, naming the floor line left on the floor.
+- 2026-12-08, #873, from #919's panel review: `Get-FloorLine` reads a game's version only where
+  its patch ends at a space or the line's end, so `Version: 2.1.24.7` and `Version: 2.1.24junk`
+  are not compared rather than read as 2.1.24. The game-floor-compared half gains both, which
+  failed on the pattern before, and a line that ends at its patch, which is still read.

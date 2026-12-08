@@ -2453,12 +2453,18 @@ if ($SelfTest) {
                 if ($floor -cne '2.1.24') { throw "the floor of base >= 2.1.24 was read as '$floor'." }
                 $same = Get-FloorLine -VersionLine $line -Floor '2.1.24'
                 if ($null -ne $same) { throw "a game on its floor printed '$same'." }
+                # The patch may end the line, and still be read.
+                $bare = Get-FloorLine -VersionLine 'Version: 2.1.24' -Floor '2.1.24'
+                if ($null -ne $bare) { throw "a version line ending at its patch, on its floor, printed '$bare'." }
                 $differs = Get-FloorLine -VersionLine $line -Floor '2.1.23'
                 if ($differs -notmatch 'WARNING' -or -not $differs.Contains('2.1.24') -or -not $differs.Contains('2.1.23')) {
                     throw "a game of 2.1.24 on a floor of 2.1.23 printed '$differs', which names not both or warns not."
                 }
                 $cases = [ordered]@{
                     'no game'  = (Get-FloorLine -VersionLine 'not read: no Factorio.exe' -Floor '2.1.24')
+                    # A patch that runs on is not read as 2.1.24, so neither is matched to it.
+                    'a four-part version' = (Get-FloorLine -VersionLine 'Version: 2.1.24.7 (build 1)' -Floor '2.1.24')
+                    'a patch run into letters' = (Get-FloorLine -VersionLine 'Version: 2.1.24junk' -Floor '2.1.24')
                     'no floor' = (Get-FloorLine -VersionLine $line -Floor (Get-ModFloor -InfoJsonText '{ "dependencies": ["base"] }'))
                     'no file'  = (Get-FloorLine -VersionLine $line -Floor (Get-ModFloor -InfoJsonText $null))
                     # Read under strict mode, as probe-hidden-prototypes.ps1 dot-sources the
