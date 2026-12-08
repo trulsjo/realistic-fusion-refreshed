@@ -102,8 +102,8 @@ Every agent reported `6baf81bb8ea59f8f39618eec3cae614f0f1bc022`, which was `orig
 the head of the branch the session was on, three commits beyond it. Each reported its own directory,
 `.claude/worktrees/agent-<id>`.
 
-**While the agents ran, each worktree was locked by the session's own `claude.exe`.** Read during
-round 1a, before any agent had finished, one of the five entries:
+**Before any agent had reported, each worktree was locked by the session's own `claude.exe`.** That
+was read once, in round 1a, and one of its five entries was:
 
 ```
 worktree C:/src/factorio/realistic-fusion-refreshed/.claude/worktrees/agent-a0d3e640e88d31041
@@ -116,10 +116,18 @@ The other four were the same but for the id. That is the shape of the lock lines
 passes left on refused worktrees, as #882's body and its comment on #901's pass quote them, with
 the session's own pid.
 
+**After its agent had reported, a worktree still listed carried no lock line.** Every other read
+that listed a probe worktree came after that worktree's agent had reported: in round 1a as the
+completion notices arrived, and in 1b, 2a and 2b before the notices of the agents it listed.
+Each read printed `git worktree list --porcelain` through `grep -E "^worktree|^locked"`, so a lock
+line would have shown, and none did. When between the two reads each lock was lifted was not
+read.
+
 **A probe agent's worktree, clean and never checked out, was taken down by the harness when the
 agent finished**: the directory, its entry under `.git/worktrees/` and its branch. In rounds 1b, 2a
-and 2b, read between notices, a finished agent's worktree was gone while an unfinished one's was
-still listed, with no lock line, and after the last notice nothing of the round was left. A
+and 2b, read between notices, the worktree of an agent whose completion notice had come was gone,
+while that of an agent which had reported and sent no notice yet was still listed, with no lock
+line, and after the last notice nothing of the round was left. A
 reviewer's worktree on a real pass was not taken down; see the section on the two passes below.
 
 **Round 1a left two half-removed worktrees.** Between the agents' reports and their completion
