@@ -1654,8 +1654,10 @@ foreach ($row in Find-LocalMainReads -Files @($mainReaders | Where-Object { $_ -
 # names, and compares it with the floor in realistic-fusion-refreshed/info.json above the script
 # through Get-FloorLine (#873). Test-RigReport plants both in the scratch directory: a script that
 # prints `Version: 2.1.24` as the game, so none is started, and an info.json. It runs the stand-in
-# off its floor, which must leave the warning naming both versions, and on it, which must leave no
-# floor line, so a Start-RunReport that stops writing the line, or writes it on the floor, fails
+# three times: off its floor, which must leave the whole warning naming both versions; on it, which
+# must leave no floor line; and with a directory named info.json, which cannot be read, which must
+# leave a line saying so and the stand-in's own line and throw after it. So a Start-RunReport that
+# stops writing the line, writes it on the floor, or ends the run at an unreadable info.json fails
 # here. The game-floor-compared half proves the lines for what is missing.
 #
 # WHAT IT CANNOT SEE: a real rig's report, which needs the game; run-gates.ps1 leaves one per rig.
