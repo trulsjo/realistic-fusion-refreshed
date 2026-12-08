@@ -725,3 +725,8 @@ One line for each change to a gate, newest last, with its date and its ticket.
   its patch ends at a space or the line's end, so `Version: 2.1.24.7` and `Version: 2.1.24junk`
   are not compared rather than read as 2.1.24. The game-floor-compared half gains both, which
   failed on the pattern before, and a line that ends at its patch, which is still read.
+- 2026-12-08, #873, from #919's panel review: `Get-FloorLine` says a run read no game version only
+  where `Start-RunReport` wrote "not read:" or nothing; a line the game printed in a shape it does
+  not take, as `Factorio 2.1.25`, is said to hold no major.minor.patch after "Version:". The
+  game-floor-compared half requires that wording of the three lines that are not taken, and
+  failed on the message before.

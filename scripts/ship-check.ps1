@@ -2465,12 +2465,19 @@ if ($SelfTest) {
                     # A patch that runs on is not read as 2.1.24, so neither is matched to it.
                     'a four-part version' = (Get-FloorLine -VersionLine 'Version: 2.1.24.7 (build 1)' -Floor '2.1.24')
                     'a patch run into letters' = (Get-FloorLine -VersionLine 'Version: 2.1.24junk' -Floor '2.1.24')
+                    'a version line in another shape' = (Get-FloorLine -VersionLine 'Factorio 2.1.25' -Floor '2.1.24')
                     'no floor' = (Get-FloorLine -VersionLine $line -Floor (Get-ModFloor -InfoJsonText '{ "dependencies": ["base"] }'))
                     'no file'  = (Get-FloorLine -VersionLine $line -Floor (Get-ModFloor -InfoJsonText $null))
                     # Read under strict mode, as probe-hidden-prototypes.ps1 dot-sources the
                     # library.
                     'no dependencies field' = (Get-FloorLine -VersionLine $line -Floor (& {
                         Set-StrictMode -Version Latest; Get-ModFloor -InfoJsonText '{ "name": "x" }' }))
+                }
+                # A line the game printed, in a shape not taken, is not said to be no version.
+                foreach ($k in 'a four-part version', 'a patch run into letters', 'a version line in another shape') {
+                    if ($cases[$k] -notmatch 'holds no major\.minor\.patch') {
+                        throw "with $k the line was '$($cases[$k])': wanted that the version line holds no major.minor.patch."
+                    }
                 }
                 foreach ($k in $cases.Keys) {
                     if (-not $cases[$k] -or $cases[$k] -match 'WARNING' -or $cases[$k] -notmatch 'not compared') {
