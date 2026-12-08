@@ -28,8 +28,9 @@ its working directory. Four rounds of five:
 Before the first round `git worktree list` held only the main checkout and no `worktree-agent-*`
 branch existed. The session's `claude.exe` was pid 697504, by the shell's chain of parent
 processes: `pwsh` 233488, `cmd` 381708, `claude.exe` 697504. After each round, once every agent's
-completion notice had arrived, `git worktree list --porcelain`, `.claude/worktrees/`,
-`.git/worktrees/` and `git branch --list "worktree-agent-*"` were read from the main checkout. In
+completion notice had arrived, `git worktree list --porcelain`, `.claude/worktrees/` and
+`git branch --list "worktree-agent-*"` were read from the main checkout, and `.git/worktrees/`
+after 1a, 1b and 2a but not 2b; 1b's and 2a's reads were made just before the next round. In
 rounds 1b, 2a and 2b `git worktree list --porcelain` was also read from the main checkout between
 notices, and no command was run inside a worktree. What round 1a ran between notices is under
 Results.
@@ -81,9 +82,10 @@ reads, as printed, each from the main checkout:
   this read began and the other four while it ran,
   `git worktree list --porcelain | grep -E "^worktree|^locked"`: the main checkout and two
   entries, `agent-a0d3e640e88d31041` and `agent-ab667292f761216fb`, the agents whose notices came
-  last, and no `locked` line. Seven
-  seconds later `git worktree list --porcelain` listed the main checkout alone, while `ls .claude/worktrees` showed
-  both directories and `git branch --list "worktree-agent-*"` both branches.
+  last, and no `locked` line. Seven seconds later `git worktree list --porcelain` listed the main
+  checkout alone, while `ls .claude/worktrees` showed both directories and
+  `git branch --list "worktree-agent-*"` both branches. At 16:20:08 UTC, eleven seconds before the
+  cleanup, `ls .git/worktrees/` printed nothing.
 - **Round 1b, after every agent had reported, before three of the five completion notices**, the
   same `grep`: the main checkout and three entries, and no `locked` line. **Before round 2a**: the
   main checkout alone, `.claude/worktrees/` and `.git/worktrees/` empty, no `worktree-agent-*`
@@ -95,7 +97,7 @@ reads, as printed, each from the main checkout:
 - **Round 2b, after both of the second message's agents had reported and before their completion
   notices**, the same `grep`: the main checkout and those two entries, and no `locked` line.
   **After the last notice**: the main checkout alone, `.claude/worktrees/` empty, no
-  `worktree-agent-*` branch.
+  `worktree-agent-*` branch; `.git/worktrees/` was not read.
 
 The cleanup's commands, run from the main checkout after round 1a, as printed:
 
