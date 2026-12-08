@@ -45,6 +45,31 @@ with what it printed. The shell's chain of parent processes, the Claude Code and
 `HERDR_ENV` are read there too. Round 1a's first listing was also written to
 `C:/src/factorio/_probe-882-1a.txt`, outside the repository.
 
+**The session's checkout** was the branch `probe-isolated-spawns-882`, made at 16:18:53 UTC at
+`0ebd9a2`, "✨ feat(repo): warn when a run's game is not the mods' floor", three commits beyond
+`6baf81b`. Its next commit was at 16:58:27, after the last round, so every spawn was made from
+`0ebd9a2`.
+
+**Each of the twenty spawns** asked for a background agent on the Haiku model with
+`isolation: "worktree"`, named `Isolated spawn probe <round>-<n>`, with this prompt, the same for
+all:
+
+```
+You are one of several agents in a probe of the Agent tool's worktree isolation. Do only this, read-only: run `git rev-parse HEAD` and `pwd` (or `Get-Location`) in your working directory, and report both lines verbatim, nothing else. Change no file, make no commit, run nothing else, install or download nothing.
+```
+
+**Each completion notice's `duration_ms`**, the source of the run times under *What it suggests*:
+
+| Round | Agent `<n>`: id, `duration_ms` |
+|---|---|
+| 1a | 1: `ab667292f761216fb`, 18 673; 2: `a4cf77a848ae7f660`, 18 056; 3: `a861e8bdf8a7dd552`, 18 209; 4: `a41f4948d27c2ea63`, 16 988; 5: `a0d3e640e88d31041`, 17 018 |
+| 1b | 1: `a813e74e01c04c35d`, 15 251; 2: `a90ade9cc73b0cecd`, 15 173; 3: `ae0f0a29c99201afb`, 18 407; 4: `acf3e14f7f62d8af0`, 19 880; 5: `a152f2f705ca587e7`, 16 734 |
+| 2a | 1: `ac066ccff07042859`, 18 413; 2: `af86f63a1f7740c49`, 20 466; 3: `adc417e0f4ffd51d9`, 17 951; 4: `a48c51bba34c7a937`, 30 247; 5: `a359dc8ea4e36d65e`, 18 171 |
+| 2b | 1: `a26117ee38ed2bbd8`, 17 869; 2: `aab38fa2bffde8801`, 17 822; 3: `ad90d1bbf57addcae`, 15 956; 4: `aad832d9a9d5ae65c`, 20 299; 5: `ad2f9fc6950a44a4a`, 21 196 |
+
+From 15 173 to 30 247 ms. In 2a and 2b, agents 1 to 3 were the first message and 4 and 5 the
+second.
+
 What can be run again is the probe itself, by its steps under Method; what cannot is this run. The
 reads, as printed, each from the main checkout:
 
@@ -190,7 +215,7 @@ These suggestions are not decisions. Step 2 is not changed here.
   intermittent, so this does not rule the count out as one condition among others.
 - **The probe did not reproduce the conditions of a real pass.** A reviewer checks out the pull
   request's head and reads the change, on the two passes above for 45 to 153 seconds. A probe
-  agent did neither, and by their completion notices ran for 15 to 30 seconds. The refusal may
+  agent did neither, and by their completion notices ran for 15.2 to 30.2 seconds. The refusal may
   depend on one of those, and this probe cannot say which.
 - **One thing the probe did see is close to two refusals.** #901's said, as #882's comment on
   that pass quotes it, that "the protected checkout C:/src/factorio/realistic-fusion-refreshed has
