@@ -2,7 +2,7 @@
 
 Measured 2026-12-07 ([#882](https://github.com/trulsjo/realistic-fusion-refreshed/issues/882)) on
 **Claude Code 2.1.337** with git 2.56.1.windows.1, Windows 11, in a session not running under
-herdr (`HERDR_ENV` unset). **A claim here was measured by this session, or read from the record it names (a review-figures row, the ticket, a page under `docs/agents/`); one marked *Inferred* is concluded from the claims it names.** Nothing in `/plugin-pass` or
+herdr (`HERDR_ENV` unset). **A claim here was measured by this session, or read from the record it names (a review-figures row, the ticket, a page under `docs/agents/`); one marked *Inferred* is concluded from the claims it names.** What the session measured is in its transcript, which no commit holds; *The records, and what cannot be read again* says where, and quotes the reads. Nothing in `/plugin-pass` or
 `docs/agents/plugin-pass.md` changes with this note.
 
 ## The question
@@ -33,6 +33,60 @@ completion notice had arrived, `git worktree list --porcelain`, `.claude/worktre
 rounds 1b, 2a and 2b `git worktree list --porcelain` was also read from the main checkout between
 notices, and no command was run inside a worktree. What round 1a ran between notices is under
 Results.
+
+## The records, and what cannot be read again
+
+**This probe is not a `scripts/probe-*.ps1`, so it left nothing in `.probe-reports/`.** It was run
+by hand with the Agent tool, and what it read lives in the session transcript of 2026-12-07, session
+`8588ff55-0b50-4b45-b093-97493c4cdabc`, a JSONL file in Claude Code's projects directory on the
+machine the probe ran on. No commit holds it, and it cannot be read from anywhere else. It holds the
+spawns, each agent's report, each completion notice with its `duration_ms`, and every command below
+with what it printed. The shell's chain of parent processes, the Claude Code and git versions and
+`HERDR_ENV` are read there too. Round 1a's first listing was also written to
+`C:/src/factorio/_probe-882-1a.txt`, outside the repository.
+
+What can be run again is the probe itself, by its steps under Method; what cannot is this run. The
+reads, as printed, each from the main checkout:
+
+- **Round 1a, before any agent had reported**, `git worktree list --porcelain`: the main checkout,
+  then five `.claude/worktrees/agent-<id>` entries, each at `HEAD 6baf81b…` on its
+  `worktree-agent-<id>` branch with a `locked claude agent agent-<id> (pid 697504)` line. One is
+  quoted under Results.
+- **Round 1a, after every agent had reported, as the completion notices arrived**, one before
+  this read began and the other four while it ran,
+  `git worktree list --porcelain | grep -E "^worktree|^locked"`: the main checkout and two
+  entries, `agent-a0d3e640e88d31041` and `agent-ab667292f761216fb`, the agents whose notices came
+  last, and no `locked` line. Seven
+  seconds later `git worktree list --porcelain` listed the main checkout alone, while `ls .claude/worktrees` showed
+  both directories and `git branch --list "worktree-agent-*"` both branches.
+- **Round 1b, after every agent had reported, before three of the five completion notices**, the
+  same `grep`: the main checkout and three entries, and no `locked` line. **Before round 2a**: the
+  main checkout alone, `.claude/worktrees/` and `.git/worktrees/` empty, no `worktree-agent-*`
+  branch.
+- **Round 2a, after every agent had reported, before the last completion notice**, the same
+  `grep`: the main checkout and one entry, the last agent's, and no `locked` line. **Before
+  round 2b**: the main checkout alone, `.claude/worktrees/` and `.git/worktrees/` empty, no
+  `worktree-agent-*` branch.
+- **Round 2b, after both of the second message's agents had reported and before their completion
+  notices**, the same `grep`: the main checkout and those two entries, and no `locked` line.
+  **After the last notice**: the main checkout alone, `.claude/worktrees/` empty, no
+  `worktree-agent-*` branch.
+
+The cleanup's commands, run from the main checkout after round 1a, as printed:
+
+```
+for d in .claude/worktrees/agent-a0d3e640e88d31041 .claude/worktrees/agent-ab667292f761216fb; do [ "$(find "$d" -mindepth 1 | wc -l)" = 1 ] && rm -r "$d" && echo "removed $d"; done
+git branch -d worktree-agent-a0d3e640e88d31041 worktree-agent-ab667292f761216fb
+ls -A .claude/worktrees
+git worktree prune -v
+```
+
+```
+removed .claude/worktrees/agent-a0d3e640e88d31041
+removed .claude/worktrees/agent-ab667292f761216fb
+Deleted branch worktree-agent-a0d3e640e88d31041 (was 6baf81b).
+Deleted branch worktree-agent-ab667292f761216fb (was 6baf81b).
+```
 
 ## Results
 
