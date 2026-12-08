@@ -149,7 +149,9 @@ As `/plugin-pass` step 4 does, and only for the probe's own:
 
 - **The two directories from 1a**: each held only the `.git` file, with nothing to lose, and was
   removed with `rm -r`. `git worktree remove` was not tried, since `git worktree list` no longer
-  listed them.
+  listed them. They were removed at 16:20:19 UTC, five seconds before round 1b's first spawn, so
+  no later spawn ran beside a directory holding only a `.git` file, and none of the fifteen bears
+  on the third suggestion below.
 - **The two branches from 1a**: each was 0 commits beyond `origin/main` and was deleted with
   `git branch -d`.
 - **Locks**: none had to be lifted, because no locked worktree was left: every one was gone by its
