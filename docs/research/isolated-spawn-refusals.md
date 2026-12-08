@@ -152,17 +152,24 @@ Each read printed `git worktree list --porcelain` through `grep -E "^worktree|^l
 line would have shown, and none did. When between the two reads each lock was lifted was not
 read.
 
-**In rounds 1b, 2a and 2b, a probe agent's worktree, clean and never checked out, was gone by the
-time its completion notice came**: the directory, its entry under `.git/worktrees/` and its branch.
-The session removed none of those, and ran nothing that could; *Inferred* from that, and not read:
-the harness took them down. **Round 1a differs**: each of its five entries in `git worktree list`
-was gone by the notices too, but the two worktrees the session ran `git status` in kept their
-directory and their branch, which the session removed afterwards; the next paragraph and Cleanup
-have them. What was read is when each part went, against the reports and the notices. In rounds 1b,
-2a and 2b, read between notices, the worktree of an agent whose completion notice had come was gone,
-while that of an agent which had reported and sent no notice yet was still listed, with no lock
-line, and after the last notice nothing of the round was left. A
-reviewer's worktree on a real pass was not taken down; see the section on the two passes below.
+**In rounds 1b, 2a and 2b, nothing of a probe agent's worktree, clean and never checked out, was
+found once the round was over.** The session removed none of it, and ran nothing that could;
+*Inferred* from that, and not read: the harness took it down. What was read, and when:
+
+- **Between notices, one `git worktree list` read a round**, after the agents of every worktree it
+  listed had reported. The entries of agents whose completion notice had come were gone; those of
+  agents that had reported and sent no notice yet were still listed, with no lock line. When each
+  entry went, against its own agent's notice, was not read.
+- **The directories under `.claude/worktrees/` and the `worktree-agent-*` branches** were read
+  only after a round: after 1b and 2a just before the next round, after 2b once its last notice
+  had come. None was found. **`.git/worktrees/`** was read after 1b and 2a and found empty, and
+  was not read after 2b.
+
+**Round 1a differs.** Its read as the notices arrived listed two entries, and a read seven seconds
+later none; but the two worktrees the session ran `git status` in kept their directory and their
+branch, which the session removed afterwards. The next paragraph and Cleanup have them.
+
+A reviewer's worktree on a real pass was not taken down; see the section on the two passes below.
 
 **Round 1a left two half-removed worktrees.** After the agents' reports, as their completion
 notices arrived, the session ran `git -C <worktree> status --short` in each worktree `git worktree list`
@@ -184,9 +191,9 @@ As `/plugin-pass` step 4 does, and only for the probe's own:
   on the third suggestion below.
 - **The two branches from 1a**: each was 0 commits beyond `origin/main` and was deleted with
   `git branch -d`.
-- **Locks**: none had to be lifted, because no worktree was left registered: every entry in
-  `git worktree list`, with its lock, was gone by its agent's completion notice, as Results says,
-  round 1a's two included.
+- **Locks**: none had to be lifted, because no worktree was left registered: each read after a
+  round found the main checkout alone in `git worktree list`, after round 1a too, so no lock line
+  was left.
 - **Other processes**: no worktree was locked by any process other than the session's own.
 
 Nothing the probe made is left.
