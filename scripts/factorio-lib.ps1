@@ -1273,10 +1273,10 @@ function Start-RunReport {
     # rigs set $ErrorActionPreference to Stop, and this line must not end a run (#873).
     $infoText = $null
     $infoUnread = $null
-    if (Test-Path -LiteralPath $info) {
-        try { $infoText = Get-Content -Raw -LiteralPath $info -ErrorAction Stop }
-        catch { $infoUnread = $_.Exception.Message }
-    }
+    # Test-Path is inside the try too: a path past the length limit makes it throw under Stop.
+    try {
+        if (Test-Path -LiteralPath $info) { $infoText = Get-Content -Raw -LiteralPath $info -ErrorAction Stop }
+    } catch { $infoUnread = $_.Exception.Message }
     $floorLine = Get-FloorLine -VersionLine $version -Floor (Get-ModFloor -InfoJsonText $infoText) -FloorUnread $infoUnread
     if ($floorLine) { Write-Host $floorLine }
     Write-Host ''

@@ -746,3 +746,7 @@ One line for each change to a gate, newest last, with its date and its ticket.
   line, through "the build they are tested on (ADR 0041).", where it had stopped at the floor's
   number, so a report naming 0.0.10 passed where 0.0.1 was planted. With `Test-RigReport` planting
   `base >= 0.0.10` and expecting 0.0.1, the check before passed and this one fails.
+- 2026-12-08, #873, from #919's panel review: `Start-RunReport`'s `Test-Path` on `info.json` moved
+  inside the `try` that holds the read, since under `Stop` it throws `PathTooLongException` on a
+  path past the length limit. No check holds it: a rig whose root is that long cannot run, and
+  shadowing `Test-Path` in a scratch rig did not reach the library's call.
