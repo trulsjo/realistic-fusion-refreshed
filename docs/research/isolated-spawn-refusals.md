@@ -125,15 +125,17 @@ Each read printed `git worktree list --porcelain` through `grep -E "^worktree|^l
 line would have shown, and none did. When between the two reads each lock was lifted was not
 read.
 
-**A probe agent's worktree, clean and never checked out, was taken down by the harness when the
-agent finished**: the directory, its entry under `.git/worktrees/` and its branch. In rounds 1b, 2a
+**A probe agent's worktree, clean and never checked out, was gone by the time its completion notice
+came**: the directory, its entry under `.git/worktrees/` and its branch. The session removed none of
+them, and ran nothing that could; *Inferred* from that, and not read: the harness took them down.
+What was read is when each went, against the reports and the notices. In rounds 1b, 2a
 and 2b, read between notices, the worktree of an agent whose completion notice had come was gone,
 while that of an agent which had reported and sent no notice yet was still listed, with no lock
 line, and after the last notice nothing of the round was left. A
 reviewer's worktree on a real pass was not taken down; see the section on the two passes below.
 
-**Round 1a left two half-removed worktrees.** Between the agents' reports and their completion
-notices, the session ran `git -C <worktree> status --short` in each worktree `git worktree list`
+**Round 1a left two half-removed worktrees.** After the agents' reports, as their completion
+notices arrived, the session ran `git -C <worktree> status --short` in each worktree `git worktree list`
 still listed, which were two of the five, and then an `ls` loop that matched none.
 Those two, `agent-a0d3e640e88d31041` and `agent-ab667292f761216fb`, were then left as a directory
 holding only a `.git` file, `gitdir: ../../../.git/worktrees/agent-<id>`, which named an entry that
@@ -150,7 +152,8 @@ As `/plugin-pass` step 4 does, and only for the probe's own:
   listed them.
 - **The two branches from 1a**: each was 0 commits beyond `origin/main` and was deleted with
   `git branch -d`.
-- **Locks**: none had to be lifted, because the harness had removed every locked worktree itself.
+- **Locks**: none had to be lifted, because no locked worktree was left: every one was gone by its
+  agent's completion notice, as Results says.
 - **Other processes**: no worktree was locked by any process other than the session's own.
 
 Nothing the probe made is left.
@@ -191,9 +194,10 @@ These suggestions are not decisions. Step 2 is not changed here.
   that pass quotes it, that "the protected checkout C:/src/factorio/realistic-fusion-refreshed has
   git metadata that could not be resolved", and to "remove the corrupt .git entry"; #916's row
   says the two refused worktrees held no checkout. Round 1a left a `.git` file naming metadata
-  that was gone, in the two worktrees the session had read while the harness was removing them:
-  in agent worktrees, not in the protected checkout #901's names. *Inferred* from that likeness,
-  and not tested: a git command run in a reviewer's worktree while the harness tears it down can
+  that was gone, in the two worktrees the session had read while they were being removed, by the
+  harness as Results infers: in agent worktrees, not in the protected checkout #901's names.
+  *Inferred* from that likeness, and not tested: a git command run in a reviewer's worktree while
+  it is torn down can
   leave what a later isolation check refuses. If so, step 2 would avoid running anything in a
   reviewer's worktree until its completion notice has arrived.
 - **The twenty worktrees started at the commit `main` and `origin/main` both held, not at the
