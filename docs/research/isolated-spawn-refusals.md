@@ -98,8 +98,10 @@ Deleted branch worktree-agent-ab667292f761216fb (was 6baf81b).
 | 2b | three, then two | 5 | 0 | nothing |
 
 **No spawn of the twenty was refused**, so there is no refusal text to record from this probe.
-Every agent reported `6baf81bb8ea59f8f39618eec3cae614f0f1bc022`, which was `origin/main`, and not
-the head of the branch the session was on, three commits beyond it. Each reported its own directory,
+Every agent reported `6baf81bb8ea59f8f39618eec3cae614f0f1bc022`, and not the head of the branch the
+session was on, three commits beyond it. That commit was both `origin/main` and the local `main`:
+`git reflog show main`, read on 2026-12-08, has the local `main` at it from 2026-11-23 and no later
+entry, so which of the two the tool starts from cannot be told from this run. Each reported its own directory,
 `.claude/worktrees/agent-<id>`.
 
 **Before any agent had reported, each worktree was locked by the session's own `claude.exe`.** That
@@ -194,11 +196,12 @@ These suggestions are not decisions. Step 2 is not changed here.
   and not tested: a git command run in a reviewer's worktree while the harness tears it down can
   leave what a later isolation check refuses. If so, step 2 would avoid running anything in a
   reviewer's worktree until its completion notice has arrived.
-- **The worktree starts at `origin/main`, not at the branch the session is on.** On #901 the
-  refused worktree sat at `main`'s head, by #882's comment on that pass, and so did all twenty
-  here. `docs/agents/plugin-pass.md`
-  already allows for it: a reviewer's brief gives the pull request's head, and its first command
-  is `git checkout --detach` to it. This probe bears that out, and asks nothing new of step 2.
+- **The twenty worktrees started at the commit `main` and `origin/main` both held, not at the
+  branch the session was on.** On #901 the refused worktree sat at `main`'s head, by #882's
+  comment on that pass. Whether the tool starts from `main` or from `origin/main`, the probe
+  cannot say, since the two were the same commit. `docs/agents/plugin-pass.md` already allows for
+  either: a reviewer's brief gives the pull request's head, and its first command is
+  `git checkout --detach` to it. This probe asks nothing new of step 2.
 
 The `!` fallback was not exercised, so this note says nothing about why it made no worktree on
 #881.
