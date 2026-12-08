@@ -3,7 +3,8 @@
 # script's header (grado-factorio-tools#247). It reads this file from its clones of GitHub's main,
 # so a change here measures nothing until it is merged.
 #
-# One form for each way .githooks/ and .github/workflows/gates.yml run a tools script, the
+# One form for each way .githooks/, .github/workflows/gates.yml and .claude/settings.json run a
+# tools script, the
 # -SelfTest of every tools script this repository runs or loads (grado-factorio-tools#318, ruling
 # 3), and each script of this repository's own that a gate runs and that reaches into vendor/.
 # The pull request body rule in docs/agents/issue-tracker.md runs pr-body-check.ps1 on a file, and
@@ -28,6 +29,35 @@
         # gates.yml runs both; the body form once for each of the last two merged pull requests.
         @{ Name = 'pr-body-check-selftest'; From = 'tools'; Script = 'pr-body-check.ps1'; Args = @('-SelfTest') }
         @{ Name = 'pr-body-check-body'; From = 'tools'; Script = 'pr-body-check.ps1'; Args = @('-Body', '{prbody:last-merged:2}') }
+        # gates.yml runs both on the whole tree, as written there, and since #865 nothing else here
+        # checks line-number citations or cited commits.
+        @{ Name = 'line-cite-check-selftest'; From = 'tools'; Script = 'line-cite-check.ps1'; Args = @('-SelfTest') }
+        @{ Name = 'line-cite-check-tree'; From = 'tools'; Script = 'line-cite-check.ps1'; Args = @('-Foreign', '__|Script @|ORIG/|PORT/|_reference/|RealisticFusion|(?<![\w-])base/', '-MinCitations', '10', '-MinContinuations', '8') }
+        @{ Name = 'cited-commit-check-selftest'; From = 'tools'; Script = 'cited-commit-check.ps1'; Args = @('-SelfTest') }
+        @{ Name = 'cited-commit-check-tree'; From = 'tools'; Script = 'cited-commit-check.ps1'; Args = @('-Exempt', 'docs/adr/,docs/agents/state-detail.md,docs/agents/code-review-history.md,docs/agents/code-review-evidence.md,docs/agents/review-figures.md') }
+        # The pre-PR review's skill runs it over origin/main...HEAD. A clone of main has no branch,
+        # so the range form reads main's last 20 commits instead.
+        @{ Name = 'absolute-words-selftest'; From = 'tools'; Script = 'absolute-words.ps1'; Args = @('-SelfTest') }
+        @{ Name = 'absolute-words-range'; From = 'tools'; Script = 'absolute-words.ps1'; Args = @('-Range', 'HEAD~20..HEAD') }
+        # .githooks/pre-commit runs these on the staged scripts, and gates.yml runs none of them.
+        # The variable-case form reads the file whose $Count the check at 664cbbb read as spelt two
+        # ways, the refusal that moved the pin on #865.
+        @{ Name = 'comment-line-check-selftest'; From = 'tools'; Script = 'comment-line-check.ps1'; Args = @('-SelfTest') }
+        @{ Name = 'help-check-selftest'; From = 'tools'; Script = 'help-check.ps1'; Args = @('-SelfTest') }
+        @{ Name = 'param-check-selftest'; From = 'tools'; Script = 'param-check.ps1'; Args = @('-SelfTest') }
+        @{ Name = 'strict-list-check-selftest'; From = 'tools'; Script = 'strict-list-check.ps1'; Args = @('-SelfTest') }
+        @{ Name = 'variable-case-check-selftest'; From = 'tools'; Script = 'variable-case-check.ps1'; Args = @('-SelfTest') }
+        @{ Name = 'variable-case-check-bench'; From = 'tools'; Script = 'variable-case-check.ps1'; Args = @('scripts/bench-reactors.ps1') }
+        # The eight session hooks .claude/settings.json wires, each against that file, as gates.yml
+        # runs them (#861).
+        @{ Name = 'ask-before-download-selftest'; From = 'tools'; Script = 'ask-before-download.ps1'; Args = @('-SelfTest', '-Settings', '.claude/settings.json') }
+        @{ Name = 'refuse-backtick-substitution-selftest'; From = 'tools'; Script = 'refuse-backtick-substitution.ps1'; Args = @('-SelfTest', '-Settings', '.claude/settings.json') }
+        @{ Name = 'refuse-cd-into-mod-cache-selftest'; From = 'tools'; Script = 'refuse-cd-into-mod-cache.ps1'; Args = @('-SelfTest', '-Settings', '.claude/settings.json') }
+        @{ Name = 'refuse-git-discard-selftest'; From = 'tools'; Script = 'refuse-git-discard.ps1'; Args = @('-SelfTest', '-Settings', '.claude/settings.json') }
+        @{ Name = 'refuse-git-hook-skip-selftest'; From = 'tools'; Script = 'refuse-git-hook-skip.ps1'; Args = @('-SelfTest', '-Settings', '.claude/settings.json') }
+        @{ Name = 'refuse-hanging-bash-selftest'; From = 'tools'; Script = 'refuse-hanging-bash.ps1'; Args = @('-SelfTest', '-Settings', '.claude/settings.json') }
+        @{ Name = 'refuse-python-heredoc-selftest'; From = 'tools'; Script = 'refuse-python-heredoc.ps1'; Args = @('-SelfTest', '-Settings', '.claude/settings.json') }
+        @{ Name = 'warn-skipped-install-selftest'; From = 'tools'; Script = 'warn-skipped-install.ps1'; Args = @('-SelfTest', '-Settings', '.claude/settings.json') }
         # load-check.ps1 -FromZips builds the zips with it (docs/agents/shipping.md).
         @{ Name = 'pack-mods-selftest'; From = 'tools'; Script = 'pack-mods.ps1'; Args = @('-SelfTest') }
         # Every check that needs a third-party set is fed by it, from scripts/mod-sets.psd1, whose

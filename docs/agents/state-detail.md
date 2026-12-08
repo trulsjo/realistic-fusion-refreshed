@@ -678,7 +678,10 @@ One line for each change to a gate, newest last, with its date and its ticket.
   changed its code, one of them only in three strings of the self-test, and let the one that
   changed comments and help alone pass.
 - 2026-12-07, the tools pin moves from `664cbbb` to `a5a905c`, on #865's branch, measured with
-  `pin-measure.ps1` and `scripts/pin-forms.psd1`: no form's exit changes. It changes 25 of
+  `pin-measure.ps1` and `scripts/pin-forms.psd1`'s 39 forms, the table on #865: two exits
+  change, both from 1 to 0. `variable-case-check.ps1` on `bench-reactors.ps1` passes, and
+  `warn-skipped-install.ps1 -SelfTest` passes all 24 cases where 4 of 11 failed, because the old
+  self-test read this machine's global `core.hooksPath` into its fresh clone. It changes 25 of
   the shared scripts, the session hooks and `pr-body-check.ps1` among them; of the checks the git
   hooks and `ship-check.ps1` run, three change what they fail. The `commit-msg` hook's message
   check and the workflow's `commit-check.ps1` refuse a closing keyword before an issue
