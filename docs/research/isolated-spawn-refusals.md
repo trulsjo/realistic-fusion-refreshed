@@ -150,11 +150,14 @@ Each read printed `git worktree list --porcelain` through `grep -E "^worktree|^l
 line would have shown, and none did. When between the two reads each lock was lifted was not
 read.
 
-**A probe agent's worktree, clean and never checked out, was gone by the time its completion notice
-came**: the directory, its entry under `.git/worktrees/` and its branch. The session removed none of
-them, and ran nothing that could; *Inferred* from that, and not read: the harness took them down.
-What was read is when each went, against the reports and the notices. In rounds 1b, 2a
-and 2b, read between notices, the worktree of an agent whose completion notice had come was gone,
+**In rounds 1b, 2a and 2b, a probe agent's worktree, clean and never checked out, was gone by the
+time its completion notice came**: the directory, its entry under `.git/worktrees/` and its branch.
+The session removed none of those, and ran nothing that could; *Inferred* from that, and not read:
+the harness took them down. **Round 1a differs**: each of its five entries in `git worktree list`
+was gone by the notices too, but the two worktrees the session ran `git status` in kept their
+directory and their branch, which the session removed afterwards; the next paragraph and Cleanup
+have them. What was read is when each part went, against the reports and the notices. In rounds 1b,
+2a and 2b, read between notices, the worktree of an agent whose completion notice had come was gone,
 while that of an agent which had reported and sent no notice yet was still listed, with no lock
 line, and after the last notice nothing of the round was left. A
 reviewer's worktree on a real pass was not taken down; see the section on the two passes below.
@@ -179,8 +182,9 @@ As `/plugin-pass` step 4 does, and only for the probe's own:
   on the third suggestion below.
 - **The two branches from 1a**: each was 0 commits beyond `origin/main` and was deleted with
   `git branch -d`.
-- **Locks**: none had to be lifted, because no locked worktree was left: every one was gone by its
-  agent's completion notice, as Results says.
+- **Locks**: none had to be lifted, because no worktree was left registered: every entry in
+  `git worktree list`, with its lock, was gone by its agent's completion notice, as Results says,
+  round 1a's two included.
 - **Other processes**: no worktree was locked by any process other than the session's own.
 
 Nothing the probe made is left.
