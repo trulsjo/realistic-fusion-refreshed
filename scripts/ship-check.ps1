@@ -1711,7 +1711,7 @@ function Test-RigReport {
     } elseif ($GameVersion -ceq $Floor) {
         if ($text.Contains('  floor       ')) { "a game on its floor, $Floor, still left a floor line" }
     } else {
-        $warning = "  floor       WARNING: this game is $GameVersion, and the mods' floor is $Floor"
+        $warning = "  floor       WARNING: this game is $GameVersion, and the mods' floor is $Floor, the build they are tested on (ADR 0041)."
         if (-not $text.Contains($warning)) { "the report lacks '$warning'" }
     }
 }

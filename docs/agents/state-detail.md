@@ -742,3 +742,7 @@ One line for each change to a gate, newest last, with its date and its ticket.
   gains an `info.json` that does not parse and one that cannot be read. Run alone, it failed with
   the no-game reason swapped for the no-floor one, and with `Get-ModFloor`'s `catch` removed,
   both of which the half before passed.
+- 2026-12-08, #873, from #919's panel review: section 15's off-floor run requires the whole warning
+  line, through "the build they are tested on (ADR 0041).", where it had stopped at the floor's
+  number, so a report naming 0.0.10 passed where 0.0.1 was planted. With `Test-RigReport` planting
+  `base >= 0.0.10` and expecting 0.0.1, the check before passed and this one fails.
