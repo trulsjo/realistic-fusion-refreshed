@@ -171,13 +171,12 @@
     dot-source factorio-lib.ps1, and runs a stand-in rig in a scratch directory that must leave a
     report in .rig-reports/ there holding its head, its printed line and its throw. The
     unsourcing-rig-caught half plants a rig of each kind, and the unreported-run-caught half
-    requires a stand-in named as no rig is to be caught leaving no report. The stand-in's report
-    goes through the same comparison of the game with the mods' floor (#873), but its scratch
-    directory holds no info.json, so it says no floor was read, or no version where the game is
-    not installed, and compares nothing; the
-    game-floor-compared half hands the comparison a version line and a floor that match, differ
-    and are missing, and requires nothing, a warning naming both, and what was missing. It loads no
-    map, so it cannot see a real rig's report; the section comment has the rest.
+    requires a stand-in named as no rig is to be caught leaving no report. The stand-in runs
+    twice, on a game that is a script printing `Version: 2.1.24`, handed to it in FACTORIO_EXE,
+    against an info.json planted in its scratch directory: with a floor of 0.0.1 its report must
+    hold the warning naming both versions, and with a floor of 2.1.24 no floor line (#873). So it
+    starts no game. The game-floor-compared half hands the comparison the lines that are missing.
+    It loads no map, so it cannot see a real rig's report; the section comment has the rest.
 
     SECTION 16 HAS A -SelfTest AND NO FLOOR (#812). It fails the run, naming each path, when a
     tracked file's contents or its index entry differ from what they were before section 1 read
@@ -1649,12 +1648,13 @@ foreach ($row in Find-LocalMainReads -Files @($mainReaders | Where-Object { $_ -
 # report there holding the head, its line and its throw. The library puts a report in the
 # directory above the script's own, so the stand-in's lands in the scratch directory and not here.
 #
-# The stand-in's report reads the game's version as a probe's does, so where Factorio is installed
-# it is started with --version, and where it is not the report says the version was not read. The
-# report then compares that version with the mods' floor through Get-FloorLine (#873); the
-# scratch directory holds no info.json, so the stand-in's line says no floor was read, or no
-# version where the game is not installed, and the game-floor-compared half proves the
-# comparison on lines it hands in.
+# The stand-in's report reads the game's version as a probe's does, from the program FACTORIO_EXE
+# names, and compares it with the floor in realistic-fusion-refreshed/info.json above the script
+# through Get-FloorLine (#873). Test-RigReport plants both in the scratch directory: a script that
+# prints `Version: 2.1.24` as the game, so none is started, and an info.json. It runs the stand-in
+# off its floor, which must leave the warning naming both versions, and on it, which must leave no
+# floor line, so a Start-RunReport that stops writing the line, or writes it on the floor, fails
+# here. The game-floor-compared half proves the lines for what is missing.
 #
 # WHAT IT CANNOT SEE: a real rig's report, which needs the game; run-gates.ps1 leaves one per rig.
 # A probe's: the probe branch is the same call with another directory. A dot-source written any
@@ -1670,9 +1670,17 @@ function Find-UnsourcedRigs {
 
 function Test-RigReport {
     <#  Plant a stand-in named $Name under $Root/scripts, run it, and return what its report lacks:
-        nothing when it left one holding its head, its printed line and its throw.  #>
-    param([Parameter(Mandatory)] [string] $Root, [Parameter(Mandatory)] [string] $Name)
+        nothing when it left one holding its head, its printed line and its throw, and the floor
+        line Get-FloorLine gives for $GameVersion against $Floor. The game is a script that prints
+        `Version: $GameVersion`, handed to the stand-in in FACTORIO_EXE, and the floor an info.json
+        planted where Start-RunReport reads Power's, so no game is started (#873).  #>
+    param([Parameter(Mandatory)] [string] $Root, [Parameter(Mandatory)] [string] $Name,
+          [string] $GameVersion = '2.1.24', [string] $Floor = '0.0.1')
     $dir = New-Item -ItemType Directory -Force -Path (Join-Path $Root 'scripts')
+    $mod = New-Item -ItemType Directory -Force -Path (Join-Path $Root 'realistic-fusion-refreshed')
+    "{ ""dependencies"": [""base >= $Floor""] }" | Set-Content -LiteralPath (Join-Path $mod 'info.json') -Encoding utf8
+    $game = Join-Path $Root 'game-stand-in.ps1'
+    "'Version: $GameVersion (build 0, stand-in)'" | Set-Content -LiteralPath $game -Encoding utf8
     $lib = Join-Path $PSScriptRoot 'factorio-lib.ps1'
     @(
         '$ErrorActionPreference = ''Stop'''
@@ -1680,25 +1688,37 @@ function Test-RigReport {
         'Write-Output ''rf-planted-line'''
         'throw ''rf-planted-throw'''
     ) | Set-Content -LiteralPath (Join-Path $dir $Name) -Encoding utf8
-    & (Get-Process -Id $PID).Path -NoProfile -File (Join-Path $dir $Name) *> $null
+    $before = $env:FACTORIO_EXE
+    $env:FACTORIO_EXE = $game
+    try { & (Get-Process -Id $PID).Path -NoProfile -File (Join-Path $dir $Name) *> $null }
+    finally { $env:FACTORIO_EXE = $before }
     $report = Join-Path $Root ".rig-reports/$([IO.Path]::GetFileNameWithoutExtension($Name)).txt"
     if (-not (Test-Path -LiteralPath $report)) { return @("no report at .rig-reports/$(Split-Path -Leaf $report)") }
     $text = Get-Content -Raw -LiteralPath $report
     @('rig report', '  command     pwsh -File scripts/', '  date        ', '  game        ',
       'rf-planted-line', 'rf-planted-throw') | Where-Object { -not $text.Contains($_) } |
         ForEach-Object { "the report lacks '$_'" }
+    if ($GameVersion -ceq $Floor) {
+        if ($text.Contains('  floor       ')) { "a game on its floor, $Floor, still left a floor line" }
+    } else {
+        $warning = "  floor       WARNING: this game is $GameVersion, and the mods' floor is $Floor"
+        if (-not $text.Contains($warning)) { "the report lacks '$warning'" }
+    }
 }
 
-$checks += 2
+$checks += 3
 foreach ($rig in Find-UnsourcedRigs -Files @(Get-ChildItem $PSScriptRoot -Filter 'check-*.ps1' | ForEach-Object FullName)) {
     $failures.Add("scripts/$(Split-Path -Leaf $rig) does not dot-source factorio-lib.ps1, so its runs leave no report in .rig-reports/.")
 }
-$rigScratch = Join-Path ([IO.Path]::GetTempPath()) ('rf-rigreport-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
-try {
-    foreach ($lack in Test-RigReport -Root $rigScratch -Name 'check-planted.ps1') {
-        $failures.Add("section 15's stand-in rig, which prints a line and throws: $lack. See Start-RunReport in scripts/factorio-lib.ps1.")
-    }
-} finally { Remove-Item -LiteralPath $rigScratch -Recurse -Force -ErrorAction SilentlyContinue }
+# Off the floor, then on it: a warning naming both versions, then no floor line at all.
+foreach ($run in @(@{ Floor = '0.0.1'; Said = 'off its floor' }, @{ Floor = '2.1.24'; Said = 'on its floor' })) {
+    $rigScratch = Join-Path ([IO.Path]::GetTempPath()) ('rf-rigreport-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
+    try {
+        foreach ($lack in Test-RigReport -Root $rigScratch -Name 'check-planted.ps1' -GameVersion '2.1.24' -Floor $run.Floor) {
+            $failures.Add("section 15's stand-in rig, which prints a line and throws, on a game $($run.Said): $lack. See Start-RunReport in scripts/factorio-lib.ps1.")
+        }
+    } finally { Remove-Item -LiteralPath $rigScratch -Recurse -Force -ErrorAction SilentlyContinue }
+}
 
 # ----------------------------------------------------------------- the gate history in CLAUDE.md
 # 20. THE ROOT CLAUDE.md HOLDS NO MORE "since #" CLAUSES THAN ITS FLOOR ALLOWS (#874).

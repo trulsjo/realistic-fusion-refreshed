@@ -714,3 +714,10 @@ One line for each change to a gate, newest last, with its date and its ticket.
   lines and starts no game, and passed 30 of 30 halves. `check-confinement.ps1` on this machine's
   Steam 2.1.25 wrote the warning to its output and its report, and on `D:\factorio-2.1` at 2.1.24
   wrote no floor line.
+- 2026-12-08, #873, from #919's panel review: `ship-check.ps1` section 15 holds the floor line
+  `Start-RunReport` writes, where it had only held the report's head. `Test-RigReport` plants an
+  `info.json` and, in `FACTORIO_EXE`, a script that prints `Version: 2.1.24`, so its stand-in rig
+  starts no game; the section runs it off its floor, whose report must hold the warning naming
+  both versions, and on it, whose report must hold no floor line, and counts three checks where it
+  counted two. Section 15 failed with the line's write disabled, naming the missing warning, and
+  with the floor test made never to match, naming the floor line left on the floor.
