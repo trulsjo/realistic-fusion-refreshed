@@ -19,6 +19,9 @@ if ! command -v pwsh >/dev/null 2>&1; then
     echo "commit-msg: pwsh not found, so neither the message format nor the dated line was checked." >&2
     exit 0
 fi
+# dated-line.ps1 is found beside this file, and the tree it reads is the one being committed, which
+# differs where another tree commits through this repository's core.hooksPath (#923).
+HOOKS="$(cd "$(dirname "$0")" && pwd)" || exit 1
 ROOT="$(git rev-parse --show-toplevel)"
 CHECK="$ROOT/vendor/grado-factorio-tools/scripts/commit-check.ps1"
 status=0
@@ -30,5 +33,5 @@ else
 fi
 # -Root is the default git gives too, as it runs the hook at the top of the working tree; it is
 # passed so the check reads that tree whatever directory pwsh starts it in.
-pwsh -NoProfile -File "$ROOT/.githooks/dated-line.ps1" -Root "$ROOT" "$1" || status=1
+pwsh -NoProfile -File "$HOOKS/dated-line.ps1" -Root "$ROOT" "$1" || status=1
 exit $status
