@@ -751,7 +751,8 @@ One line for each change to a gate, newest last, with its date and its ticket.
   path past the length limit. No check holds it: a rig whose root is that long cannot run, and
   shadowing `Test-Path` in a scratch rig did not reach the library's call.
 - 2026-12-10, #924: every scratch repository that the self-tests of `ship-check.ps1` and
-  `dated-line.ps1` commit in sets `core.hooksPath` to an empty directory of its own, so a global
+  `dated-line.ps1` commit in sets `core.hooksPath` to an empty directory of its own, until
+  `dated-line.ps1`'s wiring case points it at that repository's copy of `.githooks`, so a global
   hooks path the person running them has set no longer decides a half; one that refused a
   `.gitmodules` holding a path under the user profile had failed `read-key-follows-its-inputs`.
   The self-test of `run-gates.ps1` already committed through `-c core.hooksPath`. Shown on this
