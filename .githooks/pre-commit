@@ -55,9 +55,14 @@ unsaved() {
 }
 trap 'unsaved $?' EXIT
 
+# gates-running.ps1 is found beside this file, and asked about the tree being committed, where
+# run-gates.ps1 writes its marker. The two differ where another tree commits through this
+# repository's core.hooksPath, as run-gates.ps1 -SelfTest's scratch tree does, which has no
+# .githooks/ of its own (#923). Read before the cd, since git may give $0 relative to where it ran.
+hooks="$(cd "$(dirname "$0")" && pwd)" || exit 1
 root="$(git rev-parse --show-toplevel)"
 cd "$root" || exit 1
-pwsh -NoProfile -File "$root/.githooks/gates-running.ps1" -Root "$root" || exit 1
+pwsh -NoProfile -File "$hooks/gates-running.ps1" -Root "$root" || exit 1
 
 tools="$root/vendor/grado-factorio-tools/scripts"
 if [ ! -f "$tools/markdown-check.ps1" ]; then
