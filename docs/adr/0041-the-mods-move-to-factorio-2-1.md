@@ -60,12 +60,13 @@ chose in [#922's
 triage](https://github.com/trulsjo/realistic-fusion-refreshed/issues/922#issuecomment-7592483480)
 to keep the floor and set `FACTORIO_EXE` to `D:\factorio-2.1\bin\x64\factorio.exe` in the tracked
 `.claude/settings.json`, as true-nukes-refreshed's does, rather than move the floor to 2.1.25. So
-2.1.24 is again the build the gates run on there, whatever Steam installs next, for every run
-started from a Claude Code session in this repository. **A run started from a shell outside
-Claude Code does not read that file**, and still takes Steam's build unless the variable is set in
-that shell. A game gate's record made on that machine from 2026-11-24 until this amendment, by a
-session with the variable unset, ran on 2.1.25 (*Inferred*, from the dates above); such a rig
-report says so in its `game` line and in the floor warning #873 added.
+2.1.24 is again the build the gates run on there, whatever Steam installs next, for a run started
+from a Claude Code session in this repository that names no other game with `-FactorioExe`. **A
+run started from a shell outside Claude Code does not read that file**, and still takes Steam's
+build unless the variable is set in that shell. A game gate's record made on that machine from
+2026-11-24 until this amendment, by a session with the variable unset, ran on 2.1.25
+(*Inferred*, from the dates above); such a rig report says so in its `game` line and in the floor
+warning #873 added.
 
 ## Context
 
