@@ -752,11 +752,11 @@ One line for each change to a gate, newest last, with its date and its ticket.
   shadowing `Test-Path` in a scratch rig did not reach the library's call.
 - 2026-12-10, #924: every scratch repository that the self-tests of `ship-check.ps1` and
   `dated-line.ps1` commit in sets `core.hooksPath` to an empty directory of its own, until
-  `dated-line.ps1`'s wiring case points it at that repository's copy of `.githooks`, and every git
-  command of `tools/compare-sheets.py --self-test`, which `run-gates.ps1` runs, passes one with
-  `-c`, so a global hooks path the person running them has set no longer decides a half; one that
-  refused a `.gitmodules` holding a path under the user profile had failed
-  `read-key-follows-its-inputs`. `ship-check.ps1` fails a half whose `git config` of the path
+  `dated-line.ps1`'s wiring case points it at that repository's copy of `.githooks`, and the git
+  helper of `tools/compare-sheets.py --self-test`, which `run-gates.ps1` runs, passes one with `-c`
+  to each git command it runs, so a global hooks path the person running them has set no longer
+  decides a half; one that refused a `.gitmodules` holding a path under the user profile had
+  failed `read-key-follows-its-inputs`. `ship-check.ps1` fails a half whose `git config` of the path
   fails, and the other two fail where the path git reads for their commits, a global one
   included, is not that directory. The self-test of `run-gates.ps1` already committed through
   `-c core.hooksPath`. Shown on this machine with `TEMP` under the profile: `ship-check.ps1
