@@ -23,6 +23,9 @@ fi
 # differs where another tree commits through this repository's core.hooksPath (#923). Git Bash's
 # pwd -W gives the directory as C:/..., which pwsh reads with MSYS_NO_PATHCONV=1 set too, where a
 # /c/... path is handed over unconverted and refused; a shell whose pwd has no -W gives its own.
+# Where core.hooksPath is absolute, a linked worktree shares it, so a commit there runs the
+# dated-line.ps1 beside the hook it names, not the worktree's own: a branch that changes the
+# script is run by its commits only where the hooks path names that branch's .githooks.
 HOOKS="$(cd "$(dirname "$0")" && { pwd -W 2>/dev/null || pwd; })" || exit 1
 ROOT="$(git rev-parse --show-toplevel)"
 CHECK="$ROOT/vendor/grado-factorio-tools/scripts/commit-check.ps1"
