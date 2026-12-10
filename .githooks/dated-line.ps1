@@ -317,6 +317,12 @@ try {
     $noHooks = Join-Path $repo '.git/no-hooks'
     New-Item -ItemType Directory -Path $noHooks -Force | Out-Null
     git -C $repo config core.hooksPath $noHooks
+    # The value git reads for the fixture, a global one included, so a run on a machine with no
+    # global hooks path fails too where the line above is missing.
+    $read = git -C $repo config --get core.hooksPath
+    if ($read -ne $noHooks) {
+        throw "the scratch repository's core.hooksPath reads '$read', not its empty $noHooks"
+    }
     Write-Fixture 'scripts/ship-check.ps1' $gate
     Write-Fixture 'scripts/check-foo.ps1' $gate
     Write-Fixture 'scripts/other.ps1' $gate

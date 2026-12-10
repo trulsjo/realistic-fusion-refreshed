@@ -139,9 +139,9 @@ def self_test():
         hooks = os.path.join(root, ".git", "no-hooks")
 
         def git(*args):
-            subprocess.run(["git", "-C", root, "-c", "user.name=t", "-c", "user.email=t@t",
-                            "-c", f"core.hooksPath={hooks}", *args],
-                           check=True, capture_output=True)
+            return subprocess.run(["git", "-C", root, "-c", "user.name=t", "-c", "user.email=t@t",
+                                   "-c", f"core.hooksPath={hooks}", *args],
+                                  check=True, capture_output=True, text=True).stdout
 
         def plant(colour):
             # The sheet one colour, with the footprint's top-left tile marked.
@@ -154,6 +154,14 @@ def self_test():
 
         git("init", "-q", "-b", "main")
         os.makedirs(hooks)
+        # The value the helper's commits read, a global one included, so the check fails too on a
+        # machine with no global hooks path where the helper does not set it.
+        try:
+            read = git("config", "--get", "core.hooksPath").strip()
+        except subprocess.CalledProcessError:
+            read = None
+        if read != hooks:
+            wrong.append(f"the scratch repository's core.hooksPath reads {read!r}, not its empty {hooks!r}")
         plant(colours[0])
         git("add", "-A")
         git("commit", "-q", "-m", "first")
