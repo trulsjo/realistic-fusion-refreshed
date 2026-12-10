@@ -2004,6 +2004,7 @@ if ($SelfTest) {
         $none = Join-Path $Path '.git/no-hooks'
         New-Item -ItemType Directory -Path $none -Force | Out-Null
         git -C $Path config core.hooksPath $none
+        if ($LASTEXITCODE -ne 0) { throw "could not set core.hooksPath in $Path" }
     }
 
     # Section 19's repository: a manifest per machine committed on main, which origin/main points
