@@ -48,6 +48,25 @@ mod's sheets (*Inferred*, from each line the window added to them, read at `74c1
 Decision and the Consequences below are left as they were written, 2.1.23 included: where they say a claim pins to 2.1.23 or a figure is
 re-measured on it, read 2.1.24 from 2026-11-15.
 
+**Amended 2026-12-10 by [#922](https://github.com/trulsjo/realistic-fusion-refreshed/issues/922):
+the floor stays `base >= 2.1.24`, and the gates are pointed at a 2.1.24 install rather than at
+Steam's.** Steam updated the development machine's Factorio again. On 2026-12-07 its
+`Factorio.exe` printed `Version: 2.1.25 (build 88022, win64, steam)` for `--version`, the file was
+last written on 2026-11-24 at 04:37, and Steam's `logs/content_log.txt` has its last update of
+Factorio finishing at 04:38:49 that day (*Measured*, and the version read again on 2026-12-10).
+`D:\factorio-2.1` still held 2.1.24: its `doc-html/runtime-api.json` gives
+`"application_version":"2.1.24"`, read on 2026-12-07 and again on 2026-12-10 (*Measured*). Truls
+chose in [#922's
+triage](https://github.com/trulsjo/realistic-fusion-refreshed/issues/922#issuecomment-7592483480)
+to keep the floor and set `FACTORIO_EXE` to `D:\factorio-2.1\bin\x64\factorio.exe` in the tracked
+`.claude/settings.json`, as true-nukes-refreshed's does, rather than move the floor to 2.1.25. So
+2.1.24 is again the build the gates run on there, whatever Steam installs next, for every run
+started from a Claude Code session in this repository. **A run started from a shell outside
+Claude Code does not read that file**, and still takes Steam's build unless the variable is set in
+that shell. A game gate's record made on that machine from 2026-11-24 until this amendment, by a
+session with the variable unset, ran on 2.1.25 (*Inferred*, from the dates above); such a rig
+report says so in its `game` line and in the floor warning #873 added.
+
 ## Context
 
 **ADR 0008's trigger has fired.** It deferred 2.1 to "when 2.1 is stable". On 2026-10-24
