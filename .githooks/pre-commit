@@ -60,7 +60,10 @@ trap 'unsaved $?' EXIT
 # repository's core.hooksPath, as run-gates.ps1 -SelfTest's scratch tree does, which has no
 # .githooks/ of its own (#923). Git Bash's pwd -W gives the directory as C:/..., which pwsh reads
 # with MSYS_NO_PATHCONV=1 set too, where a /c/... path is handed over unconverted and refused;
-# a shell whose pwd has no -W gives its own path.
+# a shell whose pwd has no -W gives its own path. Where core.hooksPath is absolute, a linked
+# worktree shares it, so a commit there runs the gates-running.ps1 beside the hook it names, not
+# the worktree's own: a branch that changes the script is run by its commits only where the
+# hooks path names that branch's .githooks.
 hooks="$(cd "$(dirname "$0")" && { pwd -W 2>/dev/null || pwd; })" || exit 1
 root="$(git rev-parse --show-toplevel)"
 cd "$root" || exit 1
