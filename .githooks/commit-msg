@@ -20,8 +20,10 @@ if ! command -v pwsh >/dev/null 2>&1; then
     exit 0
 fi
 # dated-line.ps1 is found beside this file, and the tree it reads is the one being committed, which
-# differs where another tree commits through this repository's core.hooksPath (#923).
-HOOKS="$(cd "$(dirname "$0")" && pwd)" || exit 1
+# differs where another tree commits through this repository's core.hooksPath (#923). Git Bash's
+# pwd -W gives the directory as C:/..., which pwsh reads with MSYS_NO_PATHCONV=1 set too, where a
+# /c/... path is handed over unconverted and refused; a shell whose pwd has no -W gives its own.
+HOOKS="$(cd "$(dirname "$0")" && { pwd -W 2>/dev/null || pwd; })" || exit 1
 ROOT="$(git rev-parse --show-toplevel)"
 CHECK="$ROOT/vendor/grado-factorio-tools/scripts/commit-check.ps1"
 status=0
