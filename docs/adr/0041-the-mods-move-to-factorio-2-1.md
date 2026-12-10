@@ -68,9 +68,11 @@ started after it). **A run started from a shell outside Claude Code does not rea
 still takes Steam's build unless the variable is set in that shell (*Inferred*, from the file
 being Claude Code's settings). A game gate's record made on that machine from 2026-11-24 until
 this amendment, by a session with the variable unset, ran on 2.1.25 (*Inferred*, from the dates
-above). Such a rig report names 2.1.25 in its `game` line; one written by a branch that carried
-#873's floor warning, which was running on #919's branch by 2026-12-07 and reached `main` on
-2026-12-08, prints the warning as well.
+above). Such a rig report names 2.1.25 in its `game` line (*Inferred*, from the report's `game`
+line being the game's own `--version`; of that window's reports only the one #922 quotes, from
+#919's branch, was read). One written by a branch that carried #873's floor warning prints the
+warning as well: the warning was running on #919's branch by 2026-12-07, as #922 quotes that
+report, and reached `main` on 2026-12-08, the committer date of `2fd0999` (*Measured*, both).
 
 ## Context
 
