@@ -1994,6 +1994,18 @@ if ($SelfTest) {
         ) | Set-Content -LiteralPath $Path -Encoding utf8
     }
 
+    # A fixture's repository, whose core.hooksPath is an empty directory of its own, so that no
+    # hook runs on what it commits: a global core.hooksPath the person running this has set would
+    # otherwise decide whether a half passes, as one did that refused a .gitmodules holding a path
+    # under the user profile (#924). None of these halves tests a hook.
+    function Initialize-ScratchRepo([string] $Path) {
+        git -C $Path init -q -b main 2>&1 | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw "could not make a scratch repository in $Path" }
+        $none = Join-Path $Path '.git/no-hooks'
+        New-Item -ItemType Directory -Path $none -Force | Out-Null
+        git -C $Path config core.hooksPath $none
+    }
+
     # Section 19's repository: a manifest per machine committed on main, which origin/main points
     # at, then each rewritten on a branch with the figures given. $OnMain maps a machine to main's
     # figures ($null for a manifest main lacks, @{} for one without the fields), $Branch to the
@@ -2004,7 +2016,7 @@ if ($SelfTest) {
         $write = { param([string] $m, [hashtable] $f)
             New-Item -ItemType Directory -Force -Path "$root/$RENDERED/$m" | Out-Null
             (@{ machine = $m } + $f) | ConvertTo-Json | Set-Content -LiteralPath "$root/$RENDERED/$m/manifest.json" -Encoding utf8 }
-        git -C $root init -q -b main
+        Initialize-ScratchRepo $root
         foreach ($m in $OnMain.Keys) { if ($null -ne $OnMain[$m]) { & $write $m $OnMain[$m] } }
         git -C $root add -A
         git -C $root -c user.name=t -c user.email=t@t commit -q --allow-empty -m 'main'
@@ -2616,7 +2628,7 @@ if ($SelfTest) {
                 $root = Join-Path $planted ('key-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
                 New-Item -ItemType Directory -Path $root -Force | Out-Null
                 $git = { git -C $root -c user.name=t -c user.email=t@t @args; if ($LASTEXITCODE) { throw "git $args failed in $root" } }
-                & $git init -q -b main
+                Initialize-ScratchRepo $root
                 'one' | Set-Content -LiteralPath "$root/a.txt" -Encoding utf8
                 & $git add -A; & $git commit -q -m 'on main'
                 & $git update-ref refs/remotes/origin/main HEAD
@@ -2675,7 +2687,7 @@ if ($SelfTest) {
                 }
                 $unborn = "$root-unborn"
                 New-Item -ItemType Directory -Path $unborn -Force | Out-Null
-                git -C $unborn init -q -b main 2>&1 | Out-Null
+                Initialize-ScratchRepo $unborn
                 git -C $unborn -c protocol.file.allow=always fetch -q $url 'main:refs/remotes/origin/main' 2>&1 | Out-Null
                 if (-not (git -C $unborn rev-parse --verify --quiet 'origin/main^{commit}' 2>$null) -or
                     (git -C $unborn rev-parse --verify --quiet 'HEAD^{commit}' 2>$null)) {
@@ -2694,7 +2706,7 @@ if ($SelfTest) {
                 $parent = "$root-parent"
                 New-Item -ItemType Directory -Path $parent -Force | Out-Null
                 $pg = { git -C $parent -c user.name=t -c user.email=t@t -c protocol.file.allow=always @args 2>&1 | Out-Null }
-                & $pg init -q -b main
+                Initialize-ScratchRepo $parent
                 'p' | Set-Content -LiteralPath "$parent/p.txt" -Encoding utf8
                 & $pg add -A; & $pg commit -q -m p
                 & $pg submodule add -q $url sub; & $pg commit -q -m sub

@@ -311,6 +311,12 @@ try {
     git -C $repo config user.name 'self-test'
     git -C $repo config user.email 'self-test@example.invalid'
     git -C $repo config core.autocrlf false
+    # No hook runs on the fixture's commits until the wiring case below points core.hooksPath at
+    # its copy of .githooks: an empty directory of its own, so a global core.hooksPath the person
+    # running this has set cannot refuse them (#924).
+    $noHooks = Join-Path $repo '.git/no-hooks'
+    New-Item -ItemType Directory -Path $noHooks -Force | Out-Null
+    git -C $repo config core.hooksPath $noHooks
     Write-Fixture 'scripts/ship-check.ps1' $gate
     Write-Fixture 'scripts/check-foo.ps1' $gate
     Write-Fixture 'scripts/other.ps1' $gate
