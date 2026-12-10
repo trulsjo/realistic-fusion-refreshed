@@ -134,8 +134,13 @@ def self_test():
         base = os.path.join(root, *RENDERED.split("/"), "m")
         os.makedirs(base)
 
+        # An empty directory of the repository's own as its hooks path, so a global core.hooksPath
+        # the person running this has set cannot refuse its commits (#924).
+        hooks = os.path.join(root, ".git", "no-hooks")
+
         def git(*args):
-            subprocess.run(["git", "-C", root, "-c", "user.name=t", "-c", "user.email=t@t", *args],
+            subprocess.run(["git", "-C", root, "-c", "user.name=t", "-c", "user.email=t@t",
+                            "-c", f"core.hooksPath={hooks}", *args],
                            check=True, capture_output=True)
 
         def plant(colour):
@@ -148,6 +153,7 @@ def self_test():
                 json.dump({"frame": {"pixels_per_tile": ppt, "margin_tiles": margin, "tiles": list(tiles)}}, f)
 
         git("init", "-q", "-b", "main")
+        os.makedirs(hooks)
         plant(colours[0])
         git("add", "-A")
         git("commit", "-q", "-m", "first")
