@@ -393,14 +393,13 @@ vocabulary is `GLOSSARY.md`'s Art section.
 ### Code review
 
 **`docs/agents/code-review.md` states this repository's four review rules,
+`docs/agents/review-session.md` holds the session's half of the second and fourth,
 `docs/agents/plugin-pass.md` holds the plugin pass's half of the fourth, and this file states none
 of them** (#630). Read the section named when its condition holds:
 
 - **A branch is ready for its pull request, or an implement skill says to close out with
   `/code-review`**: *A review before the pull request, and the plugin pass after it*, for the
   pre-PR review. `/pre-pr-review` runs it.
-- **A review is being run**: `docs/agents/review-session.md`, for what the session does from
-  handing over the diff to the last edit of the body.
 - **Before the first commit on a branch, and each one after**: the same section, for a body that
   says why, from the ticket, and leaves what to the diff (#671).
 - **A pull request has been opened**: the same section, for who confirms the plugin pass's fixes,
@@ -408,6 +407,8 @@ of them** (#630). Read the section named when its condition holds:
   table of `docs/agents/review-figures.md` (#703). `/plugin-pass` runs it (#626).
 - **A review panel has reviewed the pull request**: the same section, for who confirms the panel's
   fixes (#892).
+- **A review is being run**: `docs/agents/review-session.md`, for what the session does from
+  handing over the diff to the last edit of the body.
 - **The last fix on a branch has been committed, the plugin pass's included**: *Review the prose,
   not only the code*, for what is read again before the body is last edited (#663). Step 7 of
   `/pre-pr-review` carries it out.
