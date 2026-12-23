@@ -1,13 +1,16 @@
 # Running a review — what the session does
 
 The session's half of the second and fourth rules of [`code-review.md`](code-review.md), moved here
-on 2026-12-23. **Read this page** when running a review; a reviewer needs none of it.
+on 2026-12-23. **Read this page** when running a review.
 `/pre-pr-review` and `/plugin-pass` are the procedure and hold the commands, and this page is the
 rule their steps carry out. What only the plugin pass's session does is on
 [`plugin-pass.md`](plugin-pass.md). The case behind a rule is on
 [`code-review-evidence.md`](code-review-evidence.md), by its ticket number.
 
 ## Handing the branch over
+
+**Before the reviewer is started, the session walks the shared absolute-words list** (#864), as the
+shared procedure's *Before the reviewer is started* says.
 
 **Every commit on the branch is in a diff a pre-PR reviewer was handed, before the body's
 `## Pre-PR review` section is first written** (#781). `tools/review-coverage.py` keeps the subjects
