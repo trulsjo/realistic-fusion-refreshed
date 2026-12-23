@@ -12,11 +12,11 @@ ones on the verdicts of 2026-10-10, 2026-10-14 and 2026-10-16, the one on the wr
 one on what the scores decided. What each pull request's two passes found and cost is on a third
 page, [`review-figures.md`](review-figures.md).
 
-**Read this page** when a rule is revisited or doubted, and when a sentence of `code-review.md`
-names a case by its pull request and the case is wanted in full. Reviewing a branch does not need
-it. **The rule is the one `code-review.md`, `review-session.md` or `plugin-pass.md` words**: where a
-passage here states one, that page's wording is the rule and this is what it rested on. **A new
-measurement is added here**, under the rule it is evidence for, in the commit that changes the rule.
+**Read this page** when a rule is revisited or doubted, and when the case behind a rule's ticket
+number is wanted in full. Reviewing a branch does not need it. **The rule is the one
+`code-review.md`, `review-session.md` or `plugin-pass.md` words**: where a passage here states one,
+that page's wording is the rule and this is what it rested on. **A new measurement is added here**,
+under the rule it is evidence for, in the commit that changes the rule.
 
 ## Review the prose, not only the code
 
@@ -187,7 +187,7 @@ pull request's body, on 2026-11-22.
 ### Cases the second rule carried until 2026-12-23
 
 Moved word for word when `code-review.md` was shortened, each under the rule it was beside. The
-rule's own sentences stayed on its page.
+rules themselves are on `code-review.md`, `review-session.md` and `changing-review-rules.md`.
 
 - **Every sentence of an altered rule's section is read (#610).** On #594 the plugin pass's second
   finding was rule 1's explanation still calling a finding at 75 "discarded by construction" after
@@ -687,7 +687,7 @@ touches a mod**, #711, with one file under `realistic-fusion-refreshed/`, a comm
 ### Cases the fourth rule carried until 2026-12-23
 
 Moved word for word when `code-review.md` was shortened, each under the rule it was beside. The
-rule's own sentences stayed on its page.
+rules themselves are on `code-review.md`, `review-session.md` and `changing-review-rules.md`.
 
 - **Agent-facing files are read whole (#647).** On #641 the plugin pass found two things at 75 that
   the pre-PR review had not, and a rule for each was already in this file. One was a sentence in
@@ -761,7 +761,7 @@ pass's.
 ### Cases the third rule carried until 2026-12-23
 
 Moved word for word when `code-review.md` was shortened, each under the rule it was beside. The
-rule's own sentences stayed on its page.
+rules themselves are on `code-review.md`, `review-session.md` and `changing-review-rules.md`.
 
 - **The rule (#311) was written** after five review agents ran in parallel over
   [#309](https://github.com/trulsjo/realistic-fusion-refreshed/pull/309) in one checkout on
@@ -918,7 +918,7 @@ the pull request's body was already a summary.
 ### Cases the first rule carried until 2026-12-23
 
 Moved word for word when `code-review.md` was shortened, each under the rule it was beside. The
-rule's own sentences stayed on its page.
+rules themselves are on `code-review.md`, `review-session.md` and `changing-review-rules.md`.
 
 - **What sorted the comments before the verdict (#592, #626).** Until 2026-10-11 a score sorted the
   comments. The plugin's scorers gave each candidate 0, 25, 50, 75 or 100, and the plugin's own

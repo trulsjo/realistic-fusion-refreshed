@@ -10,7 +10,8 @@ running the plugin pass acts on, and the rule's verdicts and when it is next rev
 **Read this page** when running the plugin pass, when adding a pull request's rows to
 [`review-figures.md`](review-figures.md), and when the fourth rule is revisited or a verdict on it
 is wanted. Reviewing a branch does not need it. **A rule here is changed here**, with its date and
-ticket on [`code-review-history.md`](code-review-history.md), as for one in `code-review.md`.
+ticket on [`code-review-history.md`](code-review-history.md), as
+[`changing-review-rules.md`](changing-review-rules.md) says of each of these pages.
 
 ## What the session does
 
@@ -196,12 +197,12 @@ page, with the ruling that #604, #605 and #607 count towards the five.
 
 **The test was how serious a finding was, and not how many there were.** A finding the plugin pass
 raised and that was then fixed is serious when it would have left a wrong figure, a false claim in a
-tracked record, or broken code. A false sentence in `code-review.md`, this page and
-`review-session.md` included since both were part of it, or in `CLAUDE.md` counts, because agents
-act on both. By that test **8 of the 26 fixed findings in those six rows were serious, on 5 of the 6
-branches**. The 26 leaves out the point #604's confirmation raised, which none of the pass's
-reviewers did. The pre-PR review's fixed findings on the same six number 43. The comment on #593
-names each of the eight.
+tracked record, or broken code. A false sentence in `code-review.md`, this page,
+`review-session.md` and `changing-review-rules.md` included since each was part of it, or in
+`CLAUDE.md` counts, because agents act on both. By that test **8 of the 26 fixed findings in those
+six rows were serious, on 5 of the 6 branches**. The 26 leaves out the point #604's confirmation
+raised, which none of the pass's reviewers did. The pre-PR review's fixed findings on the same six
+number 43. The comment on #593 names each of the eight.
 
 **The grade is the session's, and Truls's to overrule** (Truls, 2026-10-07, #593). The session that
 adds a row grades it by the test above, and writes in the row's last cell the day, the reason, and
