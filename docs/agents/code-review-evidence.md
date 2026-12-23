@@ -763,7 +763,7 @@ pass's.
 Moved word for word when `code-review.md` was shortened, each under the rule it was beside. The
 rule's own sentences stayed on its page.
 
-- **Where the rule comes from (#311).** Written after five review agents ran in parallel over
+- **The rule (#311) was written** after five review agents ran in parallel over
   [#309](https://github.com/trulsjo/realistic-fusion-refreshed/pull/309) in one checkout on
   2026-09-10.
 - **Another agent's plant, taken for a flaky gate (#311).** On #309 a third agent saw

@@ -55,7 +55,9 @@ The procedure's parameters, each as it holds here (#864):
 - **Reviewer's copy:** a worktree of its own, made first, as the third rule says.
 - **Further reading:**
   [`claim-grades.md`](../../vendor/grado-factorio-tools/docs/claim-grades.md) for a claim in
-  `docs/adr/` or `docs/research/`. A reviewer needs none of the pages listed above.
+  `docs/adr/` or `docs/research/`. Of the pages listed above a reviewer reads the paragraph of
+  `plugin-pass.md` the third rule names, where it plants, and the ones the diff changes or whose
+  rule a changed skill step carries out.
 - **Check run:** the session's local runs, `scripts/run-gates.ps1` on a branch that combines
   tickets, or `scripts/ship-check.ps1` alone on a markdown-only one, as the *State* section of
   `CLAUDE.md` says, with the output of each command a ticket's acceptance criteria name. The
@@ -244,6 +246,9 @@ One with no comment behind it is a finding.
 **A branch that changes a rule adds its line to `code-review-history.md` after the last fix commit**
 (#716), so its absence before then is not a finding.
 
+**The reviewer ends its report with what it did not check** (#636), and the session answers for each
+item.
+
 **The reviewer that raised a finding confirms its fix** (#592), from the diff of the fixes, by
 reading each against its own finding. **A fix that adds a sentence adds a claim, and the
 confirmation checks it like any other.** The pre-PR reviewer confirms the plugin pass's fixes too
@@ -252,4 +257,4 @@ confirmation checks it like any other.** The pre-PR reviewer confirms the plugin
 **What only the session running the review acts on is on [`review-session.md`](review-session.md)**:
 which commits a reviewer was handed, which fixes are held or put to Truls first, what the pull
 request's body records and when it may be sent, when a message is reworded, and the reading after
-the last fix commit. A reviewer needs none of it.
+the last fix commit.
