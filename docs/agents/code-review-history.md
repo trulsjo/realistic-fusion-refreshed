@@ -580,3 +580,14 @@ One line for each, newest last. The passages above are not edited.
   a reviewer raises such a sentence that names nothing tried. The fix steps of `/pre-pr-review`
   and `/plugin-pass` and `issue-tracker.md`'s list for a ticket's evidence name it. No gate reads
   it: it is a reviewer's judgement.
+- **2026-12-23, #934: `code-review.md` is split by who reads it, and no rule is meant to change.**
+  Truls asked for the page to be tightened, with what need not be at hand behind a pointer. It keeps
+  the four rules and what a reviewer, or the writer of a fix, a commit or a ticket, needs. The
+  session's half of the second and fourth rules is on `review-session.md`, where a rule change goes
+  and how the wrapped files are rewrapped is on `changing-review-rules.md`, and the cases the rules
+  carried are on the evidence page. The second rule's checks stand under three headings, for the
+  reviewer, for both and for the writer. The rules of #593, #602 and #720 were first filed under the
+  reviewer's alone and were moved to both on the branch's reviews. Truls ruled, in a comment on
+  #934, on the two edits to `CLAUDE.md`'s *Code review* section the reviews asked for, and that a
+  false sentence on either new page is serious as one in `code-review.md` is. No gate reads the
+  split, and the two new pages are not in section 12's list.
