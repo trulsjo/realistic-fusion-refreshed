@@ -14,8 +14,8 @@ commit on the branch that changes the rule, from its final wording (#716).
 
 ## The four rules, and what changed each
 
-The head of `code-review.md` until 2026-10-10. Its list there now names the four and says in a line
-what each is about.
+The head of `code-review.md` until 2026-10-10. The list that then stood there named the four and
+said in a line what each is about, until 2026-12-23; the headings of that file name them now.
 
 1. **[The threshold gates the comment, not the
    report](code-review.md#the-verdict-sorts-the-comment-not-the-report)** — decided by Truls,
@@ -65,9 +65,9 @@ what each is about.
 
 ## Where a rule is changed
 
-The paragraph of `code-review.md` under its list, until 2026-10-10. That file keeps a shorter one,
-and what the steps of the skill carried out up to #665 is listed here. A later one is a line at the
-foot.
+The paragraph of `code-review.md` under its list, until 2026-10-10. A shorter one stood there until
+2026-12-23 and is now on [`changing-review-rules.md`](changing-review-rules.md), and what the steps
+of the skill carried out up to #665 is listed here. A later one is a line at the foot.
 
 **A rule is changed in this file** (2026-10-07, #630). `CLAUDE.md` and the intro of
 `.claude/skills/pre-pr-review/SKILL.md` each stated parts of the four until then, so a rule that

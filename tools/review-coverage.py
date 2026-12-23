@@ -3,8 +3,8 @@
     python tools/review-coverage.py record <git log arguments>
     python tools/review-coverage.py check
 
-The rule is docs/agents/code-review.md's, under *A review before the pull request, and the plugin
-pass after it*; /pre-pr-review (.claude/skills/pre-pr-review/SKILL.md) says when each is run.
+The rule is docs/agents/review-session.md's, under *Handing the branch over*; /pre-pr-review
+(.claude/skills/pre-pr-review/SKILL.md) says when each is run.
 
 RECORD hands its arguments to `git log` and keeps the subject of each commit it prints, under the
 current branch's name, in `pre-pr-reviewed.txt` in the git directory, one `<branch> <subject>` line

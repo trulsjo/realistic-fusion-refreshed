@@ -38,11 +38,12 @@ it (#610).
 width and that sentence. Its failures name the file, the line and the command that mends it, and its
 section comment has what it leaves alone. What a failure does not say:
 
-- **A figure grouped in thousands stays on one line** (#662). `tools/rewrap.py` keeps one together.
-  It refuses a file outside the wrapped ones (#717), where a split is mended by hand.
-- **`tools/rewrap.py` can break inside a code span, and `markdown-rewrap.ps1` in the tools submodule
-  breaks only between words** (#908). The second rewraps a skill's front matter, so the skill is
-  mended with the first. With the file alone, `python tools/rewrap.py <file>` lists its long lines
-  and writes nothing.
+- **A figure grouped in thousands stays on one line** (#662), and both rewrap tools keep one
+  together. One already split in a file outside the wrapped ones is mended by hand:
+  `tools/rewrap.py` refuses that file (#717), and `markdown-rewrap.ps1` in the tools submodule,
+  which takes any Markdown file, rewraps only from a line over the `-MaxLineLength` it is given.
+- **`tools/rewrap.py` can break inside a code span, and `markdown-rewrap.ps1` does not** (#908), but
+  where a line it rewraps from starts inside a span opened on the line before. With the file alone,
+  `python tools/rewrap.py <file>` lists its long lines and writes nothing.
 - **`markdown-rewrap.ps1 -Comment` rewraps a script's comments.**
 - **A line is counted in UTF-16 code units**, where `awk` in Git Bash counts bytes.
