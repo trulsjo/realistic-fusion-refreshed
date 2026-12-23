@@ -51,7 +51,7 @@ parts. What this repository's own rules were measured on is on
   `scripts/ship-check.ps1` result has two more checks joined between them, as step 6 of
   `/pre-pr-review` says (#884). `.github/workflows/gates.yml` runs the body check
   again on the body of each pull request, and again when the body is edited.
-  `docs/agents/code-review.md` and `docs/agents/plugin-pass.md` say what else the pull request
+  `docs/agents/review-session.md` and `docs/agents/plugin-pass.md` say what else the pull request
   records once the plugin pass has run.
 - **Read an issue**: `gh issue view <number> --json title,body,labels,comments --jq '{title, body, labels: [.labels[].name], comments: [.comments[].body]}'`,
   not `--comments`, for the shared page's reason.
@@ -90,8 +90,8 @@ GitHub shares one number space across issues and PRs, so a bare `#42` may be eit
 Create a GitHub issue, after the shared page's *Search the open issues before filing*. **A
 ticket's evidence** follows `claim-grades.md`'s *Tickets and ruling comments*, and this
 repository's own rules beside it are in `docs/agents/code-review.md`, under *Review the prose, not
-only the code*: the paragraph on a ticket's evidence and a retrospective's (#637), the one on the
-four shared rules (#657), and the one on a sentence saying a case cannot be tested (#914).
+only the code*: the item on a ticket's evidence and a retrospective's (#637, #657), and the one on
+a sentence saying a case cannot be tested (#914).
 
 ## When a skill says "fetch the relevant ticket"
 

@@ -399,6 +399,8 @@ of them** (#630). Read the section named when its condition holds:
 - **A branch is ready for its pull request, or an implement skill says to close out with
   `/code-review`**: *A review before the pull request, and the plugin pass after it*, for the
   pre-PR review. `/pre-pr-review` runs it.
+- **A review is being run**: `docs/agents/review-session.md`, for what the session does from
+  handing over the diff to the last edit of the body.
 - **Before the first commit on a branch, and each one after**: the same section, for a body that
   says why, from the ticket, and leaves what to the diff (#671).
 - **A pull request has been opened**: the same section, for who confirms the plugin pass's fixes,

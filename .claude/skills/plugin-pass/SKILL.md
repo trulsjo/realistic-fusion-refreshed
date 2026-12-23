@@ -7,7 +7,8 @@ description: Run this repository's plugin pass on an open pull request. The sess
 
 Runs **the plugin pass** that `docs/agents/code-review.md` defines under *A review before the pull
 request, and the plugin pass after it*, and `docs/agents/plugin-pass.md`, which that section points
-at, holds the pass's own half. Those are the rule; this is the procedure. The pass is the
+at, holds the pass's own half; `docs/agents/review-session.md` has what the session does with the
+findings and the pull request's body. Those are the rule; this is the procedure. The pass is the
 `code-review:code-review` plugin's, with the two departures `code-review.md` names (#626): the
 session does the plugin's three opening steps itself, and one verifier takes the place of its
 scorers. `/pre-pr-review` is the other pass and comes first; its reviewer is still running and step
@@ -238,16 +239,16 @@ it. They are outside the repository, so a worktree does not lack them."
    confirmation`, and step 7 of `/pre-pr-review` fills it (#883). `docs/agents/plugin-pass.md`
    has what a row holds and how it is graded.
 
-7. **Fix, and have the pre-PR reviewer confirm.** `docs/agents/code-review.md` says, in the
-   fourth rule, what becomes of a candidate found real or not verified, who confirms the fixes
-   and from which diff, and that the class of a finding the pre-PR review missed is named in the
-   pull request from the pre-PR reviewer's report (#820). A fix held under #643 and #653 is in
-   that diff. The same rule names the fixes put
-   to Truls before they are written (#782), and the diff's commits are recorded as step 4 of
-   `/pre-pr-review` says (#781). Before a fix is written, *Review the prose, not only the code*
-   says what the session reads of its source (#632), before a fix that changes what a rule
-   allows is sent, what it reads again of that rule (#788), and what a sentence in a fix, its
-   commit message, the pull request's body or a reply saying a case cannot be tested names (#914).
+7. **Fix, and have the pre-PR reviewer confirm.** `docs/agents/review-session.md` says, under
+   *Fixing* and *Confirming the fixes*, what becomes of a candidate found real or not verified, who
+   confirms the fixes and from which diff, and that the class of a finding the pre-PR review missed
+   is named in the pull request from the pre-PR reviewer's report (#820). A fix held under #643 and
+   #653 is in that diff. The same page names the fixes put to Truls before they are written (#782),
+   and the diff's commits are recorded as step 4 of `/pre-pr-review` says (#781). Before a fix is
+   written, *Review the prose, not only the code* in `docs/agents/code-review.md` says what the
+   session reads of its source (#632), before a fix that changes what a rule allows is sent, what it
+   reads again of that rule (#788), and what a sentence in a fix, its commit message, the pull
+   request's body or a reply saying a case cannot be tested names (#914).
 
    **Each edit of the body is checked before it is sent** (#730), as step 6 of `/pre-pr-review`
    sends one, with the `ship-check` log's pass line and the pull request's head where the body

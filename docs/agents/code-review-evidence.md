@@ -1,10 +1,12 @@
 # Code review rules — what they were measured on
 
-The measurements and the cases behind the rules of [`code-review.md`](code-review.md). Each section
-but twenty-two was part of that file and is as it stood there, so "this file" in one is
-`code-review.md`, and "this rule", "this paragraph" and "the paragraph above" are that file's. All
-but one of those were moved on 2026-10-10 (#672), and the one on what the threshold dropped on
-2026-10-11 (#626). The twenty-two written for this page are the ones for #651, #653, #670, #671,
+The measurements and the cases behind the rules of [`code-review.md`](code-review.md) and the two
+pages that hold parts of them, [`review-session.md`](review-session.md) and
+[`plugin-pass.md`](plugin-pass.md). Each section but twenty-two was part of `code-review.md` and is
+as it stood there, so "this file" in one is `code-review.md`, and "this rule", "this paragraph" and
+"the paragraph above" are that file's. All but five of those were moved on 2026-10-10 (#672), the
+one on what the threshold dropped on 2026-10-11 (#626), and the four whose headings open "Cases the"
+on 2026-12-23. The twenty-two written for this page are the ones for #651, #653, #670, #671,
 #720, #753, #755, #761, #780 to #783, #788, #813, #816, #818 to #820, #878, #879, #892 and #914, the
 ones on the verdicts of 2026-10-10, 2026-10-14 and 2026-10-16, the one on the wrap width and the
 one on what the scores decided. What each pull request's two passes found and cost is on a third
@@ -12,9 +14,9 @@ page, [`review-figures.md`](review-figures.md).
 
 **Read this page** when a rule is revisited or doubted, and when a sentence of `code-review.md`
 names a case by its pull request and the case is wanted in full. Reviewing a branch does not need
-it. **The rule is the one `code-review.md` or `plugin-pass.md` words**: where a passage here states
-one, that page's wording is the rule and this is what it rested on. **A new measurement is added
-here**, under the rule it is evidence for, in the commit that changes the rule.
+it. **The rule is the one `code-review.md`, `review-session.md` or `plugin-pass.md` words**: where a
+passage here states one, that page's wording is the rule and this is what it rested on. **A new
+measurement is added here**, under the rule it is evidence for, in the commit that changes the rule.
 
 ## Review the prose, not only the code
 
@@ -181,6 +183,74 @@ pull request's body, on 2026-11-22.
 - **What it cost.** The message was reworded to say a later commit gives the case one, which meant a
   rewrite of the branch and a force-push, and by #914's account a turn of the panel's. The body's
   findings table has Fable 10 confirmed at the panel's fifth turn.
+
+### Cases the second rule carried until 2026-12-23
+
+Moved word for word when `code-review.md` was shortened, each under the rule it was beside. The
+rule's own sentences stayed on its page.
+
+- **Every sentence of an altered rule's section is read (#610).** On #594 the plugin pass's second
+  finding was rule 1's explanation still calling a finding at 75 "discarded by construction" after
+  the change had such a finding posted, and in the modpack two sentences beside an amended threshold
+  rule were left reading the old way.
+- **A narrowed claim is searched for by its meaning (#696, #752).** On #750 the pre-PR reviewer's
+  report listed `bench-fluid-links.ps1 (generic)` among its hits, as its transcript shows. That
+  file's help and a comment still said the output-into-`input-output` sink is "this mod's
+  heater-to-reactor" link, and a printed label called it "this mod's plasma link", which #740 had
+  made false. The plugin pass raised it. On #694 the plugin pass found two statements the branch had
+  made false in other words, `GLOSSARY.md`'s Sub-ignition entry and the brownout report's quoted
+  check, and the pre-PR review had passed both. On #707 (2026-10-15) the branch narrowed to cells
+  built 1H2 the claim that an unpowered reactor falls to the floor on a full line. The pre-PR review
+  found four other statements of it and its confirmation two more (#707's findings 2 and 17), and no
+  pass raised the heading of the section that reads it. The heading stated the claim for every build
+  and was linked from four Current figures rows and three sentences, as the diff of `f3238c5` shows:
+  the commit that renamed it on the branch before the merge, by its hash on `main`.
+- **A named quantity's other statements (#593).** On #579 the branch gave the He3-He3 three-pipe
+  line's fill as tick 151 531 in `docs/research/plasma-input-box.md` and 151 562 in `quality.md`:
+  the first is the box first at 99.9% of 3000, the second the end of the first heater cycle to close
+  there. Each note said what its own figure measured, and neither named the other's as a different
+  measure. The fix in `54c663d` named it in `plasma-input-box.md`, and #713 named it in `quality.md`
+  and in `docs/research/exchanger-coverage.md`, which had given 151 562 since 2026-10-04. The pre-PR
+  review passed it and the plugin pass raised it at 75.
+- **The fixed state is reviewed (#592).** Since 2026-10-05 (#592) the reviewer that raised a finding
+  confirms its fix, and from then until 2026-10-07 that was all that was *required* of the fixed
+  state, which is narrower than a round. A full second round is the plugin pass, and "the review" in
+  this section's older sentences means whichever review is being run. **That confirmation is a
+  weaker check than the one this section measured.** Fresh eyes found #230's four, and a reviewer
+  confirming its own finding is not fresh eyes. From 2026-10-05 the plugin pass ran only when it was
+  asked for, a choice made on what it cost on one branch. Since 2026-10-07 it runs on every pull
+  request, so every branch gets the second round as well as the confirmation;
+  [`plugin-pass.md`](plugin-pass.md#measured-not-assumed) has the verdict of 2026-10-07 and what it
+  rests on.
+- **A fix, and a ticket, are checked against their source (#632, #701).** On #700 the session wrote
+  #696's account of #690 into a rule, a history line and a commit body unread, and the pre-PR review
+  raised it as its first finding, at 75: #690's own pre-PR review had raised the sentence #696 said
+  it passed. On #625 the fix for the plugin pass's first finding counted #601 among the pull
+  requests that carry a pre-PR review's findings. The count was copied from the pre-PR reviewer's
+  own earlier enumeration, and #601's body says the review had not been run. **A fix written after a
+  review is the least-checked text on a branch**, and three more pull requests show it. On #594 a
+  fix added a false sentence and the confirmation passed it. On #607 a fix corrected one row of a
+  group and not the others, and the confirmation passed that. On #628 two of the plugin pass's five
+  findings were what the fix for the pre-PR review's first finding had left behind.
+- **A tool's claim on a branch that moves the pin (#871).** On #870 the pre-PR review's confirmation
+  passed a sentence saying a split figure outside the wrapped files is mended by hand because
+  `tools/rewrap.py` refuses the file: "That last part agrees with the same file's #717 sentence". It
+  had checked the reason against this repository's tool, and the new pin's `markdown-rewrap.ps1`
+  takes any Markdown file. The plugin pass's reviewer 4 raised it, and #870's row in the first table
+  of [`review-figures.md`](review-figures.md) records the miss, graded then as one-off, no rule.
+- **A changed rule is applied to its own case (#714).** On #713 the rule on a named quantity's other
+  statements was written with #579's 151 531 and 151 562 as its example and was not applied to them,
+  and three findings came of that alone. Its first wording, "or each says what it measures", would
+  have passed #579's own case, since each note said what its own figure measured (pre-PR finding 6,
+  at 75). Its example said neither note named the other until the fix in `54c663d`, which touched
+  one note, `plasma-input-box.md` (the plugin pass's one posted finding). And
+  `docs/research/exchanger-coverage.md` gave 151 562 and named neither other note, which the rule's
+  own search finds (pre-PR finding 12, at 50).
+- **The findings cell is filled at the last reading (#715, #883).** On #713 the count went stale
+  twice, at 7 and at 11 of 14.
+- **The history line is written once, at the last reading (#716).** On #713 the rule's wording moved
+  twice on the branch, in `db2aed5` and `0291a9d`, and each move was made in the history line as
+  well.
 
 ## A review before the pull request, and the plugin pass after it
 
@@ -614,6 +684,46 @@ touches a mod**, #711, with one file under `realistic-fusion-refreshed/`, a comm
 `realistic-fusion-refreshed/prototypes/entities.lua`, read from each pull request's list of files on
 2026-10-16. So the ten still say almost nothing of what the pass finds in Lua or in a prototype.
 
+### Cases the fourth rule carried until 2026-12-23
+
+Moved word for word when `code-review.md` was shortened, each under the rule it was beside. The
+rule's own sentences stayed on its page.
+
+- **Agent-facing files are read whole (#647).** On #641 the plugin pass found two things at 75 that
+  the pre-PR review had not, and a rule for each was already in this file. One was a sentence in
+  step 6 of the skill that the new step 5 superseded; it was outside the diff. The other was a
+  passage of the skill that restated this file's reasons for the reword, and whose push line left
+  out "never `main`".
+- **A fix that adds a sentence adds a claim (#592).** On
+  [#594](https://github.com/trulsjo/realistic-fusion-refreshed/pull/594), the change that wrote this
+  rule, one of the three findings the plugin pass posted was in a sentence a fix had added after the
+  pre-PR review, and the confirmation had passed it.
+- **Every finding goes in the body (#610).**
+  [#579](https://github.com/trulsjo/realistic-fusion-refreshed/pull/579)'s body gave the counts and
+  the one finding left unfixed, and the eleven that were fixed are in no record. Decided by Truls on
+  2026-10-05, after the plugin pass on #594 found the rule did not say.
+- **How the body names a commit (#730, #864).** This repository named a branch commit by its subject
+  in quotes alone from 2026-10-19 (#730) until Truls had its pages defer to the shared page's three
+  ways on 2026-11-16 (#864): #731's head reached `main` as `d87a02a`, under a hash the branch never
+  had.
+- **The template's markers (#738, #753).** Since #753 the script fails a body missing one of those
+  four markers under its heading; before it, #737's body was written by hand, passed it, and had
+  none of them.
+- **The unchecked list is answered (#636).** On #633 the reviewer said it had not checked the bodies
+  of #594, #604 and #605 for a pre-PR cost. The session checked those three bodies, and the sentence
+  the item was about, "none of the other six pull requests records it", held against them. The
+  plugin pass then raised that sentence at 100, because it stood under a table, then in this file,
+  in which the same change gave two of those six rows a figure.
+- **A corrected message is reworded (#640).** On #633 the measurement was first counted over 16
+  subagents, the pre-PR review showed there were 27, and this file says 27. The body of commit
+  `15b5b46` on `main` still says "on the 16 subagents of one session".
+- **When the plugin pass runs (#593).** This holds for every pull request opened after the verdict
+  was given on 2026-10-07, a documentation-only one included; #622 and #625 were opened earlier that
+  day. From 2026-10-05 until then the rule was "the plugin pass is run when it is asked for, and not
+  otherwise"; *Measured, not assumed* on `plugin-pass.md` has what ended it.
+- **The pre-PR reviewer confirms the plugin pass's fixes (#593).** On #625 that reviewer found an
+  error the fixes had added.
+
 ## A review that plants takes its own worktree
 
 ### A planted commit that reached main on #811 (#813)
@@ -647,6 +757,30 @@ pass's.
 - **Herdr's command makes a worktree for a plant.** In the session that implemented #816, with
   `HERDR_ENV=1`, `herdr worktree create --branch plant-816 --base <head>` exited 0 with a checkout
   at the head, and `herdr worktree remove` and `git branch -D` took both away, on 2026-10-27.
+
+### Cases the third rule carried until 2026-12-23
+
+Moved word for word when `code-review.md` was shortened, each under the rule it was beside. The
+rule's own sentences stayed on its page.
+
+- **Where the rule comes from (#311).** Written after five review agents ran in parallel over
+  [#309](https://github.com/trulsjo/realistic-fusion-refreshed/pull/309) in one checkout on
+  2026-09-10.
+- **Another agent's plant, taken for a flaky gate (#311).** On #309 a third agent saw
+  `1 of 178 checks failed` on its first run of `ship-check.ps1` and `178 checks, 0 failures` on the
+  next three, and reported a transient, non-reproducible failure — it was a planted line-number
+  citation of `ship-check.ps1` sitting uncommitted in an ADR for one run. Another agent found that
+  same plant in the file it was editing and hand-reverted only its own two lines rather than
+  `git checkout --` the file, so nothing was lost. Two agents also wrote probe scripts to the same
+  `/tmp` path in that run. The one agent that had made its own worktree with
+  `git worktree add --detach` saw none of it; that is the pattern.
+- **Why the plugin itself need not carry the rule (#610).** The plugin's own instructions launch
+  five reviewers that read the change, its blame, earlier pull requests and the comments on them,
+  and the comments in the code it touches; none of them is told to modify the tree, so the plugin
+  never plants. That is read from the installed plugin's `commands/code-review.md` on 2026-10-16,
+  whose agents #3 to #5 say it (#610). The modpack's copy of this sentence carries a claim grade;
+  this one gives its source and no grade, because grades here cover `docs/adr/` and `docs/research/`
+  alone (#720).
 
 ## The wrap width
 
@@ -780,3 +914,20 @@ left unfixed was left on its scorer's reasoning. That is the part the verifier k
 **The three steps before the reviewers had one answer each on every routine row.** The session set
 the eligibility answer aside (#593), the `CLAUDE.md` paths did not change between pull requests, and
 the pull request's body was already a summary.
+
+### Cases the first rule carried until 2026-12-23
+
+Moved word for word when `code-review.md` was shortened, each under the rule it was beside. The
+rule's own sentences stayed on its page.
+
+- **What sorted the comments before the verdict (#592, #626).** Until 2026-10-11 a score sorted the
+  comments. The plugin's scorers gave each candidate 0, 25, 50, 75 or 100, and the plugin's own
+  comment took 80 or over, which of those five is 100 alone. A candidate at 75, verified and
+  important by the rubric's own words, was left out by construction. From 2026-08-26 the rule was
+  that such a finding is still reported, and from 2026-10-05 (#592) that it is posted in the second
+  comment.
+- **Why the pre-PR reviewer gives no score (#610).** It scored each 0, 25, 50, 75 or 100 until then,
+  and since #653 a score had decided nothing in the fourth rule's procedure, which is the reason
+  here. The modpack dropped the score for another reason, that one reviewer has no scorers and a
+  score it gave itself would read as the plugin pass's; here the plugin pass gives none either, so
+  that reason does not apply.
