@@ -6,11 +6,11 @@ description: Run this repository's pre-PR review on the current branch. One fres
 # /pre-pr-review
 
 Runs the **pre-PR review** that `docs/agents/code-review.md` defines under *A review before the pull
-request, and the plugin pass after it*. That file is the rule; this is the procedure. It needs no
-pull request and it is not the plugin pass, which `/plugin-pass` runs once the pull request is open.
-The same section says when the plugin pass runs and who confirms its fixes. Leave the reviewer from
-step 3 running after step 6: that section has more for it to do. Step 7 is done after the plugin
-pass.
+request, and the plugin pass after it*. That file and `docs/agents/review-session.md`, the session's
+half of it, are the rule; this is the procedure. Read both before step 1. It needs no pull request
+and it is not the plugin pass, which `/plugin-pass` runs once the pull request is open. The same
+section says when the plugin pass runs and who confirms its fixes. Leave the reviewer from step 3
+running after step 6: that section has more for it to do. Step 7 is done after the plugin pass.
 
 ## Steps
 
@@ -18,8 +18,8 @@ pass.
    this one's and every later one's, is written as `docs/agents/code-review.md` says under *A review
    before the pull request, and the plugin pass after it* (#671). A branch that changes a rule
    commits the rule and its measurements in this step, and its line on
-   `docs/agents/code-review-history.md` waits for step 7, as the head of
-   `docs/agents/code-review.md` says (#760). Write both diffs to the session's scratchpad, never
+   `docs/agents/code-review-history.md` waits for step 7, as
+   `docs/agents/review-session.md` says (#760). Write both diffs to the session's scratchpad, never
    into the repository. **First fetch `origin/main`** (#755, #758), so this diff, step 7's and the
    markdown-only test in step 2 read against the `main` the branch merges into. Each reads
    `origin/main` and never the local `main`. Where the first line fails, stop and tell the user
@@ -66,7 +66,7 @@ pass.
    procedure's fourth step hands a review the body or its draft: invoke the
    `mattpocock-skills:pr` skill with the Skill tool for `## Summary`, `## Evidence` and
    `## Merge Danger` (#738, #748), or where it is not installed write them by hand to the shape
-   of its template, which `docs/agents/code-review.md` lists; and put one `Closes #N` line per
+   of its template, which `docs/agents/review-session.md` lists; and put one `Closes #N` line per
    ticket above them, as `docs/agents/issue-tracker.md` requires (#730). The reviewer reads it
    like the commit messages. The `## Pre-PR review` section is added below it in steps 5 and 6.
 
@@ -107,8 +107,8 @@ pass.
    >
    > Read whole each of these, which the diff changes: `<each skill file, page under
    > docs/agents/ and CLAUDE.md in the diff, or "none">`. Where the diff changes a step of a
-   > skill, hold the step against the rule in `docs/agents/code-review.md`, or in
-   > `docs/agents/plugin-pass.md`, that it carries out:
+   > skill, hold the step against the rule in `docs/agents/code-review.md`,
+   > `docs/agents/review-session.md` or `docs/agents/plugin-pass.md` that it carries out:
    > it restates none of the rule's reasons and leaves out nothing the rule requires. Say in your
    > report which files you read whole.
    >
@@ -217,15 +217,15 @@ pass.
    Before writing a fix, read what *Review the prose, not only the code* in
    `docs/agents/code-review.md` asks of the session that writes one (#632), of one that changes what
    a rule allows (#788), and of a sentence in it, its commit message, the pull request's body or the
-   reply to the reviewer saying a case cannot be tested (#914), and the paragraph under *A review
-   before the pull request, and the plugin pass after it* on the fixes put to Truls first (#782).
+   reply to the reviewer saying a case cannot be tested (#914), and *Fixing* in
+   `docs/agents/review-session.md` on the fixes put to Truls first (#782).
 
    **When a finding corrects a figure or a claim, reword the commits that state the old one**
-   (#640), except where a later message spares one (#783). The rule, and where it
-   stops, is in `docs/agents/code-review.md` under *A review before the pull request, and the
-   plugin pass after it*. Find them, write the corrected message to
-   `<scratch>/msg.txt` with the Write tool, and reword one commit at a time. These lines are for
-   Git Bash, with `<scratch>` written with forward slashes: `cp` is handed the path unquoted.
+   (#640), except where a later message spares one (#783). The rule, and where it stops, is in
+   `docs/agents/review-session.md` under *Rewording a commit message*. Find them, write the
+   corrected message to `<scratch>/msg.txt` with the Write tool, and reword one commit at a time.
+   These lines are for Git Bash, with `<scratch>` written with forward slashes: `cp` is handed the
+   path unquoted.
 
    ```
    git log -z origin/main..HEAD --format='%h %s%n%b' | tr '\n\0' ' \n' \
@@ -262,15 +262,15 @@ pass.
 
    **A new finding is fixed, committed and held** (#643, #653), **but for one raised in the
    confirmation of the plugin pass's fixes or of a review panel's** (#891, #892). Send no message
-   for a held fix, and write it `yes, not confirmed` in step 6; `docs/agents/code-review.md`, in
-   the same section, says when it is confirmed. The fix of a finding raised in either confirmation
-   is sent in a message of its own, as a fix is sent above.
+   for a held fix, and write it `yes, not confirmed` in step 6; `docs/agents/review-session.md`,
+   under *Confirming the fixes*, says when it is confirmed. The fix of a finding raised in either
+   confirmation is sent in a message of its own, as a fix is sent above.
 
    Done when the reviewer has answered for every finding of its review.
 
 5. **Before the body's `## Pre-PR review` section is written, show that a reviewer was handed
-   every commit** (#781). `docs/agents/code-review.md` has the rule under *A review before the pull
-   request, and the plugin pass after it*:
+   every commit** (#781). `docs/agents/review-session.md` has the rule under *Handing the branch
+   over*:
 
    ```
    python tools/review-coverage.py check
@@ -284,12 +284,12 @@ pass.
    (#730). That section opens by naming each diff the reviewer was handed by the subjects of its
    commits.
 
-   **Then answer for each thing the reviewer said it did not check** (#636). *A review before the
-   pull request, and the plugin pass after it* in `docs/agents/code-review.md` says how an item is
-   checked and what the pull request's body records for it. Check each item, or send it to the
-   reviewer by name with SendMessage, and write the outcome of each under the `## Pre-PR review`
-   heading. A defect that an item turns up is fixed, and its fix is sent to the reviewer in a
-   message of its own with the diff, as step 4 sends one. It is never held.
+   **Then answer for each thing the reviewer said it did not check** (#636). *What the reviewer did
+   not check* in `docs/agents/review-session.md` says how an item is checked and what the pull
+   request's body records for it. Check each item, or send it to the reviewer by name with
+   SendMessage, and write the outcome of each under the `## Pre-PR review` heading. A defect that an
+   item turns up is fixed, and its fix is sent to the reviewer in a message of its own with the
+   diff, as step 4 sends one. It is never held.
 
    Done when the body has the three headings from the skill, or from its template by hand, with
    **Before:** and **After:** under Evidence and **Door:** and **Blast Radius:**
@@ -408,8 +408,8 @@ pass.
    bounded. Read it again with the reviewer's figures, when the body is last edited.
 
 7. **Read the branch's counts again, after the last fix commit** (#663).
-   `docs/agents/code-review.md` has the rule under *Review the prose, not only the code*: what is
-   read again and how. This step comes after the skill's others and after the plugin pass: run it
+   `docs/agents/review-session.md` has the rule under *The reading after the last fix commit*: what
+   is read again and how. This step comes after the skill's others and after the plugin pass: run it
    when the reviewer has confirmed that pass's fixes and no fix is left to commit, before the body
    is edited for the last time.
 
