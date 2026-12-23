@@ -164,8 +164,8 @@ raised a finding is weaker than fresh eyes; the plugin pass is the full second r
 
 ### What the writer checks
 
-- **A fix a review asked for that adds or widens an `error()` reached at load, or edits a tracked
-  `CLAUDE.md`, is put to Truls before it is written** (#782), as
+- **A fix a review asked for that adds or widens an `error()` reached at load in a mod's shipped
+  Lua, or edits a tracked `CLAUDE.md`, is put to Truls before it is written** (#782), as
   [`review-session.md`](review-session.md#fixing) says.
 - **A fix is checked against its source before it is written, whoever supplied its words** (#632).
   An enumeration or a figure taken from a reviewer, a finding or an earlier reply is checked like

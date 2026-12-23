@@ -7,10 +7,11 @@ changed four links in the first passage, which pointed at headings of that file,
 
 **Read this page** when a rule is being changed, and when the date or the origin of a sentence in
 `code-review.md` is in question. Reviewing a branch does not need it. **The rule is the one
-`code-review.md`, `review-session.md` or `plugin-pass.md` words.** A passage here says what a rule
-was when the passage was written, and that page says what it is. **An amendment is added here**, as
-a dated line under *Amendments since 2026-10-10* at the foot, at the reading after the last fix
-commit on the branch that changes the rule, from its final wording (#716).
+`code-review.md`, `review-session.md`, `plugin-pass.md` or `changing-review-rules.md` words.** A
+passage here says what a rule was when the passage was written, and that page says what it is. **An
+amendment is added here**, as a dated line under *Amendments since 2026-10-10* at the foot, at the
+reading after the last fix commit on the branch that changes the rule, from its final wording
+(#716).
 
 ## The four rules, and what changed each
 

@@ -14,9 +14,9 @@ page, [`review-figures.md`](review-figures.md).
 
 **Read this page** when a rule is revisited or doubted, and when the case behind a rule's ticket
 number is wanted in full. Reviewing a branch does not need it. **The rule is the one
-`code-review.md`, `review-session.md` or `plugin-pass.md` words**: where a passage here states one,
-that page's wording is the rule and this is what it rested on. **A new measurement is added here**,
-under the rule it is evidence for, in the commit that changes the rule.
+`code-review.md`, `review-session.md`, `plugin-pass.md` or `changing-review-rules.md` words**: where
+a passage here states one, that page's wording is the rule and this is what it rested on. **A new
+measurement is added here**, under the rule it is evidence for, in the commit that changes the rule.
 
 ## Review the prose, not only the code
 
