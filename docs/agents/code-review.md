@@ -130,11 +130,6 @@ code](code-review-evidence.md#measured-not-assumed-230-328-and-329).
 - **A figure the diff writes for a named quantity is read against every other statement of that
   quantity in the tracked files** (#593). Either the values agree, or each statement says what it
   measures and names the others as different measures.
-- **A claim in `docs/adr/` or `docs/research/` is graded** *Measured*, *Read from source* or
-  *Inferred*, as
-  [`claim-grades.md`](../../vendor/grado-factorio-tools/docs/claim-grades.md) defines them (#720).
-  That covers new prose there and the whole of any paragraph a change edits, and nothing
-  retroactively. No gate checks it.
 
 **The fixed state is reviewed, not just the original** (#592). A confirmation by the reviewer that
 raised a finding is weaker than fresh eyes; the plugin pass is the full second round.
@@ -147,6 +142,11 @@ raised a finding is weaker than fresh eyes; the plugin pass is the full second r
   link in its Section cell, or a figure written nowhere below the table, and section 11 one whose
   link names no heading. Whether the row is the figure the note *currently* stands behind is read
   for (#616).
+- **A claim in `docs/adr/` or `docs/research/` is graded** *Measured*, *Read from source* or
+  *Inferred*, as
+  [`claim-grades.md`](../../vendor/grado-factorio-tools/docs/claim-grades.md) defines them (#720).
+  That covers new prose there and the whole of any paragraph a change edits, and nothing
+  retroactively. No gate checks it.
 - **A claim about another mod is read from its portal entry before it is judged or rewritten**
   (#780): `https://mods.factorio.com/api/mods/<name>/full` has its declared `factorio_version`,
   dependencies and releases, which no file in the tree stands in for. A reviewer or a verifier names
