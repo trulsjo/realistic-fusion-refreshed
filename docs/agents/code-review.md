@@ -127,9 +127,6 @@ code](code-review-evidence.md#measured-not-assumed-230-328-and-329).
   a heading with each link that quotes it. **The search is done when the report lists each claim,
   the files searched for it, and each hit, as a finding or as checked, each checked hit quoting the
   words it was checked on** (#752).
-- **A figure the diff writes for a named quantity is read against every other statement of that
-  quantity in the tracked files** (#593). Either the values agree, or each statement says what it
-  measures and names the others as different measures.
 
 **The fixed state is reviewed, not just the original** (#592). A confirmation by the reviewer that
 raised a finding is weaker than fresh eyes; the plugin pass is the full second round.
@@ -142,6 +139,9 @@ raised a finding is weaker than fresh eyes; the plugin pass is the full second r
   link in its Section cell, or a figure written nowhere below the table, and section 11 one whose
   link names no heading. Whether the row is the figure the note *currently* stands behind is read
   for (#616).
+- **A figure the diff writes for a named quantity is read against every other statement of that
+  quantity in the tracked files** (#593). Either the values agree, or each statement says what it
+  measures and names the others as different measures.
 - **A claim in `docs/adr/` or `docs/research/` is graded** *Measured*, *Read from source* or
   *Inferred*, as
   [`claim-grades.md`](../../vendor/grado-factorio-tools/docs/claim-grades.md) defines them (#720).
