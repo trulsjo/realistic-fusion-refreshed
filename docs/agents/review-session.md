@@ -65,8 +65,9 @@ The finding is put to him with the proposed fix, **and beside each claim the pro
 the file or the output it was checked against** (#818). Its row reads `no: waits on Truls` until he
 answers, and then what he ruled.
 
-**What Truls rules on a finding, a choice between its routes included, is posted on its ticket** before
-a commit message or the body relies on it, as the fourth rule of `code-review.md` says (#819, #892).
+**What Truls rules on a finding, a choice between its routes included, is posted on its ticket**
+before a commit message or the body relies on it, as the fourth rule of `code-review.md` says (#819,
+#892).
 
 **A plugin-pass finding the pre-PR review missed gets its class named**, by the session that fixes
 it, in the pull request, **from the pre-PR reviewer's own report** (#820): what the report said it
