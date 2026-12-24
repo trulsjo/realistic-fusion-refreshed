@@ -133,16 +133,17 @@ code](code-review-evidence.md#measured-not-assumed-230-328-and-329).
 - **A change is held against what each ticket it closes asks for, not only its acceptance criteria**
   (#928). That is four things: the ticket's goal, its acceptance criteria, Truls's rulings on it,
   and each item under its triage brief's *Desired behavior*. The body's *Proposal* counts only where
-  the ticket has no triage brief, since the brief replaces it. **An item the change leaves unmet is
-  a finding, though the pull request says that it is unmet.** One of three things settles it: the
-  work is done; the pull request says `Refs #N` in place of `Closes #N`; or a comment of Truls's on
-  the ticket allows it. Disclosing the item settles nothing, and neither does rewording a claim to
-  match what was built. An item that can be met only later, once the pull request is
-  open or after the last fix commit as the history line below, but before the body is last edited,
-  is listed as not due yet, with when it is due. The pre-PR reviewer confirms what met it, but for a
+  the ticket has no triage brief, since the brief replaces it. Where two of them disagree, Truls's
+  latest ruling holds, then the latest triage brief, then the body, and the list names what was
+  replaced. A ticket that states no goal is listed as stating none. **An item the change leaves
+  unmet is a finding, though the pull request says that it is unmet.** One of three things settles
+  it: the work is done; the pull request says `Refs #N` in place of `Closes #N`; or a comment of
+  Truls's on the ticket allows it. Disclosing the item settles nothing, and neither does rewording a
+  claim to match what was built. An item that can be met only later, once the pull request is open
+  or after the last fix commit as the history line below, but before the body is last edited, is
+  listed as not due yet, with when it is due. The pre-PR reviewer confirms what met it, but for a
   gate's pass, which the body quotes. One still unmet at that edit is an unmet item, and one due
-  only after it is unmet from the start. The
-  pre-PR reviewer checks this.
+  only after it is unmet from the start. The pre-PR reviewer checks this.
 
 **The fixed state is reviewed, not just the original** (#592). A confirmation by the reviewer that
 raised a finding is weaker than fresh eyes; the plugin pass is the full second round.
