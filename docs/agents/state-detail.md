@@ -789,6 +789,11 @@ One line for each change to a gate, newest last, with its date and its ticket.
   had broken `commit-refused-during-run` on 2026-11-16, and it was first noticed on
   2026-12-07, in a run by hand (#923). No other gate's `-SelfTest` runs there, and
   `run-gates.ps1` still runs none.
+- 2026-12-24, #932: `run-gates.ps1 -SelfTest` runs the two halves that commit through `.githooks`
+  once more with `MSYS_NO_PATHCONV=1` set, as `commit-refused-no-pathconv` and
+  `stale-marker-no-pathconv`. With `pwd -W` in either hook put back to `pwd`, `pwsh` is handed a
+  `/c/...` path it cannot read and one of the two fails: the first for `pre-commit`, the second for
+  `commit-msg`, which a refused commit never reaches.
 - 2026-12-25, #930: the check of a pull request's body runs from a workflow file of its own,
   `pr-body.yml`, and `gates.yml` no longer starts on a body-only edit. Such a run skipped each
   of its jobs, and the pull request's checks list showed "skipping" over the results, as #941's did.
