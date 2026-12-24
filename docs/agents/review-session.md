@@ -34,6 +34,14 @@ is handed the report of each probe a figure came from. Where its arguments, date
 the ones the note gives, the probe is run again. The directory is git-ignored, and a run with the
 same arguments replaces the file.
 
+**A probe made of a session's own commands and agent spawns gets a records file before its note is
+written** (#927). It leaves no report of its own, so the session copies the calls, results and
+notices its figures came from out of its transcript, word for word, with
+`python tools/session-records.py <transcript> <name>` and a time window or a text;
+the script's docstring says how. The file is `.probe-reports/<name>.txt`. The note names it, and
+says that it is on one machine and in no commit. The reviewer is handed that file and never the
+whole transcript, and a figure from such a probe with no records file behind it is a finding.
+
 **The reviewer's report, and each confirmation, reach the session as a message once the session's
 turn has ended** (#648). End the turn to receive one. A question put to the user does not end it
 (#654).

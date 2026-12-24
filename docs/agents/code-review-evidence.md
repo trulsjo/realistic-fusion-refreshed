@@ -2,15 +2,15 @@
 
 The measurements and the cases behind the rules of [`code-review.md`](code-review.md) and the two
 pages that hold parts of them, [`review-session.md`](review-session.md) and
-[`plugin-pass.md`](plugin-pass.md). Each section but twenty-two was part of `code-review.md` and is
-as it stood there, so "this file" in one is `code-review.md`, and "this rule", "this paragraph" and
-"the paragraph above" are that file's. All but five of those were moved on 2026-10-10 (#672), the
-one on what the threshold dropped on 2026-10-11 (#626), and the four whose headings open "Cases the"
-on 2026-12-23. The twenty-two written for this page are the ones for #651, #653, #670, #671,
-#720, #753, #755, #761, #780 to #783, #788, #813, #816, #818 to #820, #878, #879, #892 and #914, the
-ones on the verdicts of 2026-10-10, 2026-10-14 and 2026-10-16, the one on the wrap width and the
-one on what the scores decided. What each pull request's two passes found and cost is on a third
-page, [`review-figures.md`](review-figures.md).
+[`plugin-pass.md`](plugin-pass.md). Each section but twenty-three was part of `code-review.md` and
+is as it stood there, so "this file" in one is `code-review.md`, and "this rule", "this paragraph"
+and "the paragraph above" are that file's. All but five of those were moved on 2026-10-10 (#672),
+the one on what the threshold dropped on 2026-10-11 (#626), and the four whose headings open "Cases
+the" on 2026-12-23. The twenty-three written for this page are the ones for #651, #653, #670, #671,
+#720, #753, #755, #761, #780 to #783, #788, #813, #816, #818 to #820, #878, #879, #892, #914 and
+#927, the ones on the verdicts of 2026-10-10, 2026-10-14 and 2026-10-16, the one on the wrap width
+and the one on what the scores decided. What each pull request's two passes found and cost is on a
+third page, [`review-figures.md`](review-figures.md).
 
 **Read this page** when a rule is revisited or doubted, and when the case behind a rule's ticket
 number is wanted in full. Reviewing a branch does not need it. **The rule is the one
@@ -683,6 +683,25 @@ still say he has not seen it; #712's, with nothing to grade, says nothing of it.
 touches a mod**, #711, with one file under `realistic-fusion-refreshed/`, a comment in
 `realistic-fusion-refreshed/prototypes/entities.lua`, read from each pull request's list of files on
 2026-10-16. So the ten still say almost nothing of what the pass finds in Lua or in a prototype.
+
+### A probe whose reads were in no file, on #920 (#927)
+
+Under the paragraphs on a probe run in a session. #882's probe was twenty agent spawns and the
+session's own commands, so it left nothing in `.probe-reports/`, and the reads the note in #920
+rests on were in the session's transcript alone, 15 208 637 bytes.
+
+- **What the reviews had.** By #927's body, the pre-PR reviewer's brief said the transcript "is
+  large: search it, never read it whole", and the pre-PR review and the plugin pass both passed
+  the note.
+- **What the panel found.** Thirteen findings on #920 by the same account. Two of them, B and J,
+  were that the note did not name or give its records; eight more were sentences that said more
+  than the reads showed. A records file answers the first two. It lets a reviewer check a sentence
+  of the other kind, and does not check it.
+- **What the file showed when it was made**, on 2026-12-24, by `tools/session-records.py` from a
+  copy of that transcript: the note's twenty `duration_ms` figures agree with it, and two other
+  statements of the note did not. It gave #919's reviewers 45 to 55 seconds, where the longest ran
+  54 076 ms, and it said the session was not under herdr on `HERDR_ENV` alone, where the list of
+  the shell's ancestors it had read ends in `herdr-core.exe`.
 
 ### Cases the fourth rule carried until 2026-12-23
 
