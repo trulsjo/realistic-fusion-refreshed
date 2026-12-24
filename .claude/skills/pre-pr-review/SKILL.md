@@ -140,12 +140,15 @@ running after step 6: that section has more for it to do. Step 7 is done after t
    >
    > List each check or self-test half the diff adds (#929). Each entry names the code it tests
    > whose removal makes it fail, and the run that shows it failing. List each passing run the draft
-   > of the body or a commit message cites as evidence. Each entry gives the run that fails with the
-   > change reverted, or what the check reads and why it could not have failed on this change; a
-   > pass of that second kind you then judge by the shared page's question on a cited check. An
-   > entry with neither is a finding. Look for the failing run in the evidence you were handed
-   > first. Only where it holds none may you plant the revert yourself, in your own worktree as
-   > below. Mark each entry `run`, where you ran it, or `read`, where you read the author's.
+   > of the body or a commit message cites as evidence. Each entry gives one of three: the run that
+   > fails with the change reverted; for prose, help text or configuration, what the check reads of
+   > the change and what in it the check would have refused; or what the check reads and why it
+   > could not have failed on this change, and then citing it as evidence for the change is a
+   > finding. An entry in the first list with no failing run is a finding, and so is one in the
+   > second with none of the three. Look for the failing run in the evidence you were handed first.
+   > Only where it holds none may you plant the revert yourself, in your own worktree as below. Mark
+   > each entry `run`, where you ran it, `read`, where you read the author's, or `none`, where there
+   > is no failing run.
    >
    > A claim in the diff about a Factorio API class, method, parameter or attribute is checked
    > in the game's own reference (#793): `runtime-api.json` and `prototype-api.json` in the
