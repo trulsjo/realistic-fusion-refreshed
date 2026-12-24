@@ -688,8 +688,8 @@ touches a mod**, #711, with one file under `realistic-fusion-refreshed/`, a comm
 
 Under the paragraphs on a probe run in a session. #882's probe was twenty agent spawns and the
 session's own commands, so it left nothing in `.probe-reports/`. The reads the note in #920 rests
-on were in the session's transcript, 15 208 637 bytes, and one listing of them also in a file
-outside the repository.
+on were in the session's transcript, 15 208 637 bytes, but for one made the day after, which is in
+no file; one listing was also in a file outside the repository.
 
 - **What the reviews had.** By #927's body, the pre-PR reviewer's brief said the transcript "is
   large: search it, never read it whole", and the pre-PR review and the plugin pass both passed
