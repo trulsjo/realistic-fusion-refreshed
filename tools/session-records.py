@@ -32,8 +32,8 @@ follows a call repeats it. The line that has a time is the one copied, wherever 
 repeat's input can differ, as by a `cd` the harness took off a command; the head counts those.
 
 WHAT IS LEFT OUT IS SAID, in the file's head and in what is printed: a chosen call with no result,
-as one still running; a line that is not a JSON object; a line with bytes that are not UTF-8, each
-copied as U+FFFD; a call or a notice with no time, where a window was given; a result whose call is
+as one still running; a line that is not a JSON object; one whose message, call, result or time is
+of a shape this script does not know; a line with bytes that are not UTF-8, each copied as U+FFFD; a call or a notice with no time, where a window was given; a result whose call is
 not there; and a block of a result that is not text. A chosen call's result with no time is copied,
 and its line says that the transcript gives none. A selection that matches nothing writes no file
 and exits 1. Half of a surrogate pair, which UTF-8 cannot hold, is written as its escape,
@@ -85,6 +85,28 @@ def flat(content):
     return "\n".join(texts), other
 
 
+def known_shape(entry):
+    """Whether a line's parts are of the types read() takes from them."""
+    message, attachment = entry.get("message"), entry.get("attachment")
+    if not isinstance(message, (dict, type(None))) or not isinstance(attachment, (dict, type(None))):
+        return False
+    try:
+        if entry.get("timestamp") is not None:
+            moment(entry["timestamp"])
+    except (TypeError, ValueError):
+        return False
+    content = (message or {}).get("content")
+    for block in content if isinstance(content, list) else []:
+        kind = block.get("type") if isinstance(block, dict) else None
+        if kind == "tool_use" and not (isinstance(block.get("id"), str)
+                                       and isinstance(block.get("name"), str)
+                                       and isinstance(block.get("input"), (dict, type(None)))):
+            return False
+        if kind == "tool_result" and not isinstance(block.get("tool_use_id"), str):
+            return False
+    return True
+
+
 def spelt(given):
     """A call's input, each string as it is and anything else as JSON."""
     return "\n".join(f"{k}: {v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)}"
@@ -93,7 +115,7 @@ def spelt(given):
 
 def read(path):
     """Every call and notice of a transcript, and what of it could not be read."""
-    calls, results, notices, bad, mangled, sessions = {}, {}, {}, [], [], []
+    calls, results, notices, bad, odd, mangled, sessions = {}, {}, {}, [], [], [], []
 
     def keep(store, key, new):
         """The first line of a call or a result, or the first that has a time."""
@@ -118,6 +140,9 @@ def read(path):
                 entry = None
             if not isinstance(entry, dict):
                 bad.append(number)
+                continue
+            if not known_shape(entry):
+                odd.append(number)
                 continue
             if entry.get("sessionId") and entry["sessionId"] not in sessions:
                 sessions.append(entry["sessionId"])
@@ -153,8 +178,8 @@ def read(path):
                     known["places"].add(place)
                     known["time"] = min(filter(None, (known["time"], base["time"])), default=None,
                                         key=moment)
-    return {"calls": calls, "results": results, "bad": bad, "mangled": mangled, "sessions": sessions,
-            "notices": [a for arrivals in notices.values() for a in arrivals]}
+    return {"calls": calls, "results": results, "bad": bad, "odd": odd, "mangled": mangled,
+            "sessions": sessions, "notices": [a for arrivals in notices.values() for a in arrivals]}
 
 
 def choose(found, start, end, texts):
@@ -215,6 +240,9 @@ def left_out(found, chosen, untimed):
     if found["bad"]:
         add(len(found["bad"]), "line(s) that are not a JSON object, not read: line "
             + ", ".join(map(str, found["bad"])))
+    if found["odd"]:
+        add(len(found["odd"]), "line(s) of a shape this script does not know, not read: line "
+            + ", ".join(map(str, found["odd"])))
     if found["mangled"]:
         add(len(found["mangled"]), "line(s) with bytes that are not UTF-8, each copied as U+FFFD: "
             "line " + ", ".join(map(str, found["mangled"])))
@@ -352,6 +380,21 @@ def self_test():
         _, _, heads, _ = run("fraction", "--to=2026-01-02T03:03:00.400",
                              source=os.path.join(d, "second.jsonl"))
         expect("what a --to with a fraction chose", heads, [])
+
+        odd = [json.dumps({"type": "user", "message": "probe"}),
+               line("assistant", "1:00.000", [{"type": "tool_use", "name": "Bash", "input": {}}]),
+               line("assistant", "1:00.000", [{"type": "tool_use", "id": "x", "input": {}}]),
+               line("assistant", "1:00.000", [{"type": "tool_use", "id": "x", "name": "Bash",
+                                               "input": ["probe"]}]),
+               line("user", "1:00.000", [{"type": "tool_result", "content": "probe"}]),
+               line("assistant", None, call("x", "probe"), timestamp="soon"),
+               json.dumps({"type": "attachment", "attachment": "probe"})]
+        code, text, heads, _ = on("odd", [*odd, line("assistant", "1:00.000", call("y", "probe"))],
+                                  "--from=2026-01-02T03:00:00", "--text=probe")
+        expect("exit past lines of other shapes", code, 0)
+        expect("what stands beside lines of other shapes", [n for _, n in heads], [8])
+        expect("lines of other shapes are said", "7 line(s) of a shape this script does not know, not "
+               "read: line 1, 2, 3, 4, 5, 6, 7" in (text or ""), True)
 
         expect("exit with no selection", run("bare")[0], 2)
         expect("exit for a name that is a path", run("a/b", "--text=probe")[0], 2)
