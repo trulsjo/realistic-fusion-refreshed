@@ -2,13 +2,13 @@
 
 The measurements and the cases behind the rules of [`code-review.md`](code-review.md) and the two
 pages that hold parts of them, [`review-session.md`](review-session.md) and
-[`plugin-pass.md`](plugin-pass.md). Each section but twenty-four was part of `code-review.md` and is
+[`plugin-pass.md`](plugin-pass.md). Each section but twenty-five was part of `code-review.md` and is
 as it stood there, so "this file" in one is `code-review.md`, and "this rule", "this paragraph" and
 "the paragraph above" are that file's. All but five of those were moved on 2026-10-10 (#672), the
 one on what the threshold dropped on 2026-10-11 (#626), and the four whose headings open "Cases the"
-on 2026-12-23. The twenty-four written for this page are the ones for #651, #653, #670, #671, #720,
-#753, #755, #761, #780 to #783, #788, #813, #816, #818 to #820, #878, #879, #892, #914, #927 and
-#928, the ones on the verdicts of 2026-10-10, 2026-10-14 and 2026-10-16, the one on the wrap width
+on 2026-12-23. The twenty-five written for this page are the ones for #651, #653, #670, #671, #720,
+#753, #755, #761, #780 to #783, #788, #813, #816, #818 to #820, #878, #879, #892, #914 and #927 to
+#929, the ones on the verdicts of 2026-10-10, 2026-10-14 and 2026-10-16, the one on the wrap width
 and the one on what the scores decided. What each pull request's two passes found and cost is on a
 third page, [`review-figures.md`](review-figures.md).
 
@@ -209,6 +209,22 @@ What the review panel of #939, the pull request that added the item, found in it
 - **An item given as not due yet.** The first wording gave such an item no end, and nobody to
   confirm what met it, so one that was never met would have stood as listed: a fourth way round the
   three things that settle an unmet item.
+
+### Checks that could not go red, on #919 and #931 (#929)
+
+Under the item on the failing run behind a check. Read on 2026-12-24 from the review panel's
+combined comments on the two pull requests. Neither the pre-PR review nor the plugin pass raised
+any of these.
+
+- **Checks a branch added, on #919.** The panel's findings A, B, I and M were a self-test half and a
+  section 15 check that stayed green while the code they were meant to hold was broken or gone: with
+  `Start-RunReport`'s write of the floor line removed (A), with the line's reasons swapped (B), with
+  a warning naming 0.0.10 where 0.0.1 was planted (I), and with the line written to the stand-in's
+  report alone (M).
+- **Passes a body cited, on #931.** The panel's finding D: the body gave `dated-line.ps1 -SelfTest`
+  and `compare-sheets.py --self-test` passing as evidence for #924's fix, and on this machine both
+  still passed with the fix removed. Each self-test then asserted its scratch repository's
+  `core.hooksPath`, and fails without the line that sets it.
 
 ### Cases the second rule carried until 2026-12-23
 

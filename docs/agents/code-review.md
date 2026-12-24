@@ -146,6 +146,14 @@ code](code-review-evidence.md#measured-not-assumed-230-328-and-329).
   is due. The pre-PR reviewer confirms what met it, but for a gate's pass, which the body quotes.
   One still unmet at that edit is an unmet item, and one due only after it is unmet from the start.
   The pre-PR reviewer checks this.
+- **Each check or self-test half the change adds, and each passing run its body or a commit message
+  cites as evidence, has a failing run behind it** (#929). For an added check it is the run that
+  shows it failing with the code it tests removed. For a cited pass it is the run that fails with
+  the change reverted, or, where there is none, what the check reads and why it could not have
+  failed on this change; the shared page's question on a cited check then says whether citing it is
+  a finding. One with neither is a finding. The evidence is the author's, and the pre-PR reviewer
+  checks it: it plants a revert of its own, as the third rule says, only where that evidence holds
+  no failing run.
 
 **The fixed state is reviewed, not just the original** (#592). A confirmation by the reviewer that
 raised a finding is weaker than fresh eyes; the plugin pass is the full second round.
