@@ -150,7 +150,8 @@ def read(path):
                                  "text": found.group(0)}
                         arrivals.append(known)
                     known["places"].add(place)
-                    known["time"] = min(filter(None, (known["time"], base["time"])), default=None)
+                    known["time"] = min(filter(None, (known["time"], base["time"])), default=None,
+                                        key=moment)
     return {"calls": calls, "results": results, "bad": bad, "mangled": mangled, "sessions": sessions,
             "notices": [a for arrivals in notices.values() for a in arrivals]}
 
@@ -173,10 +174,10 @@ def choose(found, start, end, texts):
                 continue
         chosen.append((entry, result))
     # One with no time goes where its line stands, after the timed one before it.
-    last, order = "", {}
+    last, order = datetime.min.replace(tzinfo=timezone.utc), {}
     for entry, _ in sorted(chosen, key=lambda c: c[0]["line"]):
-        order[id(entry)] = (entry["time"] or last, entry["line"])
-        last = entry["time"] or last
+        last = moment(entry["time"]) if entry["time"] else last
+        order[id(entry)] = (last, entry["line"])
     return sorted(chosen, key=lambda c: order[id(c[0])]), untimed
 
 
@@ -273,14 +274,21 @@ def self_test():
         with open(transcript, "wb") as f:
             f.write(("\n".join(lines) + "\n").encode("utf-8").replace(b"BYTE", b"\xff"))
 
-        def run(name, *selection):
+        def run(name, *selection, source=transcript):
             said = io.StringIO()
             with contextlib.redirect_stdout(said), contextlib.redirect_stderr(said):
-                code = main([transcript, name, *selection], reports=d)
+                code = main([source, name, *selection], reports=d)
             path = os.path.join(d, name + ".txt")
             text = open(path, encoding="utf-8").read() if os.path.exists(path) else None
             heads = re.findall(r"^=== \d+ of \d+: (.*) \(line (\d+)\)$", text or "", re.M)
             return code, text, [(h, int(n)) for h, n in heads], said.getvalue()
+
+        def on(name, made, *selection):
+            """run() on a transcript of these lines alone."""
+            source = os.path.join(d, name + ".jsonl")
+            with open(source, "w", encoding="utf-8", newline="\n") as f:
+                f.write("\n".join(made) + "\n")
+            return run(name, *selection, source=source)
 
         code, text, heads, said = run("all", "--text=probe")
         expect("exit of a selection that matches", code, 0)
@@ -323,6 +331,17 @@ def self_test():
         expect("exit of a selection that matches nothing", code, 1)
         expect("the file of a selection that matches nothing", text, None)
         expect("nothing matched is said", "matched nothing" in said, True)
+        # 17:00+02:00 is 15:00Z, and as text it comes after 15:30Z.
+        early, late = "2026-01-02T17:00:00+02:00", "2026-01-02T15:30:00Z"
+        _, _, heads, _ = on("offsets", [line("assistant", None, call("o1", "probe"), timestamp=early),
+                                        line("assistant", None, call("o2", "probe"), timestamp=late)],
+                            "--text=probe")
+        expect("the order of two offsets", [n for _, n in heads], [1, 2])
+        _, _, heads, _ = on("arrival", [json.dumps({**queued, "timestamp": late}),
+                                        line("user", None, notice.format("a"), timestamp=early)],
+                            "--text=probe")
+        expect("the earliest of a notice's times", heads, [(f"notice, {early}", 1)])
+
         expect("exit with no selection", run("bare")[0], 2)
         expect("exit for a name that is a path", run("a/b", "--text=probe")[0], 2)
     for w in wrong:
