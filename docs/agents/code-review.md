@@ -76,8 +76,9 @@ The procedure's parameters, each as it holds here (#864):
 - **Lanes:** the plugin pass's five reviewers; the pre-PR review has one.
 - **The grade:** the plugin pass's verifier's verdict. The pre-PR reviewer gives none.
 - **Who fixes the rest:** the session, each finding at the threshold that is not left with its
-  reason, which an unmet item of a closed ticket cannot be (#928), but the two kinds of fix [put to
-  Truls first](review-session.md#fixing) (#782).
+  reason, which for an unmet item of a closed ticket can only be a comment of Truls's on the ticket
+  that allows it (#928), but the two kinds of fix [put to Truls first](review-session.md#fixing)
+  (#782).
 - **Commit-message rewrites: yes** (#640), and a later message that names and narrows an earlier
   one is left (#783).
 - **Cost records:** the two tables of `review-figures.md`, and the main session's own cost in the
@@ -137,9 +138,8 @@ code](code-review-evidence.md#measured-not-assumed-230-328-and-329).
   work is done; the pull request says `Refs #N` in place of `Closes #N`; or a comment of Truls's on
   the ticket allows it. Disclosing the item settles nothing, and neither does rewording a claim to
   match what was built. An item that can be met only once the pull request is open, or after the
-  last fix commit as the history line below, is listed as not due yet, with when it is due; the
-  session writes under the pull request's `## Pre-PR review` what met it, before the body is last
-  edited. The pre-PR reviewer checks this.
+  last fix commit as the history line below, is listed as not due yet, with when it is due. The
+  pre-PR reviewer checks this.
 
 **The fixed state is reviewed, not just the original** (#592). A confirmation by the reviewer that
 raised a finding is weaker than fresh eyes; the plugin pass is the full second round.

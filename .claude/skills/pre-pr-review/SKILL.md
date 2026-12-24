@@ -70,10 +70,10 @@ running after step 6: that section has more for it to do. Step 7 is done after t
    procedure's fourth step hands a review the body or its draft: invoke the `mattpocock-skills:pr`
    skill with the Skill tool for `## Summary`, `## Evidence` and `## Merge Danger` (#738, #748), or
    where it is not installed write them by hand to the shape of its template, which
-   `docs/agents/review-session.md` lists; and put one `Closes #N` line per ticket, or `Refs #N` for
-   one the branch leaves an item of undone (#928), above them, as `docs/agents/issue-tracker.md`
-   requires (#730). The reviewer reads it like the commit messages. The `## Pre-PR review` section
-   is added below it in steps 5 and 6.
+   `docs/agents/review-session.md` lists; and put one `Closes #N` line per ticket above them, as
+   `docs/agents/issue-tracker.md` requires (#730), or `Refs #N` for a ticket with an unmet item that
+   no comment of Truls's on it allows (#928). The reviewer reads it like the commit messages. The
+   `## Pre-PR review` section is added below it in steps 5 and 6.
 
    Done when every figure or pass the branch claims, and every command a ticket's acceptance
    criteria name, has its output in a file, and the draft of the body is in `<scratch>/body.md`.
@@ -230,7 +230,8 @@ running after step 6: that section has more for it to do. Step 7 is done after t
    **Do not send a list of what was done for each finding.** On #594 the reviewer was sent one,
    confirmed against the list, and passed a false sentence a fix had added. A finding left unfixed
    on purpose is named to the reviewer as left, with the reason, and nothing more. An unmet item of
-   a ticket the branch closes is not left so (#928).
+   a ticket the branch closes is left only on a comment of Truls's on the ticket, which the message
+   links (#928).
 
    Before writing a fix, read what *Review the prose, not only the code* in
    `docs/agents/code-review.md` asks of the session that writes one (#632), of one that changes what
@@ -325,11 +326,11 @@ running after step 6: that section has more for it to do. Step 7 is done after t
    | 2 | … | … | no: the reason it was left |
 
    **Fixed** is `yes, confirmed` only when the reviewer has said so; otherwise `yes, not confirmed`,
-   `no: waits on Truls` (#782) or `no: <reason>`, which an unmet item of a closed ticket cannot
-   have (#928). The findings carry no score (#610). A review
-   that found nothing says that in the body in place of the table, below step 5's outcomes for what
-   the reviewer said it did not check. A cell that names a commit of the branch names it as the
-   shared `pr-body-convention.md`'s *Naming a branch commit* says, never by its hash (#730).
+   `no: waits on Truls` (#782) or `no: <reason>`, which for an unmet item of a closed ticket is the
+   link to Truls's comment that allows it (#928). The findings carry no score (#610). A review that
+   found nothing says that in the body in place of the table, below step 5's outcomes for what the
+   reviewer said it did not check. A cell that names a commit of the branch names it as the shared
+   `pr-body-convention.md`'s *Naming a branch commit* says, never by its hash (#730).
 
    **Check the body before it is sent** (#730), each time, the first `gh pr create` and every
    `gh pr edit` after it, this step's and step 7's included. A body that quotes no
@@ -462,12 +463,13 @@ running after step 6: that section has more for it to do. Step 7 is done after t
    step 5's `check` again (#781): a fix that only corrects a count is the only kind it may list
    now, so it lists no held fix (#891). Each it lists is named in the body as not confirmed.
 
-   Done when the pull request's row on `review-figures.md` no longer holds the open marker, and
-   the body has, under the `## Pre-PR review` heading, a line that names what was read again and
-   the head it was read on, the last one if a fix moved it, named as step 6 says (#730):
-   `Read again on "<the head's subject>": <each count and each quoted output, and that the commit
-   messages were read>`. The line names each fix that got no message, as not confirmed. The body
-   is checked before it is sent, as step 6 says.
+   Done when the pull request's row on `review-figures.md` no longer holds the open marker, and the
+   body has, under the `## Pre-PR review` heading, what met each item of a ticket the reviewer gave
+   as not due yet (#928), and, under the same heading, a line that names what was read again and the
+   head it was read on, the last one if a fix moved it, named as step 6 says (#730): `Read again on
+   "<the head's subject>": <each count and each quoted output, and that the commit messages were
+   read>`. The line names each fix that got no message, as not confirmed. The body is checked before
+   it is sent, as step 6 says.
 
 ## What this does not do
 
