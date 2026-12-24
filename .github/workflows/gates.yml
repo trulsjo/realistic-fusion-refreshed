@@ -3,27 +3,24 @@
 # scripts/run-gates.ps1. Of the gates' self-tests one runs here, run-gates.ps1's own, in a job of
 # its own (#930): its halves are the only test of the pre-commit hook's refusal during a live run,
 # and after #887 broke one of them nothing said so for three weeks (#923). No other gate's -SelfTest
-# runs here, and run-gates.ps1 runs none. The body check below is not one of those gates, and its
-# -SelfTest runs here and not there. Four tools under tools/ are not gates and have a --self-test
-# that is all that checks them; those run here, as they do there (#659, #787, #927). So does
-# models/test_rf_blender.py, the render's and the kit's arithmetic, which needs no Blender and runs
-# as a script of its own (#810, #803). Two more tools' self-tests, mesh-overlap and compare-sheets,
-# run there and not here: this runner has no Blender, and its Python no Pillow (#850, #853). The
-# self-tests of the eight session hooks wired from vendor/ run here and not there (#861): none is a
-# gate, and each needs its wiring read. So does the self-test of the commit-msg hook's dated-line
-# check (#913), which is not a gate either.
+# runs here, and run-gates.ps1 runs none. The body check of pr-body.yml is not one of those gates,
+# and its -SelfTest runs here and not there. Four tools under tools/ are not gates and have a
+# --self-test that is all that checks them; those run here, as they do there (#659, #787, #927). So
+# does models/test_rf_blender.py, the render's and the kit's arithmetic, which needs no Blender and
+# runs as a script of its own (#810, #803). Two more tools' self-tests, mesh-overlap and
+# compare-sheets, run there and not here: this runner has no Blender, and its Python no Pillow
+# (#850, #853). The self-tests of the eight session hooks wired from vendor/ run here and not there
+# (#861): none is a gate, and each needs its wiring read. So does the self-test of the commit-msg
+# hook's dated-line check (#913), which is not a gate either.
 #
-# The pull request's body is checked by the shared pr-body-check.ps1 (#730): the pr template's
-# three headings and, since #753, its four markers, no commit cited that is not on main, and no
-# closing keyword outside a lone `Closes #N` line. `edited` is among the triggers so an edited body
-# is checked again, and every other job skips that event, so a body edit runs the body check
-# alone. The body reaches the script through the environment, never pasted into the command. The
-# script refuses a shallow clone.
+# The pull request's body is checked in pr-body.yml (#730, #930), and `edited` is not among the
+# triggers here: a run started by an edit of the body would skip each job below, and the pull
+# request's checks list then shows "skipping" over the result each had.
 #
 # workflow_dispatch starts it by hand on any branch, with no pull request (#813), so a planted
 # proof runs on a throwaway branch and never on one that merges. It runs what a push to main runs,
 # less the commit check, which has no range on it: a branch's commits are checked when its pull
-# request opens. The body job runs on a pull request alone, so it is skipped as on a push.
+# request opens.
 #
 #     gh workflow run gates.yml --ref <branch>
 #
@@ -34,28 +31,12 @@ on:
   push:
     branches: [main]
   pull_request:
-    types: [opened, edited, synchronize, reopened]
+    types: [opened, synchronize, reopened]
   workflow_dispatch:
 
 jobs:
-  body:
-    name: Pull request body
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          submodules: true
-          fetch-depth: 0   # the check tells a commit on main from one that is not
-      - name: pr-body-check.ps1
-        shell: pwsh
-        env:
-          PR_BODY: ${{ github.event.pull_request.body }}
-        run: ./vendor/grado-factorio-tools/scripts/pr-body-check.ps1 -Body "$env:PR_BODY"
-
   lua:
     name: Lua suites
-    if: github.event.action != 'edited'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -72,7 +53,6 @@ jobs:
 
   tools:
     name: Tools' self-tests and the render arithmetic
-    if: github.event.action != 'edited'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -94,7 +74,6 @@ jobs:
 
   run-gates-self-test:
     name: run-gates.ps1 -SelfTest
-    if: github.event.action != 'edited'
     # Windows for the pwsh job's reason. It starts no game: its gates are stand-ins, and the
     # halves that test the hook commit in a scratch repository through .githooks (#930).
     runs-on: windows-latest
@@ -108,7 +87,6 @@ jobs:
 
   pwsh:
     name: ship-check and commit-check
-    if: github.event.action != 'edited'
     # Windows because that is the only place these scripts have ever passed.
     runs-on: windows-latest
     steps:

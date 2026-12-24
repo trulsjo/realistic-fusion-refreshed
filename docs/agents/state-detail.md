@@ -785,5 +785,7 @@ One line for each change to a gate, newest last, with its date and its ticket.
 - 2026-12-24, #930: the workflow runs `run-gates.ps1 -SelfTest` in a job of its own, on
   `windows-latest`, so a change that breaks one of its halves is reported on the pull request. #887
   had broken `commit-refused-during-run` on 2026-11-16, and it was first noticed on
-  2026-12-07, in a run by hand (#923). No other gate's `-SelfTest` runs there, and
-  `run-gates.ps1` still runs none.
+  2026-12-07, in a run by hand (#923). No other gate's `-SelfTest` runs there, and `run-gates.ps1` still runs none.
+- 2026-12-25, #930: the check of a pull request's body runs from a workflow file of its own,
+  `pr-body.yml`, and `gates.yml` no longer starts on an edit of the body. Such a run skipped each
+  of its jobs, and the pull request's checks list showed "skipping" over the results, as #941's did.
