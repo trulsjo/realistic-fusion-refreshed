@@ -687,21 +687,24 @@ touches a mod**, #711, with one file under `realistic-fusion-refreshed/`, a comm
 ### A probe whose reads were in no file, on #920 (#927)
 
 Under the paragraphs on a probe run in a session. #882's probe was twenty agent spawns and the
-session's own commands, so it left nothing in `.probe-reports/`, and the reads the note in #920
-rests on were in the session's transcript alone, 15 208 637 bytes.
+session's own commands, so it left nothing in `.probe-reports/`. The reads the note in #920 rests
+on were in the session's transcript, 15 208 637 bytes, and one listing of them also in a file
+outside the repository.
 
 - **What the reviews had.** By #927's body, the pre-PR reviewer's brief said the transcript "is
   large: search it, never read it whole", and the pre-PR review and the plugin pass both passed
   the note.
-- **What the panel found.** Thirteen findings on #920 by the same account. Two of them, B and J,
-  were that the note did not name or give its records; eight more were sentences that said more
-  than the reads showed. A records file answers the first two. It lets a reviewer check a sentence
-  of the other kind, and does not check it.
+- **What the panel found.** Thirteen findings, by its combined comment on #920. Two of them, B and
+  J, were that the note did not name or give its records. Seven more, C, D, E, H, I, K and M, were
+  sentences that said more than the reads showed. A records file answers the two. It lets a
+  reviewer check a sentence of the other kind, and does not check it.
 - **What the file showed when it was made**, on 2026-12-24, by `tools/session-records.py` from a
-  copy of that transcript: the note's twenty `duration_ms` figures agree with it, and two other
+  copy of that transcript: the note's twenty `duration_ms` figures agree with it, and three other
   statements of the note did not. It gave #919's reviewers 45 to 55 seconds, where the longest ran
-  54 076 ms, and it said the session was not under herdr on `HERDR_ENV` alone, where the list of
-  the shell's ancestors it had read ends in `herdr-core.exe`.
+  54 076 ms, and it said the session was not under herdr on `HERDR_ENV` alone, where the list of the
+  shell's ancestors it had read ends in `herdr-core.exe`. The pre-PR reviewer of #927's branch found
+  the third in the file: the note said that the worktrees' directories and branches were read only
+  after a round, where three reads between notices listed them too.
 
 ### Cases the fourth rule carried until 2026-12-23
 

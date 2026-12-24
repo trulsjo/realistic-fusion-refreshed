@@ -2,7 +2,7 @@
 
 Measured 2026-12-07 ([#882](https://github.com/trulsjo/realistic-fusion-refreshed/issues/882)) on
 **Claude Code 2.1.337** with git 2.56.1.windows.1, Windows 11, in a session with `HERDR_ENV` unset,
-though `herdr-core.exe` was the last of the ancestors its shell listed. **A claim here was measured by this session, or read from the record it names (a review-figures row, the ticket, a page under `docs/agents/`); one marked *Inferred* is concluded from the claims it names.** What the session measured is in two records files copied from its transcript, which are on one machine and in no commit; *The records, and what cannot be read again* names them, and quotes the reads. Nothing in `/plugin-pass` or
+though `herdr-core.exe` was the last of the ancestors its shell listed. **A claim here was measured by this session, or read from the record it names (a review-figures row, the ticket, a page under `docs/agents/`); one marked *Inferred* is concluded from the claims it names.** What the session measured is in two records files copied from its transcript, which are on one machine and in no commit, but for one read of a later day; *The records, and what cannot be read again* names them, and quotes the reads. Nothing in `/plugin-pass` or
 `docs/agents/plugin-pass.md` changes with this note.
 
 ## The question
@@ -48,7 +48,7 @@ commit**, so they cannot be read from anywhere else:
 
 - **`.probe-reports/isolated-spawns-882.txt`**, the calls and notices from 16:18:46 to 16:58:28
   UTC: the twenty spawns, each agent's report, each completion notice with its `duration_ms`, and
-  every command below with what it printed, each with its time.
+  the probe's reads and cleanup quoted below with what each printed, each with its time.
 - **`.probe-reports/isolated-spawns-882-passes.txt`**, the calls and notices after that which hold
   one of four texts: `plugin pass #918`, `plugin pass #919`, `worktree list --porcelain` and
   `git worktree remove`. It has the two real passes' spawns, their notices and the removals.
@@ -178,7 +178,9 @@ found once the round was over.** The session removed none of it, and ran nothing
   agents that had reported and sent no notice yet were still listed, with no lock line. When each
   entry went, against its own agent's notice, was not read.
 - **The directories under `.claude/worktrees/` and the `worktree-agent-*` branches** were read
-  only after a round: after 1b and 2a just before the next round, after 2b once its last notice
+  with that same read between notices, and were those of the entries it listed: three of each in
+  1b, one in 2a and two in 2b. They were read again after the round: after 1b and 2a just before
+  the next round, after 2b once its last notice
   had come. None was found. **`.git/worktrees/`** was read after 1b and 2a and found empty, and
   was not read after 2b.
 
