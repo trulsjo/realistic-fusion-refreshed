@@ -33,6 +33,7 @@ on:
   pull_request:
     types: [opened, synchronize, reopened]
   workflow_dispatch:
+  workflow_call:   # by pr-body.yml, when a pull request's base changes
 
 jobs:
   lua:
