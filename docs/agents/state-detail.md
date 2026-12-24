@@ -766,5 +766,6 @@ One line for each change to a gate, newest last, with its date and its ticket.
   --self-test`, which builds a transcript in a temporary directory. It proves that a call standing
   on two lines, a time on only one, is copied with that time, whichever line comes first; that a
   call with no result and a line that is not JSON are said; that a notice is copied once for each
-  time it arrived, and one quoted in a tool's output not at all; and that a selection matching
-  nothing exits 1 and writes no file.
+  time it arrived, and one quoted in a tool's output not at all; that a selection matching
+  nothing exits 1 and writes no file; that half of a surrogate pair is copied as its escape and a
+  byte that is not UTF-8 is said; and that the file's head gives a text that equals the file's name.

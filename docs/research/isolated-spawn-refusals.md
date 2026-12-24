@@ -181,8 +181,9 @@ found once the round was over.** The session removed none of it, and ran nothing
   with that same read between notices, and were those of the entries it listed: three of each in
   1b, one in 2a and two in 2b. They were read again after the round: after 1b and 2a just before
   the next round, after 2b once its last notice
-  had come. None was found. **`.git/worktrees/`** was read after 1b and 2a and found empty, and
-  was not read after 2b.
+  had come. None was found. **`.git/worktrees/`** was read
+  between notices in 1b and 2a, with an entry for each worktree listed, and after both rounds,
+  when it was empty. It was not read in 2b.
 
 **Round 1a differs.** Its read as the notices arrived listed two entries, and a read seven seconds
 later none; but the two worktrees the session ran `git status` in kept their directory and their
