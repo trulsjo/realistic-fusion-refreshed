@@ -145,12 +145,13 @@ running after step 6: that section has more for it to do. Step 7 is done after t
    > for prose, help text or configuration, what the check reads of the change and what in it the
    > check would have refused; or what the check reads and why it could not have failed on this
    > change, and then citing it as evidence for the change is a finding. A thing in the first list
-   > with no such run is a finding, and so is one in the second with none of the three. Look for the
-   > failing run in the evidence you were handed first. Only where it holds none may you plant the
-   > revert yourself, in your own worktree as below. Mark each entry `run`, where you ran the
-   > failing run, `read`, where you read the author's, `refuses`, where the answer is what the check
-   > would have refused, `cannot fail`, where it is why the check could not have failed, or `none`,
-   > where it has no answer and is a finding.
+   > with no such run is a finding, and so is an entry in the second with none of the three. A run
+   > of many gates quoted in one line has an entry for each gate that reads the change, and one for
+   > the others together. Look for the failing run in the evidence you were handed first. Only where
+   > it holds none may you plant the revert yourself, in your own worktree as below. Mark each entry
+   > `run`, where you ran the failing run, `read`, where you read the author's, `refuses`, where the
+   > answer is what the check would have refused, `cannot fail`, where it is why the check could not
+   > have failed, or `none`, where it has no answer and is a finding.
    >
    > A claim in the diff about a Factorio API class, method, parameter or attribute is checked
    > in the game's own reference (#793): `runtime-api.json` and `prototype-api.json` in the
