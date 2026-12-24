@@ -132,8 +132,8 @@ The exception rests on one fact: no other gate run on this machine reads a `.md`
 read them (#863), and they run on every pull request; Truls kept the exception on 2026-11-16, on
 #863.
 
-**One workflow runs the game-free gates unattended** (#599, #659). `.github/workflows/gates.yml` is
-the only file under `.github/`, and it runs on a pull request and on a push to `main`: each
+**One workflow runs the game-free gates unattended** (#599, #659), `.github/workflows/gates.yml`.
+It runs on a pull request and on a push to `main`: each
 `tests/test-*.lua`, `ship-check.ps1`, `commit-check.ps1` with `commit-scopes.txt` over the
 commits that event brought, a step failing any `.githooks/` file not committed as mode 100755
 (#862), each session hook's `-SelfTest` against `.claude/settings.json` (#861), the `-SelfTest`
@@ -148,8 +148,9 @@ four of those scripts under `tools/` that need nothing installed into Python,
 `models/test_rf_blender.py`. **It
 can also be started by hand on any branch** with `gh workflow run gates.yml --ref <branch>` (#813),
 which runs what a push to `main` runs less the commit check. **It
-also runs the shared `pr-body-check.ps1 -SelfTest`, and on a pull request the check itself on the
-body** (#730); an edit to the body runs the body check alone; `run-gates.ps1` runs neither. A pull
+also runs the shared `pr-body-check.ps1 -SelfTest`, and `pr-body.yml`, the only other file under
+`.github/`, the check itself on a pull request's body** (#730, #930); an edit to the body runs that
+file alone, so the gates' results stand; `run-gates.ps1` runs neither. A pull
 request with a merge conflict gets no run at all, which looks the same as one not yet run.
 **Everything else `run-gates.ps1` runs, and everything else it leaves out, stays manual**, and a
 green check says nothing about any of it. **The check is advisory**: `main` has no branch

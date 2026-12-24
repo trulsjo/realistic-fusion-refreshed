@@ -1,0 +1,30 @@
+# The pull request's body, checked by the shared pr-body-check.ps1 (#730): the pr template's three
+# headings and, since #753, its four markers, no commit cited that is not on main, and no closing
+# keyword outside a lone `Closes #N` line. `edited` is among the triggers so an edited body is
+# checked again. The body reaches the script through the environment, never pasted into the command.
+# The script refuses a shallow clone.
+#
+# In a file of its own so that an edit of the body starts no run of gates.yml (#930): one that
+# skipped its jobs hid their results on the pull request, as gates.yml's header says.
+#
+# Advisory, as gates.yml is.
+name: pull request
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+jobs:
+  body:
+    name: Pull request body
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true
+          fetch-depth: 0   # the check tells a commit on main from one that is not
+      - name: pr-body-check.ps1
+        shell: pwsh
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: ./vendor/grado-factorio-tools/scripts/pr-body-check.ps1 -Body "$env:PR_BODY"
