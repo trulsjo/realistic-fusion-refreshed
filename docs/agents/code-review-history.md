@@ -601,3 +601,14 @@ One line for each, newest last. The passages above are not edited.
   triage brief on #927 records it. The rule is on `review-session.md`, with a sentence and the *Raw
   output* value on `code-review.md`, and step 2 of `/pre-pr-review` carries it out. No gate reads
   it.
+- **2026-12-24, #928: a change is held against everything the tickets it closes ask for, and an
+  unmet item is a finding though the pull request says that it is unmet.** The four things are the
+  ticket's goal, its acceptance criteria, Truls's rulings on it and the items under its triage
+  brief's *Desired behavior*, or its *Proposal* where it has no brief. The work, a `Refs` line in
+  place of the `Closes` one, or a comment of Truls's on the ticket settles an unmet item; disclosing
+  it or rewording a claim does not. On #918 to #920 the pre-PR review raised each gap or a finding
+  beside it, and the fix changed the words and not the work. Truls decided the four, the three and
+  that the plugin pass's briefs stay as they are, in the triage brief on #928. On the branch's
+  pre-PR review an item that can be met only later was given a name of its own, not due yet. The
+  rule is on `code-review.md`, under *What a reviewer checks*, and the session's half on
+  `review-session.md`; steps 2 to 7 of `/pre-pr-review` carry it out. No gate reads it.
