@@ -106,10 +106,11 @@
     a stand-in commit in its scratch tree through this repository's .githooks and requires
     pre-commit to refuse it naming the process the marker holds; and `stale-marker-ignored` plants a
     marker naming a process that has exited and requires the commit to go through, the hook saying
-    the marker was stale. Since #932 `commit-refused-no-pathconv` and `stale-marker-no-pathconv` run
-    those two again with MSYS_NO_PATHCONV=1 set, where a hook that hands pwsh its directory as
-    Git Bash writes it, /c/... for one, has every commit refused: the first reaches pre-commit
-    alone, and the second commit-msg too.
+    the marker was stale and dated-line.ps1, which commit-msg runs, printing its line. Since #932
+    `commit-refused-no-pathconv` and `stale-marker-no-pathconv` run those two again with
+    MSYS_NO_PATHCONV=1 set, where a hook that hands pwsh its directory as Git Bash writes it, /c/...
+    for one, has every commit refused: the first reaches pre-commit alone, and the second commit-msg
+    too.
 
 .EXAMPLE
     pwsh -File scripts/run-gates.ps1
@@ -234,7 +235,11 @@ if ($SelfTest) {
         if (-not (@($out | ForEach-Object { "$_" }) -match "names process $($gone.Id),.*stale")) {
             throw "a commit with a stale .gates-running went through without saying the marker was stale:`n$($out | Out-String)"
         }
-        'a commit with a stale .gates-running goes through, saying the marker was stale.'
+        # A commit-msg that ran no dated-line.ps1 would let the commit through as well.
+        if (-not (@($out | ForEach-Object { "$_" }) -match '^OK - dated-line: ')) {
+            throw "a commit went through with no line from commit-msg's dated-line.ps1:`n$($out | Out-String)"
+        }
+        'a commit with a stale .gates-running goes through, saying the marker was stale, past commit-msg and its dated-line check.'
     }
 
     try { Invoke-SelfTestHalves -Halves @(
