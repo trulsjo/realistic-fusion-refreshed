@@ -75,6 +75,7 @@ jobs:
 
   run-gates-self-test:
     name: run-gates.ps1 -SelfTest
+    timeout-minutes: 10   # it takes under one; a half that waits would hold it for six hours
     # Windows for the pwsh job's reason. It starts no game: its gates are stand-ins, and the
     # halves that test the hook commit in a scratch repository through .githooks (#930).
     runs-on: windows-latest
