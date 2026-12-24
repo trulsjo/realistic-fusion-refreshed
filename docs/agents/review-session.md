@@ -139,7 +139,8 @@ names nothing, and for a finding about a commit message itself.
 **The body follows the shared
 [`pr-body-convention.md`](../../vendor/grado-factorio-tools/docs/pr-body-convention.md)** (#864),
 which says how a branch commit is named. The body check runs before the first `gh pr create` and
-every `gh pr edit` after it. Below its `Closes #<n>` or `Refs #<n>` lines the body holds, in this order:
+every `gh pr edit` after it. Below its `Closes #<n>` or `Refs #<n>` lines the body holds, in this
+order:
 
 1. **`## Summary`, `## Evidence` and `## Merge Danger`, filled by invoking the
    `mattpocock-skills:pr` skill** before the first `gh pr create` (#738). Where it is not installed
