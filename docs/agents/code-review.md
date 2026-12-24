@@ -190,7 +190,8 @@ raised a finding is weaker than fresh eyes; the plugin pass is the full second r
 - **A ticket is such a source too** (#701). A claim it makes about an earlier pull request, issue or
   commit is read from that source before the session implementing it restates it in tracked prose or
   a commit body. Where they disagree the source wins, and the pull request says where the change
-  departs from the ticket. That is for a false statement in a ticket. Work the ticket asks for and
+  departs from the ticket. That is for a false statement in a ticket, and for an item that rests on
+  one, as work on a sentence that is not there. Other work the ticket asks for and
   the change leaves undone is an unmet item, which *What a reviewer checks* says how to settle
   (#928).
 - **A ticket's evidence and a retrospective's are read from their source the same way** (#637): a
