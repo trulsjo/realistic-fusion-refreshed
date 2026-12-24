@@ -157,9 +157,10 @@ code](code-review-evidence.md#measured-not-assumed-230-328-and-329).
   and why it could not have failed on this change: it is then no evidence for the change, and citing
   it as such is a finding by the shared page's rule on a cited check. A cited pass with none of
   these is a finding. A run of many gates quoted in one line has an entry for each gate that reads
-  the change, and one for the others together, which read none of it and are no evidence for it. The
-  evidence is the author's, and the pre-PR reviewer checks it: it plants a revert of its own, as the
-  third rule says, only where that evidence holds no failing run.
+  the change, and one for the others together, which read none of it and are no evidence for it. A
+  check added or a pass cited after the reviewer's lists are made gets its entry in the body, from
+  the session. The evidence is the author's, and the pre-PR reviewer checks it: it plants a revert
+  of its own, as the third rule says, only where that evidence holds no failing run.
 
 **The fixed state is reviewed, not just the original** (#592). A confirmation by the reviewer that
 raised a finding is weaker than fresh eyes; the plugin pass is the full second round.
