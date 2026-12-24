@@ -7,10 +7,10 @@ as it stood there, so "this file" in one is `code-review.md`, and "this rule", "
 "the paragraph above" are that file's. All but five of those were moved on 2026-10-10 (#672), the
 one on what the threshold dropped on 2026-10-11 (#626), and the four whose headings open "Cases the"
 on 2026-12-23. The twenty-five written for this page are the ones for #651, #653, #670, #671, #720,
-#753, #755, #761, #780 to #783, #788, #813, #816, #818 to #820, #878, #879, #892, #914 and #927 to
-#929, the ones on the verdicts of 2026-10-10, 2026-10-14 and 2026-10-16, the one on the wrap width
-and the one on what the scores decided. What each pull request's two passes found and cost is on a
-third page, [`review-figures.md`](review-figures.md).
+#753, #755, #761, #780 to #783, #788, #813, #816, #818 to #820, #878, #879, #892, #914 and #927,
+#928 and #929, the ones on the verdicts of 2026-10-10, 2026-10-14 and 2026-10-16, the one on the
+wrap width and the one on what the scores decided. What each pull request's two passes found and
+cost is on a third page, [`review-figures.md`](review-figures.md).
 
 **Read this page** when a rule is revisited or doubted, and when the case behind a rule's ticket
 number is wanted in full. Reviewing a branch does not need it. **The rule is the one
