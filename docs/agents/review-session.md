@@ -66,7 +66,8 @@ is written is in `code-review.md`, under *What the writer checks*.
 rewords a claim leaves the item unmet where the ticket asked for the thing the claim described, and
 the reviewer that confirms the fix holds it to those three. An item the reviewer lists as not due
 yet gets, under the pull request's `## Pre-PR review` and before the body is last edited, a line on
-what met it.
+what met it, which the reviewer has confirmed unless it is a gate's pass that the body quotes. One
+still unmet then is settled by those three.
 
 **Two kinds of fix are put to Truls before they are written, whichever pass raised the finding**
 (#782), and no others:
