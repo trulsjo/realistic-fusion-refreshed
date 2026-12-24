@@ -17,7 +17,8 @@ WHAT IS CHOSEN: each tool call and each notice from an agent that the selection 
                    Both ends are in the window, and either can be left out. A `--to` on a whole
                    second takes in all of that second.
     --text         words, matched as typed, upper and lower case apart, in a call's name, input
-                   or result, or in a notice. Given more than once, any of them is enough.
+                   or result, or in a notice. Given more than once, any of them is enough. One
+                   that opens with a dash is written `--text=--porcelain`, with the `=`.
 
 With a time and a text, both must hold. With neither, nothing is read and the exit is 2.
 
@@ -442,6 +443,9 @@ def self_test():
 
         expect("exit with no selection", run("bare")[0], 2)
         expect("exit for a name that is a path", run("a/b", "--text=probe")[0], 2)
+        expect("exit for a name of dots", run("..", "--text=probe")[0], 2)
+        expect("exit for a name with a dot in it", run("a.b-c", "--text=probe")[0], 0)
+        expect("exit for a text with a dash", run("dash", "--text=--porcelain")[0], 1)
     for w in wrong:
         print(f"WRONG: {w}", file=sys.stderr)
     print(f"session-records: {f'{len(wrong)} of the self-test wrong' if wrong else 'each call and notice copied once with its time, and what is left out said'}.")
@@ -464,7 +468,7 @@ def main(argv, reports=REPORTS):
     if not (given.start or given.end or any(given.text)):
         print("no selection: give --from, --to or --text.", file=sys.stderr)
         return 2
-    if not re.fullmatch(r"[\w.-]+", given.name):
+    if not re.fullmatch(r"\w[\w.-]*", given.name):
         print(f"{given.name!r} is not a plain file name.", file=sys.stderr)
         return 2
     path = os.path.join(reports, given.name + ".txt")
