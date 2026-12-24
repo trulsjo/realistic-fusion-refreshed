@@ -481,7 +481,14 @@ running after step 6: that section has more for it to do. Step 7 is done after t
    says of one. A fix commit after the fill, a review panel's included, means this step is run
    again, the fill with it.
 
-   Run each command the body quotes output from, on the head. Count what each count counts. A
+   **The fill comes before the last gate run** (#933), since its commit moves the head, and so does
+   a fill made again. Fill the cell, commit and push. Then make the reading below, all but the gate
+   run. Once it leaves nothing to commit, run the gate the body quotes, on that head, as step 6
+   says, and send the body last. Start no `scripts/run-gates.ps1` run for the body while a fix is
+   still to be committed, or while the cell is open or says other than the body's findings table.
+
+   Run each command the body quotes output from, on the head, the gate run last, as above. Count
+   what each count counts. A
    commit message that the head contradicts is reworded as step 4 says; one that a later message
    names and narrows, as the rule has it, is not contradicted (#783). Tracked prose is a
    comment or a help block as much as a `.md` file. What the reading turns up is fixed and
@@ -494,13 +501,15 @@ running after step 6: that section has more for it to do. Step 7 is done after t
    **Give each pass cited since the reviewer's last confirmation an entry of the kind step 3's brief
    asks for** (#929), under the `## Pre-PR review` heading, the last gate run's included.
 
-   Done when the pull request's row on `review-figures.md` no longer holds the open marker, and the
-   body has, under the `## Pre-PR review` heading, what met each item of a ticket the reviewer gave
-   as not due yet (#928), the entry of each pass cited since its last confirmation (#929), and,
-   under the same heading, a line that names what was read again and the head it was read on, the
-   last one if a fix moved it, named as step 6 says (#730): `Read again on "<the head's subject>":
-   <each count and each quoted output, and that the commit messages were read>`. The line names each
-   fix that got no message, as not confirmed. The body is checked before it is sent, as step 6 says.
+   Done when the pull request's row on `review-figures.md` no longer holds the open marker, the gate
+   run the body quotes for the head was made after the last fill, each other gate run it quotes is
+   named with what it was made on, and the body has, under the `## Pre-PR review` heading, what met
+   each item of a ticket the reviewer gave as not due yet (#928), the entry of each pass cited since
+   its last confirmation (#929), and, under the same heading, a line that names what was read again
+   and the head it was read on, the last one if a fix moved it, named as step 6 says (#730): `Read
+   again on "<the head's subject>": <each count and each quoted output, and that the commit messages
+   were read>`. The line names each fix that got no message, as not confirmed. The body is checked
+   before it is sent, as step 6 says.
 
 ## What this does not do
 
