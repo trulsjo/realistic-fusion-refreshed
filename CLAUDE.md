@@ -132,29 +132,26 @@ The exception rests on one fact: no other gate run on this machine reads a `.md`
 read them (#863), and they run on every pull request; Truls kept the exception on 2026-11-16, on
 #863.
 
-**One workflow runs the game-free gates unattended** (#599, #659), `.github/workflows/gates.yml`.
-It runs on a pull request and on a push to `main`: each
-`tests/test-*.lua`, `ship-check.ps1`, `commit-check.ps1` with `commit-scopes.txt` over the
-commits that event brought, a step failing any `.githooks/` file not committed as mode 100755
-(#862), each session hook's `-SelfTest` against `.claude/settings.json` (#861), the `-SelfTest`
-of the `commit-msg` hook's `dated-line.ps1` (#913), `run-gates.ps1 -SelfTest` in a job of its own
-(#930), three
-whole-tree checks from the tools submodule (#863) -- no line-number citation of our own code and
-no cited commit `origin/main` does not reach outside the record pages, which nothing else checks
-now that #865 deleted `ship-check.ps1` sections 7 and 17, and seven of the eight wrapped files'
-width, which section 12 holds for all eight -- and the `--self-test` of the
-four of those scripts under `tools/` that need nothing installed into Python,
-`review-usage.py`, `rewrap.py`, `review-coverage.py` and `session-records.py`, and
-`models/test_rf_blender.py`. **It
-can also be started by hand on any branch** with `gh workflow run gates.yml --ref <branch>` (#813),
-which runs what a push to `main` runs less the commit check. **It
+**One workflow runs the game-free gates unattended** (#599, #659), `.github/workflows/gates.yml`. It
+runs on a pull request and on a push to `main`: each `tests/test-*.lua`, `ship-check.ps1`,
+`commit-check.ps1` with `commit-scopes.txt` over the commits that event brought, a step failing any
+`.githooks/` file not committed as mode 100755 (#862), each session hook's `-SelfTest` against
+`.claude/settings.json` (#861), the `-SelfTest` of the `commit-msg` hook's `dated-line.ps1` (#913),
+`run-gates.ps1 -SelfTest` in a job of its own (#930), three whole-tree checks from the tools
+submodule (#863) -- no line-number citation of our own code and no cited commit `origin/main` does
+not reach outside the record pages, which nothing else checks now that #865 deleted `ship-check.ps1`
+sections 7 and 17, and seven of the eight wrapped files' width, which section 12 holds for all eight
+-- and the `--self-test` of the four of those scripts under `tools/` that need nothing installed
+into Python, `review-usage.py`, `rewrap.py`, `review-coverage.py` and `session-records.py`, and
+`models/test_rf_blender.py`. **It can also be started by hand on any branch** with `gh workflow run
+gates.yml --ref <branch>` (#813), which runs what a push to `main` runs less the commit check. **It
 also runs the shared `pr-body-check.ps1 -SelfTest`, and `pr-body.yml`, the only other file under
 `.github/`, the check itself on a pull request's body** (#730, #930); an edit to the body runs that
-file alone, so the gates' results stand; `run-gates.ps1` runs neither. A pull
-request with a merge conflict gets no run at all, which looks the same as one not yet run.
-**Everything else `run-gates.ps1` runs, and everything else it leaves out, stays manual**, and a
-green check says nothing about any of it. **The check is advisory**: `main` has no branch
-protection, so a red one blocks no merge.
+file alone, so the gates' results stand, and a changed base runs the gates again; `run-gates.ps1`
+runs neither. A pull request with a merge conflict gets no run at all, which looks the same as one
+not yet run. **Everything else `run-gates.ps1` runs, and everything else it leaves out, stays
+manual**, and a green check says nothing about any of it. **The check is advisory**: `main` has no
+branch protection, so a red one blocks no merge.
 
 `scripts/probe-*` are **not** gates, and `run-gates.ps1` runs none of them. A probe asserts nothing
 and answers a question a decision is waiting on — exit 0 means it ran and reported, never that the
