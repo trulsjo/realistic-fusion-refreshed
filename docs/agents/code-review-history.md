@@ -617,14 +617,14 @@ One line for each, newest last. The passages above are not edited.
   where it cannot apply once that is corrected. The rule is on `code-review.md`, under *What a
   reviewer checks*, and the session's half on `review-session.md`; steps 2 to 7 of `/pre-pr-review`
   carry it out. No gate reads it.
-- **2026-12-24, #929: each check a change adds and each passing run its body or a commit message
-  cites as evidence has a failing run behind it, or it is a finding.** The pre-PR reviewer's report
-  lists both, checks the author's evidence, and plants a revert only where that holds no failing
-  run. A cited pass may have another answer: for prose, help text or configuration, what in the
-  change the check would have refused; or why it could not have failed on the change, and then
-  citing it as evidence is a finding. On #919 and #931 the review panel was the first to see that a
-  check or a cited pass could not go red. Truls decided on 2026-12-11 who produces the failing run,
-  that the finding has no severity and that no other pass's brief changes, in the triage brief on
-  #929, and accepted the answer for prose on 2026-12-24, in a comment there. The rule is on
-  `code-review.md`, under *What a reviewer checks*, and step 3 of `/pre-pr-review` carries it out.
-  No gate reads it.
+- **2026-12-24, #929: each check a change adds has a failing run behind it, and so has each passing
+  run its body or a commit message cites as evidence, or one of two other answers.** Anything else
+  is a finding. The pre-PR reviewer's report lists both, checks the author's evidence, and plants a
+  revert only where that holds no failing run. The other answers are for a cited pass alone: for
+  prose, help text or configuration, what in the change the check would have refused; or why it
+  could not have failed on the change, and then citing it as evidence is a finding. On #919 and #931
+  the review panel was the first to see that a check or a cited pass could not go red. Truls decided
+  on 2026-12-11 who produces the failing run, that the finding has no severity and that no other
+  pass's brief changes, in the triage brief on #929, and accepted the answer for prose on
+  2026-12-24, in a comment there. The rule is on `code-review.md`, under *What a reviewer checks*,
+  and step 3 of `/pre-pr-review` carries it out. No gate reads it.
