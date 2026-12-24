@@ -234,7 +234,7 @@ that subagent is handed, whatever started it:
 
 - the diff against `origin/main`, fetched first and never the local `main` (#755, #758), or the diff
   of the part of the branch it reviews (#781); the commit messages of that range; and a draft of the
-  pull request's body, its `Closes` lines and the template's three headings (#864);
+  pull request's body, its `Closes` or `Refs` lines and the template's three headings (#864);
 - this file, and the shared `code-review-rules.md`;
 - on a branch that records measurements, the probes' raw output; on any other, the result of the
   gates that were run.
@@ -275,9 +275,11 @@ comments, and one with no comment behind it is a finding.
 item.
 
 **The reviewer that raised a finding confirms its fix** (#592), from the diff of the fixes, by
-reading each against its own finding. **A fix that adds a sentence adds a claim, and the
-confirmation checks it like any other.** The pre-PR reviewer confirms the plugin pass's fixes too
-(#593), and a review panel's beside the panel member that raised the finding (#892).
+reading each against its own finding. For an unmet item of a ticket it also reads the pull request's
+`Closes` and `Refs` lines and Truls's comments on the ticket, since either can settle one with no
+work in the diff (#928). **A fix that adds a sentence adds a claim, and the confirmation checks it
+like any other.** The pre-PR reviewer confirms the plugin pass's fixes too (#593), and a review
+panel's beside the panel member that raised the finding (#892).
 
 **What only the session running the review acts on is on [`review-session.md`](review-session.md)**:
 which commits a reviewer was handed, which fixes are held or put to Truls first, what the pull
