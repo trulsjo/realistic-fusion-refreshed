@@ -315,8 +315,8 @@ running after step 6: that section has more for it to do. Step 7 is done after t
 
    Done when the body has the three headings from the skill, or from its template by hand, with
    **Before:** and **After:** under Evidence and **Door:** and **Blast Radius:** under Merge Danger
-   (#753), the `Closes #N` or `Refs #N` lines above them, and every item on the reviewer's list has
-   an outcome written for it.
+   (#753), the `Closes #N` or `Refs #N` lines above them, and every item on the reviewer's list of
+   what it did not check has an outcome written for it.
 
 6. **Write the findings table** and put it in the pull request's body under the same heading,
    below step 5's outcomes, every finding in it. After a compaction, write it from the replies
