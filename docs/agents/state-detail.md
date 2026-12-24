@@ -769,3 +769,9 @@ One line for each change to a gate, newest last, with its date and its ticket.
   time it arrived, and one quoted in a tool's output not at all; that a selection matching
   nothing exits 1 and writes no file; that half of a surrogate pair is copied as its escape and a
   byte that is not UTF-8 is said; and that the file's head gives a text that equals the file's name.
+  After the review panel it also proves that entries are ordered by the instant and a `--to` on a
+  whole second takes that second in; that a line of an unknown shape, a result in other words, an
+  entry with no time, a result with no call and an earlier file left standing are said; that an
+  error is marked; that a notice counts only where a turn, the queue or an attachment opens with
+  it, once where another line repeats it, with the version of any of its lines; and that a name
+  of dots is refused.
