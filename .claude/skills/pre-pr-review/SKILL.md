@@ -142,7 +142,8 @@ running after step 6: that section has more for it to do. Step 7 is done after t
    > is said to hold, and for each the run in which the check, unchanged, fails on it with that one
    > thing broken or taken out. List each passing run the draft of the body or a commit message
    > cites as evidence. Each entry gives one of three: the run that fails with the change reverted;
-   > for prose, help text or configuration, what the check reads of the change and what in it the
+   > for prose or help text, or for configuration where no revert
+   > applies, what the check reads of the change and what in it the
    > check would have refused; or what the check reads and why it could not have failed on this
    > change, and then citing it as evidence for the change is a finding. A thing in the first list
    > with no such run is a finding, and so is an entry in the second with none of the three. A run

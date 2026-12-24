@@ -151,15 +151,15 @@ code](code-review-evidence.md#measured-not-assumed-230-328-and-329).
   broken or the change taken out shows nothing. For an added check the entry names each thing the
   check is said to hold, and for each the run in which the check, unchanged, fails on it with that
   one thing broken or taken out. A thing with no such run is a finding. For a cited pass it is the
-  run that fails with the change reverted. Where a pass has none, one cited for prose, help text or
-  configuration may instead have what the check reads of the change and what in it the check would
-  have refused. Any other pass has what the check reads and why it could not have failed on this
-  change: it is then no evidence for the change, and citing it as such is a finding by the shared
-  page's rule on a cited check. A cited pass with none of these is a finding. A run of many gates
-  quoted in one line has an entry for each gate that reads the change, and one for the others
-  together, which read none of it and are no evidence for it. The evidence is the author's, and the
-  pre-PR reviewer checks it: it plants a revert of its own, as the third rule says, only where that
-  evidence holds no failing run.
+  run that fails with the change reverted. Where a pass has none, one cited for prose or help text,
+  or for configuration where no revert of the change applies, may instead have what the check reads
+  of the change and what in it the check would have refused. Any other pass has what the check reads
+  and why it could not have failed on this change: it is then no evidence for the change, and citing
+  it as such is a finding by the shared page's rule on a cited check. A cited pass with none of
+  these is a finding. A run of many gates quoted in one line has an entry for each gate that reads
+  the change, and one for the others together, which read none of it and are no evidence for it. The
+  evidence is the author's, and the pre-PR reviewer checks it: it plants a revert of its own, as the
+  third rule says, only where that evidence holds no failing run.
 
 **The fixed state is reviewed, not just the original** (#592). A confirmation by the reviewer that
 raised a finding is weaker than fresh eyes; the plugin pass is the full second round.
