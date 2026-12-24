@@ -188,12 +188,12 @@ pull request's body, on 2026-11-22.
 
 Under the item on what a change is held against. Read on 2026-12-24 from the three tickets, the
 three pull requests' bodies and the review panel's combined comment on each. In each, the pre-PR
-review raised a finding beside the gap and its fix changed what was said, not what was done; the
-panel then raised the gap.
+review raised a finding on the gap or beside it, and its fix changed what was said, not what was
+done; the panel then raised the gap.
 
 | Pull request | What the ticket asked | The pre-PR review's finding, and its fix | What settled it |
 |---|---|---|---|
-| #918 | #865's brief, under *Desired behavior*, lists `docs/agents/issue-tracker-evidence.md` among the places where a reference to a deleted script is removed or reworded, and a criterion has a `git grep` that prints only references to the shared scripts | 11: the grep's third hit, that page, "departs from the criterion, and the body did not say so". The body then said so | the panel's finding I, on which Truls ruled that the page keeps its mention |
+| #918 | #865's brief, under *Desired behavior*, lists `docs/agents/issue-tracker-evidence.md` among the places where a reference to a deleted script is removed or reworded, and a criterion has a `git grep` that prints only references to the shared scripts | 11: the grep's third hit, that page, "departs from the criterion, and the body did not say so". The body then said so | the panel's finding I, on which Truls ruled that the page keeps its mention. The ruling is in the panel's comment on the pull request and in none on #865, so it would not settle the item under this rule until it was posted there |
 | #919 | #873's brief, under *Desired behavior*: section 15's stand-in "gets the same comparison" | 1: the stand-in was said to compare the game with the floor, "though it has no info.json and compares nothing". The claim was corrected | the panel's finding F: the comparison was built |
 | #920 | #882's goal, that something records what makes the Agent tool refuse, and a criterion asking for the refusal texts and lock lines | 11: a commit's subject "names a cause the note does not find". The subject was reworded | the panel's finding A: `Closes #882` became `Refs #882` |
 

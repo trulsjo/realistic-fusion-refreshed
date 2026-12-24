@@ -67,12 +67,13 @@ running after step 6: that section has more for it to do. Step 7 is done after t
    nothing here.
 
    **Then write a draft of the pull request's body** to `<scratch>/body.md` (#864), as the shared
-   procedure's fourth step hands a review the body or its draft: invoke the
-   `mattpocock-skills:pr` skill with the Skill tool for `## Summary`, `## Evidence` and
-   `## Merge Danger` (#738, #748), or where it is not installed write them by hand to the shape
-   of its template, which `docs/agents/review-session.md` lists; and put one `Closes #N` line per
-   ticket above them, as `docs/agents/issue-tracker.md` requires (#730). The reviewer reads it
-   like the commit messages. The `## Pre-PR review` section is added below it in steps 5 and 6.
+   procedure's fourth step hands a review the body or its draft: invoke the `mattpocock-skills:pr`
+   skill with the Skill tool for `## Summary`, `## Evidence` and `## Merge Danger` (#738, #748), or
+   where it is not installed write them by hand to the shape of its template, which
+   `docs/agents/review-session.md` lists; and put one `Closes #N` line per ticket, or `Refs #N` for
+   one the branch leaves an item of undone (#928), above them, as `docs/agents/issue-tracker.md`
+   requires (#730). The reviewer reads it like the commit messages. The `## Pre-PR review` section
+   is added below it in steps 5 and 6.
 
    Done when every figure or pass the branch claims, and every command a ticket's acceptance
    criteria name, has its output in a file, and the draft of the body is in `<scratch>/body.md`.
@@ -107,7 +108,8 @@ running after step 6: that section has more for it to do. Step 7 is done after t
    > behavior*, or under its body's *Proposal* where it has no triage brief. Your report gives each
    > item as met or unmet, with what shows it: a place in the diff, or an output you were handed.
    > An unmet item is a finding though the body says that it is unmet, unless one of the three
-   > things the second rule names settles it (#928).
+   > things the second rule names settles it (#928). One that can be met only once the pull request
+   > is open, or after the last fix commit, you give as not due yet, with when it is due.
    >
    > If the branch resolves more than one ticket and the evidence is `ship-check.ps1` alone, confirm
    > that every path `git diff --name-only --no-renames origin/main...HEAD` prints ends in `.md`.
@@ -195,7 +197,8 @@ running after step 6: that section has more for it to do. Step 7 is done after t
    a fix or an answer that none of the reviewer's messages holds is read as a message.
 
 4. **Fix, commit, and continue the same reviewer** with SendMessage to the name from step 3. Do
-   not spawn a second one. Hand it the diff of the fixes and nothing else:
+   not spawn a second one. Hand it the diff of the fixes and nothing else but what the message
+   below has places for:
 
    ```
    git diff --output="<scratch>/fixes.diff" pre-pr-reviewed..HEAD
@@ -214,17 +217,20 @@ running after step 6: that section has more for it to do. Step 7 is done after t
    #906 a range recorded when its diff was written held three fixes that were then held, and
    `review-coverage.py check` passed on commits no reviewer had been handed.
 
-   > `<scratch>/fixes.diff` is every change made since your review. For each of your findings,
-   > say whether it is fixed, from the diff alone. Where your finding named a group, check the
-   > fix against each member. Where it was an unmet item of a ticket, hold the fix against the
-   > three things the second rule says settle one: `<the pull request's Closes and Refs lines as
-   > they now stand>`. Then review every other added line in that
-   > diff as new work: a fix that adds a sentence adds a claim. Number any new finding on from
-   > your last, with no score. Reply with one line per finding.
+   > `<scratch>/fixes.diff` is every change made since your review. For each of your findings, say
+   > whether it is fixed, from the diff alone. Where your finding named a group, check the fix
+   > against each member. Where it was about an item of a ticket that is unmet, or its fix rewords a
+   > claim to something a ticket asked for, hold it, beyond the diff, against the three things the
+   > second rule says settle an unmet item: the work in the diff, the draft's lines, now `<its
+   > Closes and Refs lines>`, and Truls's comments on the ticket, `<the link to each made since your
+   > review, or "none">`. Then review every other added line in that diff as new work: a fix that
+   > adds a sentence adds a claim. Number any new finding on from your last, with no score. Reply
+   > with one line per finding.
 
    **Do not send a list of what was done for each finding.** On #594 the reviewer was sent one,
    confirmed against the list, and passed a false sentence a fix had added. A finding left unfixed
-   on purpose is named to the reviewer as left, with the reason, and nothing more.
+   on purpose is named to the reviewer as left, with the reason, and nothing more. An unmet item of
+   a ticket the branch closes is not left so (#928).
 
    Before writing a fix, read what *Review the prose, not only the code* in
    `docs/agents/code-review.md` asks of the session that writes one (#632), of one that changes what
@@ -304,9 +310,9 @@ running after step 6: that section has more for it to do. Step 7 is done after t
    diff, as step 4 sends one. It is never held.
 
    Done when the body has the three headings from the skill, or from its template by hand, with
-   **Before:** and **After:** under Evidence and **Door:** and **Blast Radius:**
-   under Merge Danger (#753), the `Closes #N` lines above them, and every item on the reviewer's
-   list has an outcome written for it.
+   **Before:** and **After:** under Evidence and **Door:** and **Blast Radius:** under Merge Danger
+   (#753), the `Closes #N` or `Refs #N` lines above them, and every item on the reviewer's list has
+   an outcome written for it.
 
 6. **Write the findings table** and put it in the pull request's body under the same heading,
    below step 5's outcomes, every finding in it. After a compaction, write it from the replies
@@ -319,7 +325,8 @@ running after step 6: that section has more for it to do. Step 7 is done after t
    | 2 | … | … | no: the reason it was left |
 
    **Fixed** is `yes, confirmed` only when the reviewer has said so; otherwise `yes, not confirmed`,
-   `no: waits on Truls` (#782) or `no: <reason>`. The findings carry no score (#610). A review
+   `no: waits on Truls` (#782) or `no: <reason>`, which an unmet item of a closed ticket cannot
+   have (#928). The findings carry no score (#610). A review
    that found nothing says that in the body in place of the table, below step 5's outcomes for what
    the reviewer said it did not check. A cell that names a commit of the branch names it as the
    shared `pr-body-convention.md`'s *Naming a branch commit* says, never by its hash (#730).
