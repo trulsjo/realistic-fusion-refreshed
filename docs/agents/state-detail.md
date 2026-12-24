@@ -132,6 +132,8 @@ own `-SelfTest` proves with stand-in gates that a failing gate is named and not 
 ## What the workflow runs
 
 The State section keeps what runs unattended, what stays manual and that the check is advisory.
+The rest of this passage is as it stood before #930: `run-gates.ps1 -SelfTest` runs in the workflow
+since, and the body check from a file of its own, as the dated lines at the foot say.
 
 **One workflow runs four checks and four self-tests unattended** (#599, #659, #730).
 `.github/workflows/gates.yml` is the only file under `.github/`, and it runs the game-free gates —
