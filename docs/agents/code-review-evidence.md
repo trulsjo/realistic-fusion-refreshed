@@ -2,13 +2,13 @@
 
 The measurements and the cases behind the rules of [`code-review.md`](code-review.md) and the two
 pages that hold parts of them, [`review-session.md`](review-session.md) and
-[`plugin-pass.md`](plugin-pass.md). Each section but twenty-five was part of `code-review.md` and is
+[`plugin-pass.md`](plugin-pass.md). Each section but twenty-six was part of `code-review.md` and is
 as it stood there, so "this file" in one is `code-review.md`, and "this rule", "this paragraph" and
 "the paragraph above" are that file's. All but five of those were moved on 2026-10-10 (#672), the
 one on what the threshold dropped on 2026-10-11 (#626), and the four whose headings open "Cases the"
-on 2026-12-23. The twenty-five written for this page are the ones for #651, #653, #670, #671, #720,
-#753, #755, #761, #780 to #783, #788, #813, #816, #818 to #820, #878, #879, #892, #914 and #927,
-#928 and #929, the ones on the verdicts of 2026-10-10, 2026-10-14 and 2026-10-16, the one on the
+on 2026-12-23. The twenty-six written for this page are the ones for #651, #653, #670, #671, #720,
+#753, #755, #761, #780 to #783, #788, #813, #816, #818 to #820, #878, #879, #892, #914, #927, #928,
+#929 and #933, the ones on the verdicts of 2026-10-10, 2026-10-14 and 2026-10-16, the one on the
 wrap width and the one on what the scores decided. What each pull request's two passes found and
 cost is on a third page, [`review-figures.md`](review-figures.md).
 
@@ -230,6 +230,22 @@ or B on #919, or D on #931; I and M are on a check written after both.
   the item, gave a made-up case on 2026-12-25: a change that holds a fix and a repair of a Markdown
   table. With the whole change reverted a gate goes red on the table, and shows nothing of the fix
   it was cited for.
+
+### A fill that moved the head off the quoted gate run, on #931 (#933)
+
+Under the reading after the last fix commit, on the findings cell. Read on 2026-12-24 from #931's
+body, from #933, the ticket filed from the retrospective of 2026-12-11, and from the bodies and
+commits of #938 to #942.
+
+- **A run quoted before a fill.** The body quoted a full run on "fill #931's pre-PR findings cell".
+  The confirmation of two findings then made the cell stale, and the pre-PR reviewer's finding 18
+  was that filling it again moves the head off the quoted run. That cost one more round.
+- **A run stopped for a fill.** After the review panel's fixes the session started a full run on the
+  head and had to stop it, because the fill was still to be committed, as #933 records. The run
+  the body then quoted, on "fill #931's pre-PR findings cell a third time", took 14 minutes 49
+  seconds.
+- **The order kept.** #938 to #942, of 2026-12-24, each filled the cell first, and the body of each
+  quotes one passing full run, on the commit that filled it. None of the five had this rule yet.
 
 ### Cases the second rule carried until 2026-12-23
 

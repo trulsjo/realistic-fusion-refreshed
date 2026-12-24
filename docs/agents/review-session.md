@@ -187,7 +187,8 @@ each of these:
   findings or files it counts.
 - **The pre-PR findings cell in the pull request's row of `review-figures.md`**: fill it here and
   not before, from the body's findings table, and again whenever this reading is made again (#715,
-  #883).
+  #883). The fill is a commit and moves the head, so the gate run the body quotes for the head is
+  made after the last fill (#933).
 - **The branch's own commit messages**: hold each statement of what the change does against the
   code at the head, and reword one that is contradicted, as above.
 
