@@ -32,10 +32,11 @@ repeat's input can differ, as by a `cd` the harness took off a command; the head
 
 WHAT IS LEFT OUT IS SAID, in the file's head and in what is printed: a chosen call with no result,
 as one still running; a line that is not a JSON object; a line with bytes that are not UTF-8, each
-copied as U+FFFD; a call or a result with no time, where a
-window was given; a result whose call is not there; and a block of a result that is not text. A
-selection that matches nothing writes no file and exits 1. Half of a surrogate pair, which UTF-8 cannot hold, is written as
-its escape, `\\ud83d`.
+copied as U+FFFD; a call or a notice with no time, where a window was given; a result whose call is
+not there; and a block of a result that is not text. A chosen call's result with no time is copied,
+and its line says that the transcript gives none. A selection that matches nothing writes no file
+and exits 1. Half of a surrogate pair, which UTF-8 cannot hold, is written as its escape,
+`\\ud83d`.
 
 WHAT IT CANNOT SEE: what a subagent did, which is in its own transcript under `subagents/`, and
 which can be given to this script in its turn. A result the harness cut short and saved to a file
