@@ -201,10 +201,10 @@ if ($SelfTest) {
     }
 
     function Invoke-WithoutPathConversion([scriptblock] $Body) {
-        <#  Runs a half with MSYS_NO_PATHCONV=1, where Git Bash hands pwsh a hook's /c/... path as
-            it stands (#932), and puts the variable back as it was. A string the half returns is
-            said to be from such a run. Anything else goes on as it is, so a half that returns
-            nothing, or more than its one string, still fails in the runner.  #>
+        <#  Runs a half with MSYS_NO_PATHCONV=1, where Git Bash hands pwsh a path as Git Bash
+            writes it, /c/... for one (#932), and puts the variable back as it was. A string the
+            half returns is said to be from such a run. Anything else goes on as it is, so a half
+            that returns nothing, or more than its one string, still fails in the runner.  #>
         $before = $env:MSYS_NO_PATHCONV
         $env:MSYS_NO_PATHCONV = '1'
         try {
