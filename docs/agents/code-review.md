@@ -64,7 +64,7 @@ The procedure's parameters, each as it holds here (#864):
   `CLAUDE.md` says, with the output of each command a ticket's acceptance criteria name. The
   reviewer is handed their output.
 - **Raw output:** a probe's last report in `.probe-reports/`; the records file there of a probe run
-  in a session (#927); a rig's report in `.rig-reports/`.
+  in a session, a missing one being a finding (#927); a rig's report in `.rig-reports/`.
 - **Test claims:** a gate's `-SelfTest`, by its halves' names; a planted change, as the third rule
   says.
 - **Where recorded:** the pull request's body, under `## Pre-PR review`, for the pre-PR review;
