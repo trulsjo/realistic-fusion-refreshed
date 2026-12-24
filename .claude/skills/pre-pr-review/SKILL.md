@@ -220,12 +220,12 @@ running after step 6: that section has more for it to do. Step 7 is done after t
    > `<scratch>/fixes.diff` is every change made since your review. For each of your findings, say
    > whether it is fixed, from the diff alone. Where your finding named a group, check the fix
    > against each member. Where it was about an item of a ticket that is unmet, or its fix rewords a
-   > claim to something a ticket asked for, hold it, beyond the diff, against the three things the
-   > second rule says settle an unmet item: the work in the diff, the draft's lines, now `<its
-   > Closes and Refs lines>`, and Truls's comments on the ticket, `<the link to each made since your
-   > review, or "none">`. Then review every other added line in that diff as new work: a fix that
-   > adds a sentence adds a claim. Number any new finding on from your last, with no score. Reply
-   > with one line per finding.
+   > claim about something a ticket asked for and does not do the thing, hold it, beyond the diff,
+   > against the three things the second rule says settle an unmet item: the work in the diff, the
+   > draft's lines, now `<its Closes and Refs lines>`, and Truls's comments on the ticket, `<the
+   > link to each made since your review, or "none">`. Then review every other added line in that
+   > diff as new work: a fix that adds a sentence adds a claim. Number any new finding on from your
+   > last, with no score. Reply with one line per finding.
 
    **Do not send a list of what was done for each finding.** On #594 the reviewer was sent one,
    confirmed against the list, and passed a false sentence a fix had added. A finding left unfixed
