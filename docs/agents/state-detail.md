@@ -762,3 +762,9 @@ One line for each change to a gate, newest last, with its date and its ticket.
   `-c core.hooksPath`. Shown on this machine with `TEMP` under the profile: `ship-check.ps1
   -SelfTest` failed before and passes 30 of 30 after, and the other two fail with the line that
   sets the path removed.
+- 2026-12-24, #927: `run-gates.ps1` and the workflow's tools job run `tools/session-records.py
+  --self-test`, which builds a transcript in a temporary directory. It proves that a call standing
+  on two lines, a time on only one, is copied with that time, whichever line comes first; that a
+  call with no result and a line that is not JSON are said; that a notice is copied once for each
+  time it arrived, and one quoted in a tool's output not at all; and that a selection matching
+  nothing exits 1 and writes no file.

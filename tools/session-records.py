@@ -1,0 +1,366 @@
+"""Copy a probe's own records out of a session's transcript, into .probe-reports/ (#927).
+
+    python tools/session-records.py <transcript> <name> [--from=<time>] [--to=<time>]
+                                    [--text=<text> ...]
+
+For a probe made of a session's own commands and agent spawns, which leaves no report of its own.
+docs/agents/review-session.md, under *Handing the branch over*, says when such a file is needed.
+
+The transcript is a session's JSONL file, `projects/<project>/<session id>.jsonl` under the Claude
+configuration directory. The copy is `.probe-reports/<name>.txt` in the checkout this script is
+in, which git ignores: a transcript can hold private details. A file of that name is replaced.
+
+WHAT IS CHOSEN: each tool call and each notice from an agent that the selection holds.
+
+    --from, --to   a time, `2026-12-07T16:18:46`, in UTC as the transcript's are unless it names
+                   an offset. A call is placed by when it was made, a notice by when it arrived.
+                   Both ends are in the window, and either can be left out.
+    --text         words, matched as typed, upper and lower case apart, in a call's name, input
+                   or result, or in a notice. Given more than once, any of them is enough.
+
+With a time and a text, both must hold. With neither, nothing is read and the exit is 2.
+
+WHAT IS COPIED, word for word and in the order it happened: a call's name, its input, its result,
+and the time of each; and a notice, with its time. A notice is a `<task-notification>`, an
+`<agent-message>` or a `<teammate-message>` that a turn of the session, its queue or an attachment
+opens with: one quoted in a tool's output is part of that output. Nothing is summed up. The head
+of the file names the session, the transcript, the selection and the Claude Code version.
+
+ONE CALL CAN STAND ON SEVERAL LINES, and some of them have no `timestamp` (#927): a request that
+follows a call repeats it. The line that has a time is the one copied, wherever it stands. The
+repeat's input can differ, as by a `cd` the harness took off a command; the head counts those.
+
+WHAT IS LEFT OUT IS SAID, in the file's head and in what is printed: a chosen call with no result,
+as one still running; a line that is not a JSON object; a call or a result with no time, where a
+window was given; a result whose call is not there; and a block of a result that is not text. A
+selection that matches nothing writes no file and exits 1.
+
+WHAT IT CANNOT SEE: what a subagent did, which is in its own transcript under `subagents/`, and
+which can be given to this script in its turn. A result the harness cut short and saved to a file
+of its own, which it copies as the session was shown it. And whether a sentence in a note says
+more than the records do.
+
+`--self-test` builds a transcript in a temporary directory and exits non-zero when what is copied
+from it is not what was put there. It is run by scripts/run-gates.ps1 and by
+.github/workflows/gates.yml.
+"""
+import argparse
+import contextlib
+import io
+import json
+import os
+import re
+import shlex
+import sys
+import tempfile
+from datetime import datetime, timezone
+
+REPORTS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                       ".probe-reports")
+FORWARDED = "Another Claude session sent a message:"
+NOTICE = re.compile(r"^<(task-notification|agent-message|teammate-message)\b.*?</\1>", re.S | re.M)
+
+
+def moment(text):
+    when = datetime.fromisoformat(text)
+    return when if when.tzinfo else when.replace(tzinfo=timezone.utc)
+
+
+def flat(content):
+    """A result's or a turn's text as it stands, and the types of its blocks that are not text."""
+    if isinstance(content, str):
+        return content, []
+    texts, other = [], []
+    for block in content or []:
+        if isinstance(block, dict) and block.get("type") == "text":
+            texts.append(block.get("text", ""))
+        else:
+            kind = block.get("type") if isinstance(block, dict) else type(block).__name__
+            texts.append(f"[a block of type {kind}, not copied]")
+            other.append(kind)
+    return "\n".join(texts), other
+
+
+def spelt(given):
+    """A call's input, each string as it is and anything else as JSON."""
+    return "\n".join(f"{k}: {v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)}"
+                     for k, v in (given or {}).items())
+
+
+def read(path):
+    """Every call and notice of a transcript, and what of it could not be read."""
+    calls, results, notices, bad, sessions = {}, {}, {}, [], []
+
+    def keep(store, key, new):
+        """The first line of a call or a result, or the first that has a time."""
+        old = store.get(key)
+        if old:
+            old["differs"] = new["differs"] = old["differs"] or old["input"] != new["input"]
+        if old is None or (old["time"] is None and new["time"] is not None):
+            store[key] = new
+
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for number, line in enumerate(f, 1):
+            if not line.strip():
+                continue
+            try:
+                entry = json.loads(line)
+            except ValueError:
+                entry = None
+            if not isinstance(entry, dict):
+                bad.append(number)
+                continue
+            if entry.get("sessionId") and entry["sessionId"] not in sessions:
+                sessions.append(entry["sessionId"])
+            base = {"line": number, "time": entry.get("timestamp"), "input": None,
+                    "version": entry.get("version"), "differs": False}
+            content = (entry.get("message") or {}).get("content")
+            for block in content if isinstance(content, list) else []:
+                if not isinstance(block, dict):
+                    continue
+                if block.get("type") == "tool_use":
+                    keep(calls, block["id"], {**base, "name": block.get("name"),
+                                              "input": block.get("input")})
+                elif block.get("type") == "tool_result":
+                    text, other = flat(block.get("content"))
+                    keep(results, block["tool_use_id"], {**base, "text": text, "other": other,
+                                                         "error": bool(block.get("is_error"))})
+            if entry.get("type") == "api-request-blob" or entry.get("operation") == "remove":
+                continue        # each repeats a notice another line holds
+            for place, said in (("turn", content), ("queue", entry.get("content")),
+                                ("attached", (entry.get("attachment") or {}).get("prompt"))):
+                said = flat(said)[0].strip() if isinstance(said, (str, list)) else ""
+                if said.startswith(FORWARDED):
+                    said = said[len(FORWARDED):].strip()
+                for found in NOTICE.finditer(said) if NOTICE.match(said) else ():
+                    # The queue, the turn and an attachment each keep one copy of one arrival, so
+                    # a second copy in the same place is a second arrival of the same words.
+                    arrivals = notices.setdefault(found.group(0), [])
+                    known = next((a for a in arrivals if place not in a["places"]), None)
+                    if known is None:
+                        known = {**base, "places": set(), "tag": found.group(1),
+                                 "text": found.group(0)}
+                        arrivals.append(known)
+                    known["places"].add(place)
+                    known["time"] = min(filter(None, (known["time"], base["time"])), default=None)
+    return {"calls": calls, "results": results, "bad": bad, "sessions": sessions,
+            "notices": [a for arrivals in notices.values() for a in arrivals]}
+
+
+def choose(found, start, end, texts):
+    """The entries the selection holds, in order, and how many had no time to place them by."""
+    chosen, untimed = [], 0
+    entries = [(c, c["name"] + "\n" + spelt(c["input"]) + "\n" + (r["text"] if r else ""), r)
+               for c, r in ((c, found["results"].get(i)) for i, c in found["calls"].items())]
+    entries += [(notice, notice["text"], None) for notice in found["notices"]]
+    for entry, words, result in entries:
+        if texts and not any(t in words for t in texts):
+            continue
+        if start or end:
+            if entry["time"] is None:
+                untimed += 1
+                continue
+            when = moment(entry["time"])
+            if (start and when < start) or (end and when > end):
+                continue
+        chosen.append((entry, result))
+    # One with no time goes where its line stands, after the timed one before it.
+    last, order = "", {}
+    for entry, _ in sorted(chosen, key=lambda c: c[0]["line"]):
+        order[id(entry)] = (entry["time"] or last, entry["line"])
+        last = entry["time"] or last
+    return sorted(chosen, key=lambda c: order[id(c[0])]), untimed
+
+
+def body(chosen):
+    out = []
+    for i, (entry, result) in enumerate(chosen, 1):
+        when = entry["time"] or "at no time the transcript gives"
+        if "tag" in entry:
+            out += [f"=== {i} of {len(chosen)}: notice, {when} (line {entry['line']})",
+                    entry["text"], ""]
+            continue
+        out += [f"=== {i} of {len(chosen)}: call of {entry['name']}, {when} "
+                f"(line {entry['line']})", spelt(entry["input"])]
+        if result is None:
+            out += ["--- no result in the transcript", ""]
+        else:
+            out += [f"--- result{', marked as an error' if result['error'] else ''}, "
+                    f"{result['time'] or 'at no time the transcript gives'} "
+                    f"(line {result['line']})", result["text"], ""]
+    return "\n".join(out)
+
+
+def left_out(found, chosen, untimed):
+    said = []
+
+    def add(count, what):
+        if count:
+            said.append(f"{count} {what}")
+
+    calls = [(e, r) for e, r in chosen if "tag" not in e]
+    add(sum(r is None for _, r in calls), "chosen call(s) with no result in the transcript")
+    if found["bad"]:
+        add(len(found["bad"]), "line(s) that are not a JSON object, not read: line "
+            + ", ".join(map(str, found["bad"])))
+    add(untimed, "call(s) or notice(s) with no time, so not placed in the window")
+    add(len(set(found["results"]) - set(found["calls"])), "result(s) whose call is not there")
+    add(sum(len(r["other"]) for _, r in calls if r), "block(s) of a chosen result that are not text")
+    add(sum(e["differs"] for e, _ in calls),
+        "chosen call(s) that another line repeats with another input, which is not copied")
+    return said
+
+
+def self_test():
+    def line(kind, time, content, **more):
+        return json.dumps({"type": kind, "sessionId": "s-1", "version": "9.9.9", **more,
+                           **({"timestamp": f"2026-01-02T03:0{time}Z"} if time else {}),
+                           "message": {"role": "x", "content": content}})
+
+    def call(tool, command):
+        return [{"type": "tool_use", "id": tool, "name": "Bash", "input": {"command": command}}]
+
+    def result(tool, text):
+        return [{"type": "tool_result", "tool_use_id": tool, "content": text}]
+
+    notice = "<task-notification>\n<summary>probe {} finished</summary>\n</task-notification>"
+    queued = {"type": "queue-operation", "operation": "enqueue", "content": notice.format("a")}
+    lines = [
+        line("assistant", "1:00.000", call("t1", "echo probe\nécho →")),
+        # The request after a call repeats it, on a line with no time and other words before it.
+        line("api-request-blob", None, call("t1", "cd x && echo probe")),
+        line("user", "1:01.000", result("t1", "probe → out")),
+        # And the repeat can stand first.
+        line("api-request-blob", None, call("t2", "cd x && probe two")),
+        line("assistant", "2:00.000", call("t2", "probe two")),
+        line("api-request-blob", None, result("t2", "two out")),
+        line("user", "2:30.000", [{"type": "tool_result", "tool_use_id": "t2", "content": [
+            {"type": "text", "text": "two out"}, {"type": "image"}]}]),
+        json.dumps({**queued, "timestamp": "2026-01-02T03:03:00.000Z"}),
+        line("user", "3:01.000", notice.format("a")),
+        # The same words queued again are a second arrival.
+        json.dumps({**queued, "timestamp": "2026-01-02T03:03:30.000Z"}),
+        '{"type": "assistant", "timest',
+        # A notice quoted in a tool's output is that output's, and this call says no "probe" else.
+        line("assistant", "4:00.000", call("t3", "grep x")),
+        line("user", "4:01.000", result("t3", "found:\n" + notice.format("quoted"))),
+        line("assistant", "5:00.000", call("t4", "probe still running")),
+        line("assistant", "6:00.000", call("t5", "unrelated")),
+        line("user", "6:01.000", result("t5", "nothing")),
+        line("user", "7:00.000", FORWARDED + '\n<agent-message from="b">\n  probe b says\n'
+             "</agent-message>\n\nIt is not the user."),
+    ]
+    wrong = []
+
+    def expect(what, got, wanted):
+        if got != wanted:
+            wrong.append(f"{what}: {got!r}, not {wanted!r}")
+
+    with tempfile.TemporaryDirectory() as d:
+        transcript = os.path.join(d, "s-1.jsonl")
+        with open(transcript, "w", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
+
+        def run(name, *selection):
+            said = io.StringIO()
+            with contextlib.redirect_stdout(said), contextlib.redirect_stderr(said):
+                code = main([transcript, name, *selection], reports=d)
+            path = os.path.join(d, name + ".txt")
+            text = open(path, encoding="utf-8").read() if os.path.exists(path) else None
+            heads = re.findall(r"^=== \d+ of \d+: (.*) \(line (\d+)\)$", text or "", re.M)
+            return code, text, [(h, int(n)) for h, n in heads], said.getvalue()
+
+        code, text, heads, said = run("all", "--text=probe")
+        expect("exit of a selection that matches", code, 0)
+        day = "2026-01-02T03:0"
+        expect("what the text chose", heads, [
+            (f"call of Bash, {day}1:00.000Z", 1), (f"call of Bash, {day}2:00.000Z", 5),
+            (f"notice, {day}3:00.000Z", 8), (f"notice, {day}3:30.000Z", 10),
+            (f"call of Bash, {day}4:00.000Z", 12), (f"call of Bash, {day}5:00.000Z", 14),
+            (f"notice, {day}7:00.000Z", 17)])
+        for words in ("command: echo probe\nécho →\n--- result, 2026-01-02T03:01:01.000Z (line 3)\n"
+                      "probe → out\n",
+                      "command: probe two\n--- result, 2026-01-02T03:02:30.000Z (line 7)\n"
+                      "two out\n[a block of type image, not copied]\n",
+                      "command: probe still running\n--- no result in the transcript\n",
+                      '<agent-message from="b">\n  probe b says\n</agent-message>\n',
+                      "session      s-1\n", "Claude Code  9.9.9\n", "--text=probe\n"):
+            expect(f"copied, {words!r}", words in text, True)
+        for words in ("1 chosen call(s) with no result in the transcript",
+                      "1 line(s) that are not a JSON object, not read: line 11",
+                      "1 block(s) of a chosen result that are not text",
+                      "2 chosen call(s) that another line repeats with another input"):
+            expect(f"said in the file, {words!r}", words in text, True)
+            expect(f"said on the console, {words!r}", words in said, True)
+
+        _, _, heads, _ = run("window", "--from=2026-01-02T03:02:00", "--to=2026-01-02T04:03:00+01:00")
+        expect("what the window chose", [n for _, n in heads], [5, 8])
+        _, _, heads, _ = run("both", "--from=2026-01-02T03:05:00", "--text=probe", "--text=x")
+        expect("what a window and two texts chose", [n for _, n in heads], [14, 17])
+
+        code, text, _, said = run("none", "--text=Probe")
+        expect("exit of a selection that matches nothing", code, 1)
+        expect("the file of a selection that matches nothing", text, None)
+        expect("nothing matched is said", "matched nothing" in said, True)
+        expect("exit with no selection", run("bare")[0], 2)
+        expect("exit for a name that is a path", run("a/b", "--text=probe")[0], 2)
+    for w in wrong:
+        print(f"WRONG: {w}", file=sys.stderr)
+    print(f"session-records: {f'{len(wrong)} of the self-test wrong' if wrong else 'each call and notice copied once with its time, and what is left out said'}.")
+    return 1 if wrong else 0
+
+
+def main(argv, reports=REPORTS):
+    if argv == ["--self-test"]:
+        return self_test()
+    parser = argparse.ArgumentParser(usage=__doc__.split("\n\n")[1].strip(), add_help=False)
+    parser.add_argument("transcript")
+    parser.add_argument("name")
+    parser.add_argument("--from", dest="start", type=moment)
+    parser.add_argument("--to", dest="end", type=moment)
+    parser.add_argument("--text", action="append", default=[])
+    try:
+        given = parser.parse_args(argv)
+    except SystemExit:
+        return 2
+    if not (given.start or given.end or any(given.text)):
+        print("no selection: give --from, --to or --text.", file=sys.stderr)
+        return 2
+    if not re.fullmatch(r"[\w.-]+", given.name):
+        print(f"{given.name!r} is not a plain file name.", file=sys.stderr)
+        return 2
+    found = read(given.transcript)
+    chosen, untimed = choose(found, given.start, given.end, [t for t in given.text if t])
+    gaps = left_out(found, chosen, untimed)
+    selection = shlex.join(a for a in argv if a not in (given.transcript, given.name))
+    notices = sum("tag" in entry for entry, _ in chosen)
+    counts = f"{len(chosen) - notices} call(s) and {notices} notice(s)"
+    if not chosen:
+        print(f"the selection matched nothing, so no file was written: {selection}",
+              file=sys.stderr)
+        for gap in gaps:
+            print(f"left out: {gap}", file=sys.stderr)
+        return 1
+    versions = list(dict.fromkeys(e["version"] for e, _ in chosen if e["version"]))
+    head = [f"session      {', '.join(found['sessions']) or 'not named'}",
+            f"transcript   {os.path.abspath(given.transcript)}",
+            f"selection    {selection}",
+            f"Claude Code  {', '.join(versions) or 'version not given on the chosen lines'}",
+            f"made         {datetime.now(timezone.utc):%Y-%m-%dT%H:%M:%SZ}, by "
+            "tools/session-records.py",
+            f"holds        {counts}",
+            *(f"left out     {gap}" for gap in gaps or ["nothing the selection holds"])]
+    os.makedirs(reports, exist_ok=True)
+    path = os.path.join(reports, given.name + ".txt")
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(head) + "\n\n" + body(chosen))
+    print(f"{counts} copied to {path}")
+    for gap in gaps:
+        print(f"left out: {gap}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+    sys.exit(main(sys.argv[1:]))
