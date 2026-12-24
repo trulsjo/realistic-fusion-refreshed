@@ -489,6 +489,9 @@ running after step 6: that section has more for it to do. Step 7 is done after t
    step 5's `check` again (#781): a fix that only corrects a count is the only kind it may list
    now, so it lists no held fix (#891). Each it lists is named in the body as not confirmed.
 
+   **Give each check added and each pass cited since the reviewer made its lists an entry of the
+   same kind** (#929), under the `## Pre-PR review` heading, the last gate run's included.
+
    Done when the pull request's row on `review-figures.md` no longer holds the open marker, and the
    body has, under the `## Pre-PR review` heading, what met each item of a ticket the reviewer gave
    as not due yet (#928), and, under the same heading, a line that names what was read again and the
