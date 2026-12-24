@@ -24,8 +24,8 @@ With a time and a text, both must hold. With neither, nothing is read and the ex
 WHAT IS COPIED, word for word and in the order it happened: a call's name, its input, its result,
 and the time of each; and a notice, with its time. A notice is a `<task-notification>`, an
 `<agent-message>` or a `<teammate-message>` that a turn of the session, its queue or an attachment
-opens with: one quoted in a tool's output is part of that output. Nothing is summed up. The head
-of the file names the session, the transcript, the selection and the Claude Code version.
+opens with, or that follows such a one with nothing between: one quoted further on is part of the
+turn, and one in a tool's output part of that output. Nothing is summed up. The head of the file names the session, the transcript, the selection and the Claude Code version.
 
 ONE CALL CAN STAND ON SEVERAL LINES, and some of them have no `timestamp` (#927): a request that
 follows a call repeats it. The line that has a time is the one copied, wherever it stands. The
@@ -63,12 +63,20 @@ from datetime import datetime, timedelta, timezone
 REPORTS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                        ".probe-reports")
 FORWARDED = "Another Claude session sent a message:"
-NOTICE = re.compile(r"^<(task-notification|agent-message|teammate-message)\b.*?</\1>", re.S | re.M)
+NOTICE = re.compile(r"\s*(<(task-notification|agent-message|teammate-message)\b.*?</\2>)", re.S)
 
 
 def moment(text):
     when = datetime.fromisoformat(text)
     return when if when.tzinfo else when.replace(tzinfo=timezone.utc)
+
+
+def opening(said):
+    """The notices a text opens with, one after another, each with its tag."""
+    at = 0
+    while found := NOTICE.match(said, at):
+        yield found.group(1), found.group(2)
+        at = found.end()
 
 
 def flat(content):
@@ -172,14 +180,13 @@ def read(path):
                 said = flat(said)[0].strip() if isinstance(said, (str, list)) else ""
                 if said.startswith(FORWARDED):
                     said = said[len(FORWARDED):].strip()
-                for found in NOTICE.finditer(said) if NOTICE.match(said) else ():
+                for words, tag in opening(said):
                     # The queue, the turn and an attachment each keep one copy of one arrival, so
                     # a second copy in the same place is a second arrival of the same words.
-                    arrivals = notices.setdefault(found.group(0), [])
+                    arrivals = notices.setdefault(words, [])
                     known = next((a for a in arrivals if place not in a["places"]), None)
                     if known is None:
-                        known = {**base, "places": set(), "tag": found.group(1),
-                                 "text": found.group(0)}
+                        known = {**base, "places": set(), "tag": tag, "text": words}
                         arrivals.append(known)
                     known["places"].add(place)
                     known["time"] = min(filter(None, (known["time"], base["time"])), default=None,
@@ -414,6 +421,15 @@ def self_test():
         _, text, _, _ = on("same", [*two[:2], line("user", "1:02.000", result("r1", "one"))],
                            "--text=probe")
         expect("a result repeated in the same words is not said", words in (text or ""), False)
+
+        _, text, _, _ = on("opens", [line("user", "1:00.000", notice.format("one") + "\n"
+                                          + notice.format("two") + "\nI saw this:\n"
+                                          + notice.format("quoted"))], "--text=probe")
+        expect("the notices a turn opens with", re.findall("probe (.*) finished", text or ""),
+               ["one", "two"])
+        expect("exit for a turn that quotes a notice after other words", on(
+            "quotes", [line("user", "1:00.000", "I saw this:\n" + notice.format("a"))],
+            "--text=probe")[0], 1)
 
         expect("exit with no selection", run("bare")[0], 2)
         expect("exit for a name that is a path", run("a/b", "--text=probe")[0], 2)
