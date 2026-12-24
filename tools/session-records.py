@@ -37,7 +37,7 @@ as one still running; a line that is not a JSON object; one whose message, call,
 of a shape this script does not know; a line with bytes that are not UTF-8, each copied as U+FFFD; a call or a notice with no time, where a window was given; a result whose call is
 not there; and a block of a result that is not text. A chosen call's result with no time is copied,
 and its line says that the transcript gives none. A selection that matches nothing writes no file
-and exits 1. Half of a surrogate pair, which UTF-8 cannot hold, is written as its escape,
+and exits 1, and names an earlier file of that name it leaves. Half of a surrogate pair, which UTF-8 cannot hold, is written as its escape,
 `\\ud83d`.
 
 WHAT IT CANNOT SEE: what a subagent did, which is in its own transcript under `subagents/`, and
@@ -431,6 +431,10 @@ def self_test():
             "quotes", [line("user", "1:00.000", "I saw this:\n" + notice.format("a"))],
             "--text=probe")[0], 1)
 
+        expect("an earlier file is named only where one stands", "still stands" in said, False)
+        _, _, _, said = run("all", "--text=Probe")
+        expect("an earlier file left standing is said", "still stands: " in said, True)
+
         expect("exit with no selection", run("bare")[0], 2)
         expect("exit for a name that is a path", run("a/b", "--text=probe")[0], 2)
     for w in wrong:
@@ -458,6 +462,7 @@ def main(argv, reports=REPORTS):
     if not re.fullmatch(r"[\w.-]+", given.name):
         print(f"{given.name!r} is not a plain file name.", file=sys.stderr)
         return 2
+    path = os.path.join(reports, given.name + ".txt")
     found = read(given.transcript)
     chosen, untimed = choose(found, given.start, given.end, [t for t in given.text if t])
     gaps = left_out(found, chosen, untimed)
@@ -469,6 +474,8 @@ def main(argv, reports=REPORTS):
     if not chosen:
         print(f"the selection matched nothing, so no file was written: {selection}",
               file=sys.stderr)
+        if os.path.exists(path):
+            print(f"an earlier run's file still stands: {path}", file=sys.stderr)
         for gap in gaps:
             print(f"left out: {gap}", file=sys.stderr)
         return 1
@@ -482,7 +489,6 @@ def main(argv, reports=REPORTS):
             f"holds        {counts}",
             *(f"left out     {gap}" for gap in gaps or ["nothing the selection holds"])]
     os.makedirs(reports, exist_ok=True)
-    path = os.path.join(reports, given.name + ".txt")
     with open(path, "w", encoding="utf-8", errors="backslashreplace", newline="\n") as f:
         f.write("\n".join(head) + "\n\n" + body(chosen))
     print(f"{counts} copied to {path}")
