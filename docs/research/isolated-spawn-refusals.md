@@ -1,8 +1,8 @@
 # Isolated spawns: twenty asked for, none refused
 
 Measured 2026-12-07 ([#882](https://github.com/trulsjo/realistic-fusion-refreshed/issues/882)) on
-**Claude Code 2.1.337** with git 2.56.1.windows.1, Windows 11, in a session not running under
-herdr (`HERDR_ENV` unset). **A claim here was measured by this session, or read from the record it names (a review-figures row, the ticket, a page under `docs/agents/`); one marked *Inferred* is concluded from the claims it names.** What the session measured is in its transcript, which no commit holds; *The records, and what cannot be read again* says where, and quotes the reads. Nothing in `/plugin-pass` or
+**Claude Code 2.1.337** with git 2.56.1.windows.1, Windows 11, in a session with `HERDR_ENV` unset,
+though `herdr-core.exe` was the last of the ancestors its shell listed. **A claim here was measured by this session, or read from the record it names (a review-figures row, the ticket, a page under `docs/agents/`); one marked *Inferred* is concluded from the claims it names.** What the session measured is in two records files copied from its transcript, which are on one machine and in no commit; *The records, and what cannot be read again* names them, and quotes the reads. Nothing in `/plugin-pass` or
 `docs/agents/plugin-pass.md` changes with this note.
 
 ## The question
@@ -27,7 +27,8 @@ its working directory. Four rounds of five:
 
 Before the first round `git worktree list` held only the main checkout and no `worktree-agent-*`
 branch existed. The session's `claude.exe` was pid 697504, by the shell's chain of parent
-processes: `pwsh` 233488, `cmd` 381708, `claude.exe` 697504. After each round, once every agent's
+processes: `pwsh` 233488, `cmd` 381708, `claude.exe` 697504, and above it `pwsh` 285052 and
+`herdr-core.exe` 24584. After each round, once every agent's
 completion notice had arrived, `git worktree list --porcelain`, `.claude/worktrees/` and
 `git branch --list "worktree-agent-*"` were read from the main checkout, and `.git/worktrees/`
 after 1a, 1b and 2a but not 2b; 1b's and 2a's reads were made just before the next round. In
@@ -37,13 +38,24 @@ Results.
 
 ## The records, and what cannot be read again
 
-**This probe is not a `scripts/probe-*.ps1`, so it left nothing in `.probe-reports/`.** It was run
-by hand with the Agent tool, and what it read lives in the session transcript of 2026-12-07, session
-`8588ff55-0b50-4b45-b093-97493c4cdabc`, a JSONL file in Claude Code's projects directory on the
-machine the probe ran on. No commit holds it, and it cannot be read from anywhere else. It holds the
-spawns, each agent's report, each completion notice with its `duration_ms`, and every command below
-with what it printed. The shell's chain of parent processes, the Claude Code and git versions and
-`HERDR_ENV` are read there too. Round 1a's first listing was also written to
+**This probe is not a `scripts/probe-*.ps1`, so it left no report of its own.** It was run
+by hand with the Agent tool, and its records are two files copied word for word from the transcript
+of the session that ran it, `8588ff55-0b50-4b45-b093-97493c4cdabc`, on 2026-12-24 with
+`tools/session-records.py`
+([#927](https://github.com/trulsjo/realistic-fusion-refreshed/issues/927)). **They are in the
+git-ignored `.probe-reports/` of the main checkout on the machine the probe ran on, and in no
+commit**, so they cannot be read from anywhere else:
+
+- **`.probe-reports/isolated-spawns-882.txt`**, the calls and notices from 16:18:46 to 16:58:28
+  UTC: the twenty spawns, each agent's report, each completion notice with its `duration_ms`, and
+  every command below with what it printed, each with its time.
+- **`.probe-reports/isolated-spawns-882-passes.txt`**, the calls and notices after that which hold
+  one of four texts: `plugin pass #918`, `plugin pass #919`, `worktree list --porcelain` and
+  `git worktree remove`. It has the two real passes' spawns, their notices and the removals.
+
+Each file's head gives the selection it was made with. The shell's chain of parent processes, the
+Claude Code and git versions and `HERDR_ENV` are in the first. The read of `git reflog show main`
+on 2026-12-08, under Results, is in neither: that transcript does not hold it. Round 1a's first listing was also written to
 `C:/src/factorio/_probe-882-1a.txt`, outside the repository.
 
 **The session's checkout** was the branch `probe-isolated-spawns-882`, made at 16:18:53 UTC at
@@ -221,7 +233,7 @@ pass's brief has its agent run `git checkout --detach` to the pull request's hea
 afterwards `git worktree list` showed each of the eleven at that head; a probe agent ran no
 checkout. *Inferred* from those two facts, and not tested: the checkout is what kept them. The
 session removed both passes' worktrees as `/plugin-pass` step 4 says. By their completion notices,
-#918's reviewers ran for 102 to 153 seconds, and #919's for 45 to 55, its verifier for 27.
+#918's reviewers ran for 102 to 153 seconds, and #919's for 45 to 54, its verifier for 27.
 
 ## What it suggests for `/plugin-pass` step 2
 
