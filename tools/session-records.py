@@ -441,6 +441,46 @@ def self_test():
                                        line("user", "3:01.000", notice.format("a"))], "--text=probe")
         expect("the version of a notice queued first", "Claude Code  9.9.9\n" in (text or ""), True)
 
+        def chose(name, made, *selection):
+            return [n for _, n in on(name, made, *selection)[2]]
+
+        # Out of the order they happened in, and one of them with no time at all.
+        made = [line("assistant", "2:00.000", call("a1", "probe")),
+                line("assistant", "1:00.000", call("a2", "probe")),
+                line("assistant", None, call("a3", "probe")), line("user", None, result("a3", "x"))]
+        _, text, heads, _ = on("untimed", made, "--text=probe")
+        expect("the order of calls", [n for _, n in heads], [2, 3, 1])
+        for words in ("call of Bash, at no time the transcript gives (line 3)\n",
+                      "--- result, at no time the transcript gives (line 4)\n"):
+            expect(f"said of no time, {words!r}", words in (text or ""), True)
+        _, text, heads, _ = on("placed", made, "--from=2026-01-02T03:00:00")
+        expect("what a window chose of calls with and without a time", [n for _, n in heads], [2, 1])
+        expect("an entry with no time is said", "1 call(s) or notice(s) with no time, so not placed "
+               "in the window" in (text or ""), True)
+        failed = [{**result("a4", "x")[0], "is_error": True}]
+        _, text, _, _ = on("error", [line("assistant", "1:00.000", call("a4", "probe")),
+                                     line("user", "1:01.000", failed),
+                                     line("user", "1:02.000", result("gone", "x"))], "--text=probe")
+        expect("the mark of an error", "--- result, marked as an error, " in (text or ""), True)
+        expect("a result with no call is said", "1 result(s) whose call is not there" in (text or ""),
+               True)
+        at = {"timestamp": "2026-01-02T03:03:00.000Z"}
+        turn = line("user", "3:01.000", notice.format("a"))
+        expect("a notice taken off the queue", chose("removed", [
+            json.dumps({**queued, **at}), json.dumps({**queued, **at, "operation": "remove"})],
+            "--text=probe"), [1])
+        expect("a notice a later request repeats", chose("request", [
+            turn, line("api-request-blob", "3:02.000", notice.format("a"))], "--text=probe"), [1])
+        expect("a notice in an attachment", chose("attached", [json.dumps(
+            {"type": "attachment", "attachment": {"prompt": notice.format("a")}, **at})],
+            "--text=probe"), [1])
+        expect("a teammate's message", chose("teammate", [line(
+            "user", "1:00.000", '<teammate-message from="b">probe</teammate-message>')],
+            "--text=probe"), [1])
+        expect("a notice that a tool's output opens with", chose("output", [
+            line("assistant", "4:00.000", call("a5", "x")),
+            line("user", "4:01.000", result("a5", notice.format("a")))], "--text=probe"), [1])
+
         expect("exit with no selection", run("bare")[0], 2)
         expect("exit for a name that is a path", run("a/b", "--text=probe")[0], 2)
         expect("exit for a name of dots", run("..", "--text=probe")[0], 2)
