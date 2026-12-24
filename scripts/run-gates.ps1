@@ -106,7 +106,10 @@
     a stand-in commit in its scratch tree through this repository's .githooks and requires
     pre-commit to refuse it naming the process the marker holds; and `stale-marker-ignored` plants a
     marker naming a process that has exited and requires the commit to go through, the hook saying
-    the marker was stale.
+    the marker was stale. Since #932 `commit-refused-no-pathconv` and `stale-marker-no-pathconv` run
+    those two again with MSYS_NO_PATHCONV=1 set, where a hook that hands pwsh its directory as
+    /c/... has every commit refused: the first reaches pre-commit alone, and the second commit-msg
+    too.
 
 .EXAMPLE
     pwsh -File scripts/run-gates.ps1
@@ -197,6 +200,37 @@ if ($SelfTest) {
         return $out
     }
 
+    function Invoke-WithoutPathConversion([scriptblock] $Body) {
+        <#  Runs a half with MSYS_NO_PATHCONV=1, where Git Bash hands pwsh a hook's /c/... path as
+            it stands (#932), and puts the variable back as it was.  #>
+        $before = $env:MSYS_NO_PATHCONV
+        $env:MSYS_NO_PATHCONV = '1'
+        try { & $Body } finally { $env:MSYS_NO_PATHCONV = $before }
+    }
+
+    $commitRefused = {
+        # The second stand-in commits in the scratch tree through this repository's hooks, and
+        # exits 0 only when pre-commit refuses it naming the process the run's marker holds.
+        $out = Invoke-StandInRun '0,commit,0'
+        if ($LASTEXITCODE -ne 0) { throw "a commit during a run was not refused naming the run:`n$($out | Out-String)" }
+        'a commit attempted during a live run is refused by pre-commit, naming the run.'
+    }
+
+    $staleIgnored = {
+        # A marker naming a process that has exited, as a run stopped from outside leaves one.
+        $gone = Start-Process $pwsh -ArgumentList '-NoProfile', '-Command', 'exit 0' -PassThru -WindowStyle Hidden
+        $gone.WaitForExit()
+        $tree = New-ScratchGitTree -Parent $temp
+        "$($gone.Id)", (Get-Date).ToUniversalTime().ToString('o') | Set-Content -LiteralPath "$tree/.gates-running"
+        $out  = Invoke-HookedCommit -Tree $tree
+        $code = $LASTEXITCODE
+        if ($code -ne 0) { throw "a commit with a stale .gates-running exited ${code}:`n$($out | Out-String)" }
+        if (-not (@($out | ForEach-Object { "$_" }) -match "names process $($gone.Id),.*stale")) {
+            throw "a commit with a stale .gates-running went through without saying the marker was stale:`n$($out | Out-String)"
+        }
+        'a commit with a stale .gates-running goes through, saying the marker was stale.'
+    }
+
     try { Invoke-SelfTestHalves -Halves @(
         @{ Name = 'failing-gate-reported'; Body = {
             $standIns = @(
@@ -250,26 +284,13 @@ if ($SelfTest) {
             if ($LASTEXITCODE -ne 0) { throw "the script exited $LASTEXITCODE when only a git-ignored file was written:`n$($out | Out-String)" }
             'a run that writes only a git-ignored file exits 0, as it did before the tree was watched.'
         } }
-        @{ Name = 'commit-refused-during-run'; Body = {
-            # The second stand-in commits in the scratch tree through this repository's hooks, and
-            # exits 0 only when pre-commit refuses it naming the process the run's marker holds.
-            $out = Invoke-StandInRun '0,commit,0'
-            if ($LASTEXITCODE -ne 0) { throw "a commit during a run was not refused naming the run:`n$($out | Out-String)" }
-            'a commit attempted during a live run is refused by pre-commit, naming the run.'
+        @{ Name = 'commit-refused-during-run'; Body = $commitRefused }
+        @{ Name = 'stale-marker-ignored'; Body = $staleIgnored }
+        @{ Name = 'commit-refused-no-pathconv'; Body = {
+            "with MSYS_NO_PATHCONV=1, $(Invoke-WithoutPathConversion $commitRefused)"
         } }
-        @{ Name = 'stale-marker-ignored'; Body = {
-            # A marker naming a process that has exited, as a run stopped from outside leaves one.
-            $gone = Start-Process $pwsh -ArgumentList '-NoProfile', '-Command', 'exit 0' -PassThru -WindowStyle Hidden
-            $gone.WaitForExit()
-            $tree = New-ScratchGitTree -Parent $temp
-            "$($gone.Id)", (Get-Date).ToUniversalTime().ToString('o') | Set-Content -LiteralPath "$tree/.gates-running"
-            $out  = Invoke-HookedCommit -Tree $tree
-            $code = $LASTEXITCODE
-            if ($code -ne 0) { throw "a commit with a stale .gates-running exited ${code}:`n$($out | Out-String)" }
-            if (-not (@($out | ForEach-Object { "$_" }) -match "names process $($gone.Id),.*stale")) {
-                throw "a commit with a stale .gates-running went through without saying the marker was stale:`n$($out | Out-String)"
-            }
-            'a commit with a stale .gates-running goes through, saying the marker was stale.'
+        @{ Name = 'stale-marker-no-pathconv'; Body = {
+            "with MSYS_NO_PATHCONV=1, $(Invoke-WithoutPathConversion $staleIgnored)"
         } }
     ) } finally { Remove-Item -Recurse -Force $temp -ErrorAction SilentlyContinue }
     Write-Host '-SelfTest: PASS' -ForegroundColor Green
