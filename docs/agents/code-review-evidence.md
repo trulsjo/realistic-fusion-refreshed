@@ -2,13 +2,13 @@
 
 The measurements and the cases behind the rules of [`code-review.md`](code-review.md) and the two
 pages that hold parts of them, [`review-session.md`](review-session.md) and
-[`plugin-pass.md`](plugin-pass.md). Each section but twenty-three was part of `code-review.md` and
-is as it stood there, so "this file" in one is `code-review.md`, and "this rule", "this paragraph"
-and "the paragraph above" are that file's. All but five of those were moved on 2026-10-10 (#672),
-the one on what the threshold dropped on 2026-10-11 (#626), and the four whose headings open "Cases
-the" on 2026-12-23. The twenty-three written for this page are the ones for #651, #653, #670, #671,
-#720, #753, #755, #761, #780 to #783, #788, #813, #816, #818 to #820, #878, #879, #892, #914 and
-#927, the ones on the verdicts of 2026-10-10, 2026-10-14 and 2026-10-16, the one on the wrap width
+[`plugin-pass.md`](plugin-pass.md). Each section but twenty-four was part of `code-review.md` and is
+as it stood there, so "this file" in one is `code-review.md`, and "this rule", "this paragraph" and
+"the paragraph above" are that file's. All but five of those were moved on 2026-10-10 (#672), the
+one on what the threshold dropped on 2026-10-11 (#626), and the four whose headings open "Cases the"
+on 2026-12-23. The twenty-four written for this page are the ones for #651, #653, #670, #671, #720,
+#753, #755, #761, #780 to #783, #788, #813, #816, #818 to #820, #878, #879, #892, #914, #927 and
+#928, the ones on the verdicts of 2026-10-10, 2026-10-14 and 2026-10-16, the one on the wrap width
 and the one on what the scores decided. What each pull request's two passes found and cost is on a
 third page, [`review-figures.md`](review-figures.md).
 
@@ -183,6 +183,19 @@ pull request's body, on 2026-11-22.
 - **What it cost.** The message was reworded to say a later commit gives the case one, which meant a
   rewrite of the branch and a force-push, and by #914's account a turn of the panel's. The body's
   findings table has Fable 10 confirmed at the panel's fifth turn.
+
+### Three closed tickets with an item left unmet, on #918 to #920 (#928)
+
+Under the item on what a change is held against. Read on 2026-12-24 from the three tickets, the
+three pull requests' bodies and the review panel's combined comment on each. In each, the pre-PR
+review raised a finding beside the gap and its fix changed what was said, not what was done; the
+panel then raised the gap.
+
+| Pull request | What the ticket asked | The pre-PR review's finding, and its fix | What settled it |
+|---|---|---|---|
+| #918 | #865's brief, under *Desired behavior*, lists `docs/agents/issue-tracker-evidence.md` among the places where a reference to a deleted script is removed or reworded, and a criterion has a `git grep` that prints only references to the shared scripts | 11: the grep's third hit, that page, "departs from the criterion, and the body did not say so". The body then said so | the panel's finding I, on which Truls ruled that the page keeps its mention |
+| #919 | #873's brief, under *Desired behavior*: section 15's stand-in "gets the same comparison" | 1: the stand-in was said to compare the game with the floor, "though it has no info.json and compares nothing". The claim was corrected | the panel's finding F: the comparison was built |
+| #920 | #882's goal, that something records what makes the Agent tool refuse, and a criterion asking for the refusal texts and lock lines | 11: a commit's subject "names a cause the note does not find". The subject was reworded | the panel's finding A: `Closes #882` became `Refs #882` |
 
 ### Cases the second rule carried until 2026-12-23
 

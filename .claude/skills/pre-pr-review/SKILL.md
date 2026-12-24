@@ -102,8 +102,14 @@ running after step 6: that section has more for it to do. Step 7 is done after t
    > ticket's acceptance criteria name.
    >
    > The branch claims to resolve `<#n, #n>`. Read each with the **Read an issue** command in
-   > `docs/agents/issue-tracker.md` and hold the diff against its acceptance criteria. If the
-   > branch resolves more than one ticket and the evidence is `ship-check.ps1` alone, confirm
+   > `docs/agents/issue-tracker.md`, and list what it asks for: its goal, each acceptance
+   > criterion, each ruling of Truls's on it, and each item under its triage brief's *Desired
+   > behavior*, or under its body's *Proposal* where it has no triage brief. Your report gives each
+   > item as met or unmet, with what shows it: a place in the diff, or an output you were handed.
+   > An unmet item is a finding though the body says that it is unmet, unless one of the three
+   > things the second rule names settles it (#928).
+   >
+   > If the branch resolves more than one ticket and the evidence is `ship-check.ps1` alone, confirm
    > that every path `git diff --name-only --no-renames origin/main...HEAD` prints ends in `.md`.
    > Not under review: `<each decision of Truls's the change records, with the comment that
    > holds it, or "none">`. A claim in `docs/adr/` or `docs/research/` is graded as
@@ -210,7 +216,9 @@ running after step 6: that section has more for it to do. Step 7 is done after t
 
    > `<scratch>/fixes.diff` is every change made since your review. For each of your findings,
    > say whether it is fixed, from the diff alone. Where your finding named a group, check the
-   > fix against each member. Then review every other added line in that
+   > fix against each member. Where it was an unmet item of a ticket, hold the fix against the
+   > three things the second rule says settle one: `<the pull request's Closes and Refs lines as
+   > they now stand>`. Then review every other added line in that
    > diff as new work: a fix that adds a sentence adds a claim. Number any new finding on from
    > your last, with no score. Reply with one line per finding.
 
