@@ -138,18 +138,19 @@ running after step 6: that section has more for it to do. Step 7 is done after t
    > and hold those statements against each other (#855). Your report lists each fact and the
    > files you held it in, as a finding or as checked.
    >
-   > List each check or self-test half the diff adds (#929). Each entry names the code it tests
-   > whose removal makes it fail, and the run that shows it failing. List each passing run the draft
-   > of the body or a commit message cites as evidence. Each entry gives one of three: the run that
-   > fails with the change reverted; for prose, help text or configuration, what the check reads of
-   > the change and what in it the check would have refused; or what the check reads and why it
-   > could not have failed on this change, and then citing it as evidence for the change is a
-   > finding. An entry in the first list with no failing run is a finding, and so is one in the
-   > second with none of the three. Look for the failing run in the evidence you were handed first.
-   > Only where it holds none may you plant the revert yourself, in your own worktree as below. Mark
-   > each entry `run`, where you ran the failing run, `read`, where you read the author's,
-   > `refuses`, where the answer is what the check would have refused, `cannot fail`, where it is
-   > why the check could not have failed, or `none`, where it has no answer and is a finding.
+   > List each check or self-test half the diff adds (#929). Each entry names each thing the check
+   > is said to hold, and for each the run in which the check, unchanged, fails on it with that one
+   > thing broken or taken out. List each passing run the draft of the body or a commit message
+   > cites as evidence. Each entry gives one of three: the run that fails with the change reverted;
+   > for prose, help text or configuration, what the check reads of the change and what in it the
+   > check would have refused; or what the check reads and why it could not have failed on this
+   > change, and then citing it as evidence for the change is a finding. A thing in the first list
+   > with no such run is a finding, and so is one in the second with none of the three. Look for the
+   > failing run in the evidence you were handed first. Only where it holds none may you plant the
+   > revert yourself, in your own worktree as below. Mark each entry `run`, where you ran the
+   > failing run, `read`, where you read the author's, `refuses`, where the answer is what the check
+   > would have refused, `cannot fail`, where it is why the check could not have failed, or `none`,
+   > where it has no answer and is a finding.
    >
    > A claim in the diff about a Factorio API class, method, parameter or attribute is checked
    > in the game's own reference (#793): `runtime-api.json` and `prototype-api.json` in the
