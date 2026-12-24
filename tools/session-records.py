@@ -29,7 +29,8 @@ of the file names the session, the transcript, the selection and the Claude Code
 
 ONE CALL CAN STAND ON SEVERAL LINES, and some of them have no `timestamp` (#927): a request that
 follows a call repeats it. The line that has a time is the one copied, wherever it stands. The
-repeat's input can differ, as by a `cd` the harness took off a command; the head counts those.
+repeat's input can differ, as by a `cd` the harness took off a command, and so can a result's words.
+The head counts both, and a text that only the repeat holds chooses the call too.
 
 WHAT IS LEFT OUT IS SAID, in the file's head and in what is printed: a chosen call with no result,
 as one still running; a line that is not a JSON object; one whose message, call, result or time is
@@ -121,7 +122,10 @@ def read(path):
         """The first line of a call or a result, or the first that has a time."""
         old = store.get(key)
         if old:
-            old["differs"] = new["differs"] = old["differs"] or old["input"] != new["input"]
+            others = old["others"] + [e["words"] for e in (old, new)]
+            differs = old["differs"] or old["words"] != new["words"]
+            old.update(others=others, differs=differs)
+            new.update(others=others, differs=differs)
         if old is None or (old["time"] is None and new["time"] is not None):
             store[key] = new
 
@@ -146,18 +150,20 @@ def read(path):
                 continue
             if entry.get("sessionId") and entry["sessionId"] not in sessions:
                 sessions.append(entry["sessionId"])
-            base = {"line": number, "time": entry.get("timestamp"), "input": None,
-                    "version": entry.get("version"), "differs": False}
+            base = {"line": number, "time": entry.get("timestamp"),
+                    "version": entry.get("version"), "differs": False, "others": []}
             content = (entry.get("message") or {}).get("content")
             for block in content if isinstance(content, list) else []:
                 if not isinstance(block, dict):
                     continue
                 if block.get("type") == "tool_use":
                     keep(calls, block["id"], {**base, "name": block.get("name"),
-                                              "input": block.get("input")})
+                                              "input": block.get("input"),
+                                              "words": spelt(block.get("input"))})
                 elif block.get("type") == "tool_result":
                     text, other = flat(block.get("content"))
                     keep(results, block["tool_use_id"], {**base, "text": text, "other": other,
+                                                         "words": text,
                                                          "error": bool(block.get("is_error"))})
             if entry.get("type") == "api-request-blob" or entry.get("operation") == "remove":
                 continue        # each repeats a notice another line holds
@@ -187,7 +193,7 @@ def choose(found, start, end, texts):
     chosen, untimed = [], 0
     if end and not end.microsecond:
         end += timedelta(microseconds=999999)
-    entries = [(c, c["name"] + "\n" + spelt(c["input"]) + "\n" + (r["text"] if r else ""), r)
+    entries = [(c, "\n".join([c["name"], *(w for e in (c, r) if e for w in (e["words"], *e["others"]))]), r)
                for c, r in ((c, found["results"].get(i)) for i, c in found["calls"].items())]
     entries += [(notice, notice["text"], None) for notice in found["notices"]]
     for entry, words, result in entries:
@@ -251,6 +257,8 @@ def left_out(found, chosen, untimed):
     add(sum(len(r["other"]) for _, r in calls if r), "block(s) of a chosen result that are not text")
     add(sum(e["differs"] for e, _ in calls),
         "chosen call(s) that another line repeats with another input, which is not copied")
+    add(sum(r["differs"] for _, r in calls if r),
+        "chosen call(s) whose result another line has in other words, which are not copied")
     return said
 
 
@@ -395,6 +403,17 @@ def self_test():
         expect("what stands beside lines of other shapes", [n for _, n in heads], [8])
         expect("lines of other shapes are said", "7 line(s) of a shape this script does not know, not "
                "read: line 1, 2, 3, 4, 5, 6, 7" in (text or ""), True)
+
+        two = [line("assistant", "1:00.000", call("r1", "probe")),
+               line("user", "1:01.000", result("r1", "one")),
+               line("user", "1:02.000", result("r1", "two"))]
+        words = "1 chosen call(s) whose result another line has in other words, which are not copied"
+        _, text, heads, _ = on("results", two, "--text=two")
+        expect("what a text only the second result holds chose", [n for _, n in heads], [1])
+        expect("a second result is said", words in (text or ""), True)
+        _, text, _, _ = on("same", [*two[:2], line("user", "1:02.000", result("r1", "one"))],
+                           "--text=probe")
+        expect("a result repeated in the same words is not said", words in (text or ""), False)
 
         expect("exit with no selection", run("bare")[0], 2)
         expect("exit for a name that is a path", run("a/b", "--text=probe")[0], 2)
