@@ -213,14 +213,14 @@ What the review panel of #939, the pull request that added the item, found in it
 ### Checks that could not go red, on #919 and #931 (#929)
 
 Under the item on the failing run behind a check. Read on 2026-12-24 from the review panel's
-combined comments on the two pull requests. Neither the pre-PR review nor the plugin pass raised
-any of these.
+combined comments on the two pull requests. Neither the pre-PR review nor the plugin pass raised A
+or B on #919, or D on #931; I and M are on a check written after both.
 
-- **Checks a branch added, on #919.** The panel's findings A, B, I and M were a self-test half and a
-  section 15 check that stayed green while the code they were meant to hold was broken or gone: with
-  `Start-RunReport`'s write of the floor line removed (A), with the line's reasons swapped (B), with
-  a warning naming 0.0.10 where 0.0.1 was planted (I), and with the line written to the stand-in's
-  report alone (M).
+- **Checks a branch added, on #919.** The panel's findings A and B were on a self-test half that
+  stayed green while the code it was meant to hold was broken or gone: with `Start-RunReport`'s
+  write of the floor line removed (A), and with the line's reasons swapped (B). The fix of A added a
+  check to section 15, and I and M were on that: it passed with a warning naming 0.0.10 where 0.0.1
+  was planted (I), and with the line written to the stand-in's report alone (M).
 - **Passes a body cited, on #931.** The panel's finding D: the body gave `dated-line.ps1 -SelfTest`
   and `compare-sheets.py --self-test` passing as evidence for #924's fix, and on this machine both
   still passed with the fix removed. Each self-test then asserted its scratch repository's

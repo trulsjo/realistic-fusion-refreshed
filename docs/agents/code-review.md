@@ -149,9 +149,11 @@ code](code-review-evidence.md#measured-not-assumed-230-328-and-329).
 - **Each check or self-test half the change adds, and each passing run its body or a commit message
   cites as evidence, has a failing run behind it** (#929). For an added check it is the run that
   shows it failing with the code it tests removed. For a cited pass it is the run that fails with
-  the change reverted, or, where there is none, what the check reads and why it could not have
-  failed on this change; the shared page's question on a cited check then says whether citing it is
-  a finding. One with neither is a finding. The evidence is the author's, and the pre-PR reviewer
+  the change reverted. Where there is none, prose, help text or configuration may instead have what
+  the check reads of the change and what in it the check would have refused. Any other pass has what
+  the check reads and why it could not have failed on this change: it is then no evidence for the
+  change, and citing it as such is a finding by the shared page's rule on a cited check. A check or
+  a pass with none of these is a finding. The evidence is the author's, and the pre-PR reviewer
   checks it: it plants a revert of its own, as the third rule says, only where that evidence holds
   no failing run.
 
