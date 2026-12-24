@@ -44,8 +44,10 @@ __pycache__/
 # holds one; kept ignored so that dump is never committed. Nothing writes here now.
 .dump/
 
-# What each probe last printed, one file for a probe and its arguments (#589). Written by
-# Start-RunReport in scripts/factorio-lib.ps1; a rerun replaces its own.
+# What each probe last printed, one file for a probe and its arguments (#589), written by
+# Start-RunReport in scripts/factorio-lib.ps1; a rerun replaces its own. And the records of a probe
+# run in a session, written by tools/session-records.py (#927): a transcript can hold private
+# details, so these stay out of git.
 .probe-reports/
 # What each scripts/check-*.ps1 rig last printed, the same way (#794).
 .rig-reports/
