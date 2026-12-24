@@ -591,3 +591,13 @@ One line for each, newest last. The passages above are not edited.
   #934, on the two edits to `CLAUDE.md`'s *Code review* section the reviews asked for, and that a
   false sentence on either new page is serious as one in `code-review.md` is. No gate reads the
   split, and the two new pages are not in section 12's list.
+- **2026-12-24, #927: a probe made of a session's own commands and agent spawns gets a records file
+  before its note is written**, copied word for word from the session's transcript by
+  `tools/session-records.py` into `.probe-reports/`. The note names it and says it is on one machine
+  and in no commit, the reviewer is handed it and never the whole transcript, and a figure from such
+  a probe with no such file behind it is a finding. #882's probe had left nothing in
+  `.probe-reports/`, and two of the panel's findings on #920 were that its note did not name or give
+  its records. Truls chose the tracked tool, the directory and that a missing file is a finding; the
+  triage brief on #927 records it. The rule is on `review-session.md`, with a sentence and the *Raw
+  output* value on `code-review.md`, and step 2 of `/pre-pr-review` carries it out. No gate reads
+  it.
