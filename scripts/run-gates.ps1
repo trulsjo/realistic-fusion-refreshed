@@ -62,7 +62,8 @@
     It touches no bpy, so it needs Python and nothing installed, the same as the first four tools.
 
     WHAT IT DOES NOT RUN. No probe: a probe asserts nothing, and exit 0 from one means it reported.
-    No -SelfTest of any gate, and not load-check.ps1 -FromZips, locale-check.ps1 or name-check.ps1:
+    No -SelfTest of any gate, this script's own included, which .github/workflows/gates.yml runs in
+    a job of its own (#930), and not load-check.ps1 -FromZips, locale-check.ps1 or name-check.ps1:
     the first two prove a gate or a packaging and the last two read a prototype dump, and none of
     them is what an integration breaks first. Run them as CLAUDE.md and
     docs/agents/shipping.md say, before anything ships.
