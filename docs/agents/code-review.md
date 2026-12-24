@@ -148,8 +148,9 @@ code](code-review-evidence.md#measured-not-assumed-230-328-and-329).
   The pre-PR reviewer checks this.
 - **Each check or self-test half the change adds, and each passing run its body or a commit message
   cites as evidence, has a failing run behind it** (#929), since one that passes with its code
-  broken or the change taken out shows nothing. For an added check it is the run that shows it
-  failing with the code it tests removed, and an added check with none is a finding. For a cited
+  broken or the change taken out shows nothing. For an added check the entry names each thing
+  the check is said to hold, and for each the run in which the check, unchanged, fails on it with
+  that one thing broken or taken out. A thing with no such run is a finding. For a cited
   pass it is the run that fails with the change reverted. Where a pass has none, one cited for
   prose, help text or configuration may instead have what the check reads of the change and what in
   it the check would have refused. Any other pass has what the check reads and why it could not have
