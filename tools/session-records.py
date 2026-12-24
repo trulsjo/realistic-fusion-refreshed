@@ -31,9 +31,11 @@ follows a call repeats it. The line that has a time is the one copied, wherever 
 repeat's input can differ, as by a `cd` the harness took off a command; the head counts those.
 
 WHAT IS LEFT OUT IS SAID, in the file's head and in what is printed: a chosen call with no result,
-as one still running; a line that is not a JSON object; a call or a result with no time, where a
+as one still running; a line that is not a JSON object; a line with bytes that are not UTF-8, each
+copied as U+FFFD; a call or a result with no time, where a
 window was given; a result whose call is not there; and a block of a result that is not text. A
-selection that matches nothing writes no file and exits 1.
+selection that matches nothing writes no file and exits 1. Half of a surrogate pair, which UTF-8 cannot hold, is written as
+its escape, `\\ud83d`.
 
 WHAT IT CANNOT SEE: what a subagent did, which is in its own transcript under `subagents/`, and
 which can be given to this script in its turn. A result the harness cut short and saved to a file
@@ -89,7 +91,7 @@ def spelt(given):
 
 def read(path):
     """Every call and notice of a transcript, and what of it could not be read."""
-    calls, results, notices, bad, sessions = {}, {}, {}, [], []
+    calls, results, notices, bad, mangled, sessions = {}, {}, {}, [], [], []
 
     def keep(store, key, new):
         """The first line of a call or a result, or the first that has a time."""
@@ -99,10 +101,15 @@ def read(path):
         if old is None or (old["time"] is None and new["time"] is not None):
             store[key] = new
 
-    with open(path, encoding="utf-8", errors="replace") as f:
+    with open(path, "rb") as f:
         for number, line in enumerate(f, 1):
             if not line.strip():
                 continue
+            try:
+                line = line.decode("utf-8")
+            except UnicodeDecodeError:
+                line = line.decode("utf-8", "replace")
+                mangled.append(number)
             try:
                 entry = json.loads(line)
             except ValueError:
@@ -143,7 +150,7 @@ def read(path):
                         arrivals.append(known)
                     known["places"].add(place)
                     known["time"] = min(filter(None, (known["time"], base["time"])), default=None)
-    return {"calls": calls, "results": results, "bad": bad, "sessions": sessions,
+    return {"calls": calls, "results": results, "bad": bad, "mangled": mangled, "sessions": sessions,
             "notices": [a for arrivals in notices.values() for a in arrivals]}
 
 
@@ -203,6 +210,9 @@ def left_out(found, chosen, untimed):
     if found["bad"]:
         add(len(found["bad"]), "line(s) that are not a JSON object, not read: line "
             + ", ".join(map(str, found["bad"])))
+    if found["mangled"]:
+        add(len(found["mangled"]), "line(s) with bytes that are not UTF-8, each copied as U+FFFD: "
+            "line " + ", ".join(map(str, found["mangled"])))
     add(untimed, "call(s) or notice(s) with no time, so not placed in the window")
     add(len(set(found["results"]) - set(found["calls"])), "result(s) whose call is not there")
     add(sum(len(r["other"]) for _, r in calls if r), "block(s) of a chosen result that are not text")
@@ -247,6 +257,7 @@ def self_test():
         line("assistant", "5:00.000", call("t4", "probe still running")),
         line("assistant", "6:00.000", call("t5", "unrelated")),
         line("user", "6:01.000", result("t5", "nothing")),
+        line("assistant", "6:30.000", call("t6", "half \ud83d of a pair, and a bad BYTE")),
         line("user", "7:00.000", FORWARDED + '\n<agent-message from="b">\n  probe b says\n'
              "</agent-message>\n\nIt is not the user."),
     ]
@@ -258,8 +269,8 @@ def self_test():
 
     with tempfile.TemporaryDirectory() as d:
         transcript = os.path.join(d, "s-1.jsonl")
-        with open(transcript, "w", encoding="utf-8") as f:
-            f.write("\n".join(lines) + "\n")
+        with open(transcript, "wb") as f:
+            f.write(("\n".join(lines) + "\n").encode("utf-8").replace(b"BYTE", b"\xff"))
 
         def run(name, *selection):
             said = io.StringIO()
@@ -277,7 +288,7 @@ def self_test():
             (f"call of Bash, {day}1:00.000Z", 1), (f"call of Bash, {day}2:00.000Z", 5),
             (f"notice, {day}3:00.000Z", 8), (f"notice, {day}3:30.000Z", 10),
             (f"call of Bash, {day}4:00.000Z", 12), (f"call of Bash, {day}5:00.000Z", 14),
-            (f"notice, {day}7:00.000Z", 17)])
+            (f"notice, {day}7:00.000Z", 18)])
         for words in ("command: echo probe\nécho →\n--- result, 2026-01-02T03:01:01.000Z (line 3)\n"
                       "probe → out\n",
                       "command: probe two\n--- result, 2026-01-02T03:02:30.000Z (line 7)\n"
@@ -296,7 +307,16 @@ def self_test():
         _, _, heads, _ = run("window", "--from=2026-01-02T03:02:00", "--to=2026-01-02T04:03:00+01:00")
         expect("what the window chose", [n for _, n in heads], [5, 8])
         _, _, heads, _ = run("both", "--from=2026-01-02T03:05:00", "--text=probe", "--text=x")
-        expect("what a window and two texts chose", [n for _, n in heads], [14, 17])
+        expect("what a window and two texts chose", [n for _, n in heads], [14, 18])
+
+        code, text, _, _ = run("half", "--text", "half")
+        expect("exit with half of a surrogate pair", code, 0)
+        expect("half of a surrogate pair, and a bad byte", "half \\ud83d of a pair, and a bad \ufffd\n"
+               in (text or ""), True)
+        expect("a bad byte is said", "1 line(s) with bytes that are not UTF-8, each copied as "
+               "U+FFFD: line 17" in (text or ""), True)
+        expect("a text that is also the file's name is in the head", "--text=half\n" in (text or ""),
+               True)
 
         code, text, _, said = run("none", "--text=Probe")
         expect("exit of a selection that matches nothing", code, 1)
@@ -332,7 +352,9 @@ def main(argv, reports=REPORTS):
     found = read(given.transcript)
     chosen, untimed = choose(found, given.start, given.end, [t for t in given.text if t])
     gaps = left_out(found, chosen, untimed)
-    selection = shlex.join(a for a in argv if a not in (given.transcript, given.name))
+    selection = shlex.join([*(f"--{end}={when.isoformat()}" for end, when in
+                              (("from", given.start), ("to", given.end)) if when),
+                            *(f"--text={t}" for t in given.text)])
     notices = sum("tag" in entry for entry, _ in chosen)
     counts = f"{len(chosen) - notices} call(s) and {notices} notice(s)"
     if not chosen:
@@ -352,7 +374,7 @@ def main(argv, reports=REPORTS):
             *(f"left out     {gap}" for gap in gaps or ["nothing the selection holds"])]
     os.makedirs(reports, exist_ok=True)
     path = os.path.join(reports, given.name + ".txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
+    with open(path, "w", encoding="utf-8", errors="backslashreplace", newline="\n") as f:
         f.write("\n".join(head) + "\n\n" + body(chosen))
     print(f"{counts} copied to {path}")
     for gap in gaps:
