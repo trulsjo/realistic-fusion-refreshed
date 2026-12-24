@@ -2,7 +2,7 @@
 
 Measured 2026-12-07 ([#882](https://github.com/trulsjo/realistic-fusion-refreshed/issues/882)) on
 **Claude Code 2.1.337** with git 2.56.1.windows.1, Windows 11, in a session with `HERDR_ENV` unset,
-though `herdr-core.exe` was the last of the ancestors its shell listed. **A claim here was measured by this session, or read from the record it names (a review-figures row, the ticket, a page under `docs/agents/`); one marked *Inferred* is concluded from the claims it names.** What the session measured is in two records files copied from its transcript, which are on one machine and in no commit, but for one read of a later day; *The records, and what cannot be read again* names them, and quotes the reads. Nothing in `/plugin-pass` or
+though `herdr-core.exe` was the last of the ancestors its shell listed. **A claim here was measured by this session, or read from the record it names (a review-figures row, the ticket, a page under `docs/agents/`); one marked *Inferred* is concluded from the claims it names.** What the session measured, and one read a later session made, is in three records files copied from the two transcripts, which are on one machine and in no commit; *The records, and what cannot be read again* names them, and quotes the reads. Nothing in `/plugin-pass` or
 `docs/agents/plugin-pass.md` changes with this note.
 
 ## The question
@@ -39,7 +39,7 @@ Results.
 ## The records, and what cannot be read again
 
 **This probe is not a `scripts/probe-*.ps1`, so it left no report of its own.** It was run
-by hand with the Agent tool, and its records are two files copied word for word from the transcript
+by hand with the Agent tool, and its records are files copied word for word, two of them from the transcript
 of the session that ran it, `8588ff55-0b50-4b45-b093-97493c4cdabc`, on 2026-12-24 with
 `tools/session-records.py`
 ([#927](https://github.com/trulsjo/realistic-fusion-refreshed/issues/927)). **They are in the
@@ -52,10 +52,12 @@ commit**, so they cannot be read from anywhere else:
 - **`.probe-reports/isolated-spawns-882-passes.txt`**, the calls and notices after that which hold
   one of four texts: `plugin pass #918`, `plugin pass #919`, `worktree list --porcelain` and
   `git worktree remove`. It has the two real passes' spawns, their notices and the removals.
+- **`.probe-reports/isolated-spawns-882-reflog.txt`**, one call of 2026-12-08, from the transcript
+  of a later session, `361ee19b-4999-4b7b-a222-54f94b856d36`: the read of
+  `git reflog show main` under Results.
 
 Each file's head gives the selection it was made with. The shell's chain of parent processes, the
-Claude Code and git versions and `HERDR_ENV` are in the first. The read of `git reflog show main`
-on 2026-12-08, under Results, is in neither: that transcript does not hold it. Round 1a's first listing was also written to
+Claude Code and git versions and `HERDR_ENV` are in the first. Round 1a's first listing was also written to
 `C:/src/factorio/_probe-882-1a.txt`, outside the repository.
 
 **The session's checkout** was the branch `probe-isolated-spawns-882`, made at 16:18:53 UTC at
