@@ -137,7 +137,8 @@ the only file under `.github/`, and it runs on a pull request and on a push to `
 `tests/test-*.lua`, `ship-check.ps1`, `commit-check.ps1` with `commit-scopes.txt` over the
 commits that event brought, a step failing any `.githooks/` file not committed as mode 100755
 (#862), each session hook's `-SelfTest` against `.claude/settings.json` (#861), the `-SelfTest`
-of the `commit-msg` hook's `dated-line.ps1` (#913), three
+of the `commit-msg` hook's `dated-line.ps1` (#913), `run-gates.ps1 -SelfTest` in a job of its own
+(#930), three
 whole-tree checks from the tools submodule (#863) -- no line-number citation of our own code and
 no cited commit `origin/main` does not reach outside the record pages, which nothing else checks
 now that #865 deleted `ship-check.ps1` sections 7 and 17, and seven of the eight wrapped files'

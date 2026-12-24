@@ -782,3 +782,7 @@ One line for each change to a gate, newest last, with its date and its ticket.
   gives a `--to` back with the fraction it was given; and that a malformed session, version or text
   is said, in a result, a turn, a queue's line or an attachment. A name that opens with a dot, as
   `.audit`, is proven refused too.
+- 2026-12-24, #930: the workflow runs `run-gates.ps1 -SelfTest` in a job of its own, on
+  `windows-latest`, so a change that breaks one of its halves is reported on the pull request. #887
+  had broken `commit-refused-during-run` on 2026-11-16, and nothing ran it until 2026-12-07 (#923).
+  No other gate's `-SelfTest` runs there, and `run-gates.ps1` still runs none.

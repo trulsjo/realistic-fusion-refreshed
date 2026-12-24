@@ -1,14 +1,17 @@
 # The game-free gates (#599): the ones that need neither Factorio nor Blender, so a hosted runner
 # can run them. Every other gate starts the game and runs only where a person starts it -- see
-# scripts/run-gates.ps1. No gate's -SelfTest runs here, the same as there. The body check below is
-# not one of those gates, and its -SelfTest runs here and not there. Four tools under
-# tools/ are not gates and have a --self-test that is all that checks them; those run here, as
-# they do there (#659, #787, #927). So does models/test_rf_blender.py, the render's and the kit's
-# arithmetic, which needs no Blender and runs as a script of its own (#810, #803). Two more
-# tools' self-tests, mesh-overlap and compare-sheets, run there and not here: this runner has no
-# Blender, and its Python no Pillow (#850, #853). The self-tests of the eight session hooks wired
-# from vendor/ run here and not there (#861): none is a gate, and each needs its wiring read. So
-# does the self-test of the commit-msg hook's dated-line check (#913), which is not a gate either.
+# scripts/run-gates.ps1. Of the gates' self-tests one runs here, run-gates.ps1's own, in a job of
+# its own (#930): its halves are the only test of the pre-commit hook's refusal during a live run,
+# and after #887 broke one of them nothing said so for three weeks (#923). No other gate's -SelfTest
+# runs here, and run-gates.ps1 runs none. The body check below is not one of those gates, and its
+# -SelfTest runs here and not there. Four tools under tools/ are not gates and have a --self-test
+# that is all that checks them; those run here, as they do there (#659, #787, #927). So does
+# models/test_rf_blender.py, the render's and the kit's arithmetic, which needs no Blender and runs
+# as a script of its own (#810, #803). Two more tools' self-tests, mesh-overlap and compare-sheets,
+# run there and not here: this runner has no Blender, and its Python no Pillow (#850, #853). The
+# self-tests of the eight session hooks wired from vendor/ run here and not there (#861): none is a
+# gate, and each needs its wiring read. So does the self-test of the commit-msg hook's dated-line
+# check (#913), which is not a gate either.
 #
 # The pull request's body is checked by the shared pr-body-check.ps1 (#730): the pr template's
 # three headings and, since #753, its four markers, no commit cited that is not on main, and no
@@ -88,6 +91,20 @@ jobs:
       - name: models/test_rf_blender.py
         if: ${{ !cancelled() }}
         run: python3 models/test_rf_blender.py
+
+  run-gates-self-test:
+    name: run-gates.ps1 -SelfTest
+    if: github.event.action != 'edited'
+    # Windows for the pwsh job's reason. It starts no game: its gates are stand-ins, and the
+    # halves that test the hook commit in a scratch repository through .githooks (#930).
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true
+      - name: run-gates.ps1 -SelfTest
+        shell: pwsh
+        run: ./scripts/run-gates.ps1 -SelfTest
 
   pwsh:
     name: ship-check and commit-check
