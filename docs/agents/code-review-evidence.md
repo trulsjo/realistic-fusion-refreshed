@@ -197,6 +197,13 @@ done; the panel then raised the gap.
 | #919 | #873's brief, under *Desired behavior*: section 15's stand-in "gets the same comparison" | 1: the stand-in was said to compare the game with the floor, "though it has no info.json and compares nothing". The claim was corrected | the panel's finding F: the comparison was built |
 | #920 | #882's goal, that something records what makes the Agent tool refuse, and a criterion asking for the refusal texts and lock lines | 11: a commit's subject "names a cause the note does not find". The subject was reworded | the panel's finding A: `Closes #882` became `Refs #882` |
 
+What the review panel of #939, the pull request that added the item, found in its wording on
+2026-12-25:
+
+- **An item given as not due yet.** The first wording gave such an item no end, and nobody to
+  confirm what met it, so one that was never met would have stood as listed: a fourth way round the
+  three things that settle an unmet item.
+
 ### Cases the second rule carried until 2026-12-23
 
 Moved word for word when `code-review.md` was shortened, each under the rule it was beside. The

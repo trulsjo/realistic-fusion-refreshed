@@ -137,8 +137,11 @@ code](code-review-evidence.md#measured-not-assumed-230-328-and-329).
   a finding, though the pull request says that it is unmet.** One of three things settles it: the
   work is done; the pull request says `Refs #N` in place of `Closes #N`; or a comment of Truls's on
   the ticket allows it. Disclosing the item settles nothing, and neither does rewording a claim to
-  match what was built. An item that can be met only once the pull request is open, or after the
-  last fix commit as the history line below, is listed as not due yet, with when it is due. The
+  match what was built. An item that can be met only later, once the pull request is
+  open or after the last fix commit as the history line below, but before the body is last edited,
+  is listed as not due yet, with when it is due. The pre-PR reviewer confirms what met it, but for a
+  gate's pass, which the body quotes. One still unmet at that edit is an unmet item, and one due
+  only after it is unmet from the start. The
   pre-PR reviewer checks this.
 
 **The fixed state is reviewed, not just the original** (#592). A confirmation by the reviewer that

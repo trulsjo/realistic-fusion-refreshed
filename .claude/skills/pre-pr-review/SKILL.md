@@ -103,13 +103,14 @@ running after step 6: that section has more for it to do. Step 7 is done after t
    > ticket's acceptance criteria name.
    >
    > The branch claims to resolve `<#n, #n>`. Read each with the **Read an issue** command in
-   > `docs/agents/issue-tracker.md`, and list what it asks for: its goal, each acceptance
-   > criterion, each ruling of Truls's on it, and each item under its triage brief's *Desired
-   > behavior*, or under its body's *Proposal* where it has no triage brief. Your report gives each
-   > item as met or unmet, with what shows it: a place in the diff, or an output you were handed.
-   > An unmet item is a finding though the body says that it is unmet, unless one of the three
-   > things the second rule names settles it (#928). One that can be met only once the pull request
-   > is open, or after the last fix commit, you give as not due yet, with when it is due.
+   > `docs/agents/issue-tracker.md`, and list what it asks for: its goal, each acceptance criterion,
+   > each ruling of Truls's on it, and each item under its triage brief's *Desired behavior*, or
+   > under its body's *Proposal* where it has no triage brief. Your report gives each item as met or
+   > unmet, with what shows it: a place in the diff, or an output you were handed. An unmet item is
+   > a finding though the body says that it is unmet, unless one of the three things the second rule
+   > names settles it (#928). One that can be met only once the pull request is open, or after the
+   > last fix commit, you give as not due yet, with when it is due. One due only after the body's
+   > last edit is unmet.
    >
    > If the branch resolves more than one ticket and the evidence is `ship-check.ps1` alone, confirm
    > that every path `git diff --name-only --no-renames origin/main...HEAD` prints ends in `.md`.
@@ -437,6 +438,10 @@ running after step 6: that section has more for it to do. Step 7 is done after t
    (#716), from the rule's wording at the head. Commit it, run `scripts/ship-check.ps1`, and send
    its diff to the reviewer as step 4 sends a fix, and wait for the answer: a finding in it is fixed
    and confirmed before the reading below, which is made on the head after it.
+
+   **Send the reviewer what met each item it gave as not due yet** (#928), in the message above
+   where there is one, and wait for its answer. A gate's pass that the body quotes needs none. An
+   item still unmet is settled by one of the three things the rule names before the body is sent.
 
    These lines list what the rule names:
 
