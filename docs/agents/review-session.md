@@ -64,7 +64,9 @@ is written is in `code-review.md`, under *What the writer checks*.
 **A reason in the body does not settle a finding that an item of a closed ticket is unmet** (#928).
 `code-review.md`, under *What a reviewer checks*, has the three things that do. A finding whose fix
 rewords a claim leaves the item unmet where the ticket asked for the thing the claim described, and
-the reviewer that confirms the fix holds it to those three.
+the reviewer that confirms the fix holds it to those three. An item the reviewer lists as not due
+yet gets, under the pull request's `## Pre-PR review` and before the body is last edited, a line on
+what met it.
 
 **Two kinds of fix are put to Truls before they are written, whichever pass raised the finding**
 (#782), and no others:
@@ -136,7 +138,7 @@ names nothing, and for a finding about a commit message itself.
 **The body follows the shared
 [`pr-body-convention.md`](../../vendor/grado-factorio-tools/docs/pr-body-convention.md)** (#864),
 which says how a branch commit is named. The body check runs before the first `gh pr create` and
-every `gh pr edit` after it. Below its `Closes #<n>` lines the body holds, in this order:
+every `gh pr edit` after it. Below its `Closes #<n>` or `Refs #<n>` lines the body holds, in this order:
 
 1. **`## Summary`, `## Evidence` and `## Merge Danger`, filled by invoking the
    `mattpocock-skills:pr` skill** before the first `gh pr create` (#738). Where it is not installed
@@ -144,7 +146,8 @@ every `gh pr edit` after it. Below its `Closes #<n>` lines the body holds, in th
    **Before:** and **After:** under Evidence, and **Door:** and **Blast Radius:** under Merge
    Danger. The body check fails one missing any of those four markers (#753).
 2. **The review sections: `## Pre-PR review`, with every finding** (#610), each with whether it was
-   fixed, and one left unfixed with the reason; and what the plugin pass adds.
+   fixed, and one left unfixed with the reason; what met each item of a ticket that was not due yet
+   (#928); and what the plugin pass adds.
 
 **It also holds the main session's own cost** (#670), which goes in neither table of
 `review-figures.md`: its requests, their tokens summed, the share that is cache reads, and the
