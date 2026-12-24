@@ -109,7 +109,7 @@ comment-line check, the four AST lints, the line-citation and cited-commit check
 in, so run it from the repository root.
 
 **`scripts/run-gates.ps1` runs them all in one step** (#567): the Lua suites, the `--self-test` of
-five scripts under `tools/` that are not gates, three of which the workflow also runs and two of
+six scripts under `tools/` that are not gates, four of which the workflow also runs and two of
 which need
 Blender or Pillow (#850, #853),
 `models/test_rf_blender.py` (#810), `ship-check.ps1`, the default `load-check.ps1` and every
@@ -142,8 +142,8 @@ whole-tree checks from the tools submodule (#863) -- no line-number citation of 
 no cited commit `origin/main` does not reach outside the record pages, which nothing else checks
 now that #865 deleted `ship-check.ps1` sections 7 and 17, and seven of the eight wrapped files'
 width, which section 12 holds for all eight -- and the `--self-test` of the
-three of those scripts under `tools/` that need nothing installed into Python,
-`review-usage.py`, `rewrap.py` and `review-coverage.py`, and
+four of those scripts under `tools/` that need nothing installed into Python,
+`review-usage.py`, `rewrap.py`, `review-coverage.py` and `session-records.py`, and
 `models/test_rf_blender.py`. **It
 can also be started by hand on any branch** with `gh workflow run gates.yml --ref <branch>` (#813),
 which runs what a push to `main` runs less the commit check. **It

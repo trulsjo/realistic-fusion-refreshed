@@ -23,9 +23,10 @@
     WHAT IT RUNS, in this order:
 
       the Lua suites           every tests/test-*.lua, with `lua` from PATH
-      five tools' self-tests   tools/review-usage.py, rewrap.py, review-coverage.py,
-                               mesh-overlap.py and compare-sheets.py, each with --self-test and
-                               `python` from PATH (#659, #787, #850, #853, #865)
+      six tools' self-tests    tools/review-usage.py, rewrap.py, review-coverage.py,
+                               session-records.py, mesh-overlap.py and compare-sheets.py, each with
+                               --self-test and `python` from PATH (#659, #787, #850, #853, #865,
+                               #927)
       test_rf_blender          models/test_rf_blender.py, with `python` from PATH and no
                                argument: the render's arithmetic, without Blender (#810)
       ship-check.ps1           no game
@@ -49,8 +50,8 @@
     ignores one left by a run stopped from outside. An edit with no commit is not refused, and
     the fingerprint above stays the guard against it.
 
-    THE FIVE TOOLS ARE NOT GATES, and a self-test is all that checks each. None of them runs in
-    any gate: each is run by hand by the session that needs it. The first three need Python and
+    THE SIX TOOLS ARE NOT GATES, and a self-test is all that checks each. None of them runs in
+    any gate: each is run by hand by the session that needs it. The first four need Python and
     nothing installed into it. mesh-overlap.py's needs Blender, found the way
     tools/render-machine.py finds it, and compare-sheets.py's needs Pillow; a missing one fails
     that self-test with a message rather than skipping it, and neither runs in gates.yml, whose
@@ -58,7 +59,7 @@
 
     MODELS/TEST_RF_BLENDER.PY IS A GATE OF ITS OWN (#810). It pins the arithmetic the rendered
     sheets are declared from, and since #809 it is the self-test of #800's footprint-edge check.
-    It touches no bpy, so it needs Python and nothing installed, the same as the first three tools.
+    It touches no bpy, so it needs Python and nothing installed, the same as the first four tools.
 
     WHAT IT DOES NOT RUN. No probe: a probe asserts nothing, and exit 0 from one means it reported.
     No -SelfTest of any gate, and not load-check.ps1 -FromZips, locale-check.ps1 or name-check.ps1:
@@ -279,7 +280,7 @@ foreach ($suite in Get-ChildItem (Join-Path $repoRoot 'tests') -Filter 'test-*.l
     $gates += @{ Name = $suite.BaseName; Exe = 'lua'; Arguments = @($suite.FullName) }
 }
 # Named and not found: most of tools/*.py have no --self-test, and would read it as a file name.
-foreach ($tool in 'review-usage', 'rewrap', 'review-coverage', 'mesh-overlap', 'compare-sheets') {
+foreach ($tool in 'review-usage', 'rewrap', 'review-coverage', 'session-records', 'mesh-overlap', 'compare-sheets') {
     $gates += @{ Name = $tool; Exe = 'python'
                  Arguments = @((Join-Path $repoRoot "tools/$tool.py"), '--self-test') }
 }
