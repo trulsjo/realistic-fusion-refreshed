@@ -61,6 +61,11 @@ with the reason.
 left with its reason written in the pull request's body.** What a fix is checked against before it
 is written is in `code-review.md`, under *What the writer checks*.
 
+**A reason in the body does not settle a finding that an item of a closed ticket is unmet** (#928).
+`code-review.md`, under *What a reviewer checks*, has the three things that do. A finding whose fix
+rewords a claim leaves the item unmet where the ticket asked for the thing the claim described, and
+the reviewer that confirms the fix holds it to those three.
+
 **Two kinds of fix are put to Truls before they are written, whichever pass raised the finding**
 (#782), and no others:
 
