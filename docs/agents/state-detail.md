@@ -784,5 +784,6 @@ One line for each change to a gate, newest last, with its date and its ticket.
   `.audit`, is proven refused too.
 - 2026-12-24, #930: the workflow runs `run-gates.ps1 -SelfTest` in a job of its own, on
   `windows-latest`, so a change that breaks one of its halves is reported on the pull request. #887
-  had broken `commit-refused-during-run` on 2026-11-16, and nothing ran it until 2026-12-07 (#923).
-  No other gate's `-SelfTest` runs there, and `run-gates.ps1` still runs none.
+  had broken `commit-refused-during-run` on 2026-11-16, and it was first noticed on
+  2026-12-07, in a run by hand (#923). No other gate's `-SelfTest` runs there, and
+  `run-gates.ps1` still runs none.
