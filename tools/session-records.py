@@ -189,6 +189,7 @@ def read(path):
                         known = {**base, "places": set(), "tag": tag, "text": words}
                         arrivals.append(known)
                     known["places"].add(place)
+                    known["version"] = known["version"] or base["version"]
                     known["time"] = min(filter(None, (known["time"], base["time"])), default=None,
                                         key=moment)
     return {"calls": calls, "results": results, "bad": bad, "odd": odd, "mangled": mangled,
@@ -434,6 +435,10 @@ def self_test():
         expect("an earlier file is named only where one stands", "still stands" in said, False)
         _, _, _, said = run("all", "--text=Probe")
         expect("an earlier file left standing is said", "still stands: " in said, True)
+
+        _, text, _, _ = on("version", [json.dumps({**queued, "timestamp": "2026-01-02T03:03:00Z"}),
+                                       line("user", "3:01.000", notice.format("a"))], "--text=probe")
+        expect("the version of a notice queued first", "Claude Code  9.9.9\n" in (text or ""), True)
 
         expect("exit with no selection", run("bare")[0], 2)
         expect("exit for a name that is a path", run("a/b", "--text=probe")[0], 2)
