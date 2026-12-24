@@ -63,7 +63,8 @@ The procedure's parameters, each as it holds here (#864):
   tickets, or `scripts/ship-check.ps1` alone on a markdown-only one, as the *State* section of
   `CLAUDE.md` says, with the output of each command a ticket's acceptance criteria name. The
   reviewer is handed their output.
-- **Raw output:** a probe's last report in `.probe-reports/`; a rig's in `.rig-reports/`.
+- **Raw output:** a probe's last report in `.probe-reports/`; the records file there of a probe run
+  in a session (#927); a rig's report in `.rig-reports/`.
 - **Test claims:** a gate's `-SelfTest`, by its halves' names; a planted change, as the third rule
   says.
 - **Where recorded:** the pull request's body, under `## Pre-PR review`, for the pre-PR review;
@@ -238,7 +239,9 @@ the rule's reasons and leaves out nothing the rule requires.
 
 **A figure from a probe is checked against the probe's report, and the reviewer does not start the
 game for it** (#589). A report whose arguments, date or game version are not the ones the note gives
-is not that figure's evidence.
+is not that figure's evidence. **A probe run in a session, by its own commands or agent spawns, has
+a records file in place of a report** (#927), which the note names, and a figure from one with no
+such file behind it is a finding.
 
 **A commit body takes its reason from the ticket, and leaves what the change says to the diff**
 (#671), on every commit from the first. It says why the change was made, cites the ticket, and names

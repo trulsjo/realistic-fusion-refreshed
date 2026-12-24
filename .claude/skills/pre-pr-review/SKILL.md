@@ -48,7 +48,10 @@ running after step 6: that section has more for it to do. Step 7 is done after t
 
    - a branch that records measurements: the raw output of each probe a figure came from. That
      is a copy of the probe's report in `.probe-reports/` (#589), whose arguments, date and game
-     version are the ones the note gives. Where they are not, run the probe again first;
+     version are the ones the note gives. Where they are not, run the probe again first. For a
+     probe run in a session it is a copy of its records file there (#927), never the whole
+     transcript; where there is none, make it with `tools/session-records.py` and name it in the
+     note first;
    - any other branch: the output of the gates that were run — `scripts/run-gates.ps1` when the
      branch combines more than one ticket, with step 6's line for it where the body will quote
      it (#903), otherwise the gates the change touches. A
