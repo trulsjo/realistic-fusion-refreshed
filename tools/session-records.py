@@ -14,7 +14,8 @@ WHAT IS CHOSEN: each tool call and each notice from an agent that the selection 
 
     --from, --to   a time, `2026-12-07T16:18:46`, in UTC as the transcript's are unless it names
                    an offset. A call is placed by when it was made, a notice by when it arrived.
-                   Both ends are in the window, and either can be left out.
+                   Both ends are in the window, and either can be left out. A `--to` on a whole
+                   second takes in all of that second.
     --text         words, matched as typed, upper and lower case apart, in a call's name, input
                    or result, or in a notice. Given more than once, any of them is enough.
 
@@ -56,7 +57,7 @@ import re
 import shlex
 import sys
 import tempfile
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 REPORTS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                        ".probe-reports")
@@ -159,6 +160,8 @@ def read(path):
 def choose(found, start, end, texts):
     """The entries the selection holds, in order, and how many had no time to place them by."""
     chosen, untimed = [], 0
+    if end and not end.microsecond:
+        end += timedelta(microseconds=999999)
     entries = [(c, c["name"] + "\n" + spelt(c["input"]) + "\n" + (r["text"] if r else ""), r)
                for c, r in ((c, found["results"].get(i)) for i, c in found["calls"].items())]
     entries += [(notice, notice["text"], None) for notice in found["notices"]]
@@ -341,6 +344,14 @@ def self_test():
                                         line("user", None, notice.format("a"), timestamp=early)],
                             "--text=probe")
         expect("the earliest of a notice's times", heads, [(f"notice, {early}", 1)])
+
+        _, _, heads, _ = on("second", [line("assistant", "3:00.500", call("s1", "probe")),
+                                       line("assistant", "3:01.000", call("s2", "probe"))],
+                            "--to=2026-01-02T03:03:00")
+        expect("what a --to on a whole second chose", [n for _, n in heads], [1])
+        _, _, heads, _ = run("fraction", "--to=2026-01-02T03:03:00.400",
+                             source=os.path.join(d, "second.jsonl"))
+        expect("what a --to with a fraction chose", heads, [])
 
         expect("exit with no selection", run("bare")[0], 2)
         expect("exit for a name that is a path", run("a/b", "--text=probe")[0], 2)
