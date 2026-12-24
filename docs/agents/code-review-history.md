@@ -633,3 +633,12 @@ One line for each, newest last. The passages above are not edited.
   on what the pass is cited for. A run of many gates has an entry for each gate that reads the
   change and one for the rest. The rule is on `code-review.md`, under *What a reviewer checks*, and
   steps 3, 4 and 7 of `/pre-pr-review` carry it out. No gate reads it.
+- **2026-12-24, #933: the pre-PR findings cell is filled before the last gate run, and the gate run
+  a body quotes for the head is made after the last fill.** The fill is a commit, so a run made
+  before it is not the head's. On #931 that cost a round of review and one more full run. Truls
+  chose on the retrospective of 2026-12-11 that the skill states the order, and not that the fill is
+  left out of the key a run's log is named for; #933 records it. The branch's pre-PR review found
+  that the first wording let a run start once a stale cell had to be filled again. It found too that
+  the order stood in the step alone, and the session gave it a sentence on `review-session.md`, as
+  #884's rule was given one on its page. The rule is there, under *The reading after the last fix
+  commit*, and step 7 of `/pre-pr-review` carries it out. No gate reads it.
