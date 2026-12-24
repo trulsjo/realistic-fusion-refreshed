@@ -108,8 +108,8 @@
     marker naming a process that has exited and requires the commit to go through, the hook saying
     the marker was stale. Since #932 `commit-refused-no-pathconv` and `stale-marker-no-pathconv` run
     those two again with MSYS_NO_PATHCONV=1 set, where a hook that hands pwsh its directory as
-    /c/... has every commit refused: the first reaches pre-commit alone, and the second commit-msg
-    too.
+    Git Bash writes it, /c/... for one, has every commit refused: the first reaches pre-commit
+    alone, and the second commit-msg too.
 
 .EXAMPLE
     pwsh -File scripts/run-gates.ps1
@@ -202,10 +202,16 @@ if ($SelfTest) {
 
     function Invoke-WithoutPathConversion([scriptblock] $Body) {
         <#  Runs a half with MSYS_NO_PATHCONV=1, where Git Bash hands pwsh a hook's /c/... path as
-            it stands (#932), and puts the variable back as it was.  #>
+            it stands (#932), and puts the variable back as it was. A string the half returns is
+            said to be from such a run. Anything else goes on as it is, so a half that returns
+            nothing, or more than its one string, still fails in the runner.  #>
         $before = $env:MSYS_NO_PATHCONV
         $env:MSYS_NO_PATHCONV = '1'
-        try { & $Body } finally { $env:MSYS_NO_PATHCONV = $before }
+        try {
+            & $Body | ForEach-Object {
+                if ($_ -is [string] -and $_.Trim()) { "with MSYS_NO_PATHCONV=1, $_" } else { $_ }
+            }
+        } finally { $env:MSYS_NO_PATHCONV = $before }
     }
 
     $commitRefused = {
@@ -287,10 +293,10 @@ if ($SelfTest) {
         @{ Name = 'commit-refused-during-run'; Body = $commitRefused }
         @{ Name = 'stale-marker-ignored'; Body = $staleIgnored }
         @{ Name = 'commit-refused-no-pathconv'; Body = {
-            "with MSYS_NO_PATHCONV=1, $(Invoke-WithoutPathConversion $commitRefused)"
+            Invoke-WithoutPathConversion $commitRefused
         } }
         @{ Name = 'stale-marker-no-pathconv'; Body = {
-            "with MSYS_NO_PATHCONV=1, $(Invoke-WithoutPathConversion $staleIgnored)"
+            Invoke-WithoutPathConversion $staleIgnored
         } }
     ) } finally { Remove-Item -Recurse -Force $temp -ErrorAction SilentlyContinue }
     Write-Host '-SelfTest: PASS' -ForegroundColor Green
