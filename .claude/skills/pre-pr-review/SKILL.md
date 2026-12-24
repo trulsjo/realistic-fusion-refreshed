@@ -147,8 +147,9 @@ running after step 6: that section has more for it to do. Step 7 is done after t
    > finding. An entry in the first list with no failing run is a finding, and so is one in the
    > second with none of the three. Look for the failing run in the evidence you were handed first.
    > Only where it holds none may you plant the revert yourself, in your own worktree as below. Mark
-   > each entry `run`, where you ran it, `read`, where you read the author's, or `none`, where there
-   > is no failing run.
+   > each entry `run`, where you ran the failing run, `read`, where you read the author's,
+   > `refuses`, where the answer is what the check would have refused, `cannot fail`, where it is
+   > why the check could not have failed, or `none`, where it has no answer and is a finding.
    >
    > A claim in the diff about a Factorio API class, method, parameter or attribute is checked
    > in the game's own reference (#793): `runtime-api.json` and `prototype-api.json` in the
