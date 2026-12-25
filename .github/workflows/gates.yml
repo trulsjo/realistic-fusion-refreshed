@@ -14,8 +14,8 @@
 # hook's dated-line check (#913), which is not a gate either.
 #
 # The pull request's body is checked in pr-body.yml (#730, #930), and `edited` is not among the
-# triggers here: a run started by an edit of the body would skip each job below, and the pull
-# request's checks list then shows "skipping" over the result each had.
+# triggers here. While it was, a condition on each job below skipped it on such a run, and the pull
+# request's checks list then showed "skipping" over the result each had.
 #
 # workflow_dispatch starts it by hand on any branch, with no pull request (#813), so a planted
 # proof runs on a throwaway branch and never on one that merges. It runs what a push to main runs,
