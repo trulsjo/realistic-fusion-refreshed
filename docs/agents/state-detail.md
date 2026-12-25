@@ -775,3 +775,9 @@ One line for each change to a gate, newest last, with its date and its ticket.
   error is marked; that a notice counts only where a turn, the queue or an attachment opens with
   it, once where another line repeats it, with the version of any of its lines; and that a name
   of dots is refused.
+  After the confirmation of the panel's fixes it proves too that a text that only a call's repeat or
+  its name holds chooses the call, and one that runs from one part of a call into another does not;
+  that a repeat whose input has its keys in another order is not said to differ, and one with a
+  number turned into a string is; that a `--to` ending in `.000` ends there, and the file's head
+  gives a `--to` back with the fraction it was given; and that a malformed session, version or text
+  is said, in a result, a turn, a queue's line or an attachment.
