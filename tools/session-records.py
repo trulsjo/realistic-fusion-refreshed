@@ -44,8 +44,9 @@ and exits 1, and names an earlier file of that name it leaves. Half of a surroga
 
 WHAT IT CANNOT SEE: what a subagent did, which is in its own transcript under `subagents/`, and
 which can be given to this script in its turn. A result the harness cut short and saved to a file
-of its own, which it copies as the session was shown it. And whether a sentence in a note says
-more than the records do.
+of its own, which it copies as the session was shown it. Who wrote a turn: one that a person opens
+with a pasted notice tag is copied as an agent's notice, since the words alone are read. And whether
+a sentence in a note says more than the records do.
 
 `--self-test` builds a transcript in a temporary directory and exits non-zero when what is copied
 from it is not what was put there. It is run by scripts/run-gates.ps1 and by
