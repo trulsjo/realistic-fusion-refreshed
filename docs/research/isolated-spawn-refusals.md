@@ -6,16 +6,17 @@ though `herdr-core.exe` was the last of the ancestors its shell listed. **A clai
 
 **Added 2026-12-25** ([#926](https://github.com/trulsjo/realistic-fusion-refreshed/issues/926)):
 *Two refusals on #935's pass, and the spawn times of twelve passes*, which names records files of its
-own, and what *What it suggests for `/plugin-pass` step 2* says in the light of it. Neither inference
-the note marks as untested has been probed since. Truls decided on 2026-12-24, on #926, that neither
-is, and that `/plugin-pass` records each later refusal on #882 instead; the rule is in
-`docs/agents/plugin-pass.md`.
+own, and what *What it suggests for `/plugin-pass` step 2* says in the light of it. #926 asked about
+two untested inferences: that a checkout is what keeps a reviewer's worktree, and that a git command
+run in a worktree as it is torn down can cause a later refusal. Truls decided there on 2026-12-24
+that neither is probed, and that `/plugin-pass` records each later refusal on #882 instead; the rule
+is in `docs/agents/plugin-pass.md`.
 
 ## The question
 
 The plugin pass spawns five reviewers with `isolation: "worktree"`. By the passes' rows in
-`docs/agents/review-figures.md`, on most passes since #870 one or more of those spawns was refused,
-and the refused place has moved: the fifth on #876, #881, #887 and #889, the second, fourth and
+`docs/agents/review-figures.md`, on seven of the eleven passes from #870 to #916, the last before
+the probe, one or more of those spawns was refused, and the refused place moved: the fifth on #876, #881, #887 and #889, the second, fourth and
 fifth on #870, the first and fifth on #916, the third on #901. By the same rows, other passes
 spawned five in one message and had none refused: #890, #894, #906 and #911. #882's body holds
 the refusal on #881's pass, "its git identity could not be verified", and the lock line that
@@ -283,16 +284,24 @@ on 2026-12-23. The other three made for this section hold what names the passes'
   Refusing to use C:\src\factorio\realistic-fusion-refreshed\.claude\worktrees\agent-a293b6084afbf1553 as an isolation worktree: git could not be run to resolve it, so its git identity could not be verified. Isolation is refused rather than assumed — recreate the worktree (or remove the corrupt .git entry) and retry.
   ```
 
+The first has the wording #882's comment quotes from #901's pass, and the second the wording #882's
+body quotes from #881's.
+
 What the session had run before each:
 
 - **Before the first**, `git worktree list` and `git branch --list "worktree-agent-*"`, in the
   command called at 19:53:13, printed the main checkout alone and no branch. The session's only
   calls between that command and the refusal were the five spawns, so it had run nothing in a
   worktree of the pass. What the reviewers already started ran in their own is in their transcripts,
-  which were not read. `.claude/worktrees/` and `.git/worktrees/` were not listed, so a leftover
-  folder that git no longer names is not ruled out.
-- **Before the retry**, in the command called at 19:55:33, the session ran `git status --short` and
-  `git rev-parse HEAD` in the first refused worktree. Git answered both: no change, and
+  which were not read. `.claude/worktrees/` and `.git/worktrees/` were not listed before the first
+  spawn. Read later, neither showed a leftover: at 19:55:33 `.git/worktrees/` held the entries of
+  the pass's own five worktrees and no `.git/*.lock` existed, and at 20:08:50
+  `.claude/worktrees/agent-*` matched the pass's own six folders. That leaves open a leftover gone
+  by those reads, or a folder there of another name.
+- **Before the retry**, in the command called at 19:55:33, the session ran
+  `git worktree list --porcelain`, the two listings of `.git/` just named, and, in the first refused
+  worktree, a listing of its files, a read of its `.git` file, `git status --short` and
+  `git rev-parse HEAD`. Git answered both there: no change, and
   `028d38506480f56b83477018eddfea19e97a02fe`, which was not the pull request's head. The worktree was
   on its `worktree-agent-` branch, with the lock line of the session's own `claude.exe`.
 
@@ -332,9 +341,10 @@ These suggestions are not decisions. Step 2 is not changed here.
   request's head and reads the change, on the two passes above for 45 to 153 seconds. A probe
   agent did neither, and by their completion notices ran for 15.2 to 30.2 seconds. The refusal may
   depend on one of those, and this probe cannot say which.
-- **One thing the probe did see is close to two refusals.** #901's said, as #882's comment on
+- **One thing the probe did see is close to three refusals.** #901's said, as #882's comment on
   that pass quotes it, that "the protected checkout C:/src/factorio/realistic-fusion-refreshed has
-  git metadata that could not be resolved", and to "remove the corrupt .git entry"; #916's row
+  git metadata that could not be resolved", and to "remove the corrupt .git entry"; #935's first
+  said the same; #916's row
   says the two refused worktrees held no checkout. Round 1a left a `.git` file naming metadata
   that was gone, in the two worktrees the session had read while they were being removed, by the
   harness as Results infers: in agent worktrees, not in the protected checkout #901's names.

@@ -105,7 +105,7 @@ it. They are outside the repository, so a worktree does not lack them."
    ```
    git worktree list --porcelain
    git branch --list "worktree-agent-*"
-   python -c "import os, sys; [print(d, os.listdir(d) if os.path.isdir(d) else 'absent') for d in sys.argv[1:]]" .claude/worktrees .git/worktrees
+   python -c "import os, sys; [print(d, os.listdir(d) if os.path.isdir(d) else 'absent') for d in sys.argv[1:]]" .claude/worktrees "$(git rev-parse --git-common-dir)/worktrees"
    ```
 
    Done when the six have been read, and that listing printed where the pass uses isolation.
@@ -221,21 +221,25 @@ it. They are outside the repository, so a worktree does not lack them."
    `origin/main`, and a branch `-d` refuses are left, and the pull request's body names each one
    left and why.
 
-   **Where an isolated spawn of this pass was refused, post a comment on #882** (#926) with
-   `gh issue comment 882 --body-file`. With none refused, post nothing. The spawns' times come from
-   the session's transcript, which is beside the directory step 6 names, as `<session id>.jsonl`:
+   **Where the Agent tool itself refused an isolated spawn of this pass, post a comment on #882**
+   (#926) with `gh issue comment 882 --body-file`. With none so refused, post nothing. The first
+   line below prints a line for each pass recorded there so far, #935's included, so the count of
+   its lines before this comment is posted is this pass's number. The second gets the spawns' times
+   from the session's transcript, which is beside the directory step 6 names, as
+   `<session id>.jsonl`. Both run unchanged in Git Bash and in PowerShell:
 
    ```
+   gh issue view 882 --json comments --jq '.comments[].body | scan("Refused isolated spawns: the plugin pass on #[0-9]+")'
    python tools/session-records.py "<transcript>" isolated-spawns-<n> "--text=plugin pass #<n>: "
    ```
 
-   The file it writes has each spawn's call time, its result's time and a refusal's text. The
+   The file the second writes has each spawn's call time, its result's time and a refusal's text. The
    comment is:
 
    ```
    ### Refused isolated spawns: the plugin pass on #<n>, <date>
 
-   Pass <1, 2 or 3> of the three after #935's. Claude Code <version>.
+   Pass number <the count> with a refusal after #935's. Claude Code <version>.
 
    | Spawn | Called (UTC) | Returned after | Refused |
    |---|---|---|---|
@@ -248,7 +252,7 @@ it. They are outside the repository, so a worktree does not lack them."
    Records: `.probe-reports/isolated-spawns-<n>.txt`, on one machine and in no commit.
    ```
 
-   Where it is pass 3, tell the user that #882's question is due.
+   Where the number is 3, tell the user that #882's question is due.
 
 5. **Check eligibility again** with step 1's second line, and **post two comments** with
    `gh pr comment <n> --body-file`. The first:
