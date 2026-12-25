@@ -142,17 +142,17 @@ running after step 6: that section has more for it to do. Step 7 is done after t
    > is said to hold, and for each the run in which the check, unchanged, fails on it with that one
    > thing broken or taken out. List each passing run the draft of the body or a commit message
    > cites as evidence. Each entry gives one of three: the run that fails with the change reverted;
-   > for prose or help text, or for configuration where no revert
-   > applies, what the check reads of the change and what in it the
-   > check would have refused; or what the check reads and why it could not have failed on this
-   > change, and then citing it as evidence for the change is a finding. A thing in the first list
-   > with no such run is a finding, and so is an entry in the second with none of the three. A run
-   > of many gates quoted in one line has an entry for each gate that reads the change, and one for
-   > the others together. Look for the failing run in the evidence you were handed first. Only where
-   > it holds none may you plant the revert yourself, in your own worktree as below. Mark each entry
+   > for prose or help text, or for configuration where no revert applies, what the check reads of
+   > the change and what in it the check would have refused; or what the check reads and why it
+   > could not have failed on this change, and then citing it as evidence for the change is a
+   > finding. A thing in the first list with no such run is a finding, and so is an entry in the
+   > second with none of the three. A run of many gates quoted in one line has an entry for each
+   > gate that reads the change, and one for the others together. Look for the failing run in the
+   > evidence you were handed first. Only where it holds none may you plant the revert yourself, in
+   > your own worktree as below. Mark each thing in the first list, and each entry in the second,
    > `run`, where you ran the failing run, `read`, where you read the author's, `refuses`, where the
    > answer is what the check would have refused, `cannot fail`, where it is why the check could not
-   > have failed, or `none`, where it has no answer and is a finding.
+   > have failed, or `none`, where there is no answer and it is a finding.
    >
    > A claim in the diff about a Factorio API class, method, parameter or attribute is checked
    > in the game's own reference (#793): `runtime-api.json` and `prototype-api.json` in the
