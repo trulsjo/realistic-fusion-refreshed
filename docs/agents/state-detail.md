@@ -791,8 +791,8 @@ One line for each change to a gate, newest last, with its date and its ticket.
   `run-gates.ps1` still runs none.
 - 2026-12-24, #932: `run-gates.ps1 -SelfTest` runs the two halves that commit through `.githooks`
   once more with `MSYS_NO_PATHCONV=1` set, as `commit-refused-no-pathconv` and
-  `stale-marker-no-pathconv`. With `pwd -W` in either hook put back to `pwd`, `pwsh` is handed
-  a path as Git Bash writes it, `/c/...` for one, which it cannot read, and the self-test
+  `stale-marker-no-pathconv`. With `pwd -W` in either hook put back to `pwd`, `pwsh` is handed a path
+  in the shell's own form, `/c/...` for one, unconverted, which it cannot read, and the self-test
   stops at one of the two: at the first for `pre-commit`, at the second for `commit-msg`, which a
   refused commit never reaches.
 - 2026-12-25, #930: the check of a pull request's body runs from a workflow file of its own,
