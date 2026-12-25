@@ -649,3 +649,13 @@ One line for each, newest last. The passages above are not edited.
   run is made for the body but a `ship-check.ps1` run for one that quotes it. The rule is there,
   under *The reading after the last fix commit*, and step 7 of `/pre-pr-review` carries it out. No
   gate reads it.
+- **2026-12-25, #947: Truls's verdict on the fourth rule's fourth revisit.** The plugin pass
+  stays on every pull request, and so does the verifier. Findings on the review's own records are
+  not counted apart, which settles what #724 left for this revisit. The rule is next revisited at
+  the fiftieth row after #943's, whatever the rows touch, in place of ten routine rows or five that
+  touch a mod. The revisit had been due since #743's row and nothing raised it, so `/plugin-pass`
+  now opens a ticket labelled `ready-for-human` when the next one is due. [Truls's comment on
+  #947](https://github.com/trulsjo/realistic-fusion-refreshed/issues/947#issuecomment-8074404304)
+  records the four, and that counting from the row after #943's is the session's reading. Truls was
+  shown sums and splits of the rows' figures, not each row's grade. The step's first wording took
+  #947 itself for the next revisit's ticket, and the branch's pre-PR review found it.
