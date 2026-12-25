@@ -132,7 +132,7 @@ own `-SelfTest` proves with stand-in gates that a failing gate is named and not 
 ## What the workflow runs
 
 The State section keeps what runs unattended, what stays manual and that the check is advisory.
-The rest of this passage is as it stood when it was moved here, and is not kept up: the workflow has
+The rest of this passage is as it stood on 2026-10-20 (#730), and is not kept up: the workflow has
 gained checks and self-tests since, and a second file, as the dated lines at the foot say.
 
 **One workflow runs four checks and four self-tests unattended** (#599, #659, #730).
