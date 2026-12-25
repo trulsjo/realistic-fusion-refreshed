@@ -95,10 +95,19 @@ def flat(content):
     return "\n".join(texts), other
 
 
+def texts_known(content):
+    """Whether each text block of a result's or a turn's content holds words."""
+    return not isinstance(content, list) or all(
+        isinstance(block.get("text", ""), str) for block in content
+        if isinstance(block, dict) and block.get("type") == "text")
+
+
 def known_shape(entry):
     """Whether a line's parts are of the types read() takes from them."""
     message, attachment = entry.get("message"), entry.get("attachment")
-    if not isinstance(message, (dict, type(None))) or not isinstance(attachment, (dict, type(None))):
+    if not all(isinstance(part, (dict, type(None))) for part in (message, attachment)):
+        return False
+    if not all(isinstance(entry.get(key), (str, type(None))) for key in ("sessionId", "version")):
         return False
     try:
         if entry.get("timestamp") is not None:
@@ -106,15 +115,19 @@ def known_shape(entry):
     except (TypeError, ValueError):
         return False
     content = (message or {}).get("content")
+    said = [content, entry.get("content"), (attachment or {}).get("prompt")]
     for block in content if isinstance(content, list) else []:
         kind = block.get("type") if isinstance(block, dict) else None
         if kind == "tool_use" and not (isinstance(block.get("id"), str)
                                        and isinstance(block.get("name"), str)
                                        and isinstance(block.get("input"), (dict, type(None)))):
             return False
-        if kind == "tool_result" and not isinstance(block.get("tool_use_id"), str):
-            return False
-    return True
+        if kind == "tool_result":
+            if not (isinstance(block.get("tool_use_id"), str)
+                    and isinstance(block.get("content"), (str, list, type(None)))):
+                return False
+            said.append(block.get("content"))
+    return all(texts_known(content) for content in said)
 
 
 def spelt(given):
@@ -405,13 +418,18 @@ def self_test():
                                                "input": ["probe"]}]),
                line("user", "1:00.000", [{"type": "tool_result", "content": "probe"}]),
                line("assistant", None, call("x", "probe"), timestamp="soon"),
-               json.dumps({"type": "attachment", "attachment": "probe"})]
+               json.dumps({"type": "attachment", "attachment": "probe"}),
+               line("user", "1:00.000", result("y", 42)),
+               line("user", "1:00.000", result("y", [{"type": "text", "text": None}])),
+               line("user", "1:00.000", [{"type": "text", "text": 42}]),
+               line("assistant", "1:00.000", call("z", "probe"), sessionId=["s-1"]),
+               line("assistant", "1:00.000", call("z", "probe"), version=9)]
         code, text, heads, _ = on("odd", [*odd, line("assistant", "1:00.000", call("y", "probe"))],
                                   "--from=2026-01-02T03:00:00", "--text=probe")
         expect("exit past lines of other shapes", code, 0)
-        expect("what stands beside lines of other shapes", [n for _, n in heads], [8])
-        expect("lines of other shapes are said", "7 line(s) of a shape this script does not know, not "
-               "read: line 1, 2, 3, 4, 5, 6, 7" in (text or ""), True)
+        expect("what stands beside lines of other shapes", [n for _, n in heads], [13])
+        expect("lines of other shapes are said", "12 line(s) of a shape this script does not know, "
+               "not read: line " + ", ".join(map(str, range(1, 13))) in (text or ""), True)
 
         two = [line("assistant", "1:00.000", call("r1", "probe")),
                line("user", "1:01.000", result("r1", "one")),
