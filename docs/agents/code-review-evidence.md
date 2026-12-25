@@ -226,6 +226,10 @@ or B on #919, or D on #931; I and M are on a check written after both.
   and `compare-sheets.py --self-test` passing as evidence for #924's fix, and on this machine both
   still passed with the fix removed. Each self-test then asserted its scratch repository's
   `core.hooksPath`, and fails without the line that sets it.
+- **A pass that fails for another reason.** The review panel of #940, the pull request that added
+  the item, gave a made-up case on 2026-12-25: a change that holds a fix and a repair of a Markdown
+  table. With the whole change reverted a gate goes red on the table, and shows nothing of the fix
+  it was cited for.
 
 ### Cases the second rule carried until 2026-12-23
 
