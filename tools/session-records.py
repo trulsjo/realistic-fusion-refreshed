@@ -145,7 +145,7 @@ def read(path):
         old = store.get(key)
         if old:
             others = old["others"] + [e["words"] for e in (old, new)]
-            differs = old["differs"] or old["words"] != new["words"]
+            differs = old["differs"] or old["given"] != new["given"]
             old.update(others=others, differs=differs)
             new.update(others=others, differs=differs)
         if old is None or (old["time"] is None and new["time"] is not None):
@@ -179,13 +179,16 @@ def read(path):
                 if not isinstance(block, dict):
                     continue
                 if block.get("type") == "tool_use":
+                    # As JSON, since 1, 1.0 and True are equal in Python, and keys have no order.
                     keep(calls, block["id"], {**base, "name": block.get("name"),
                                               "input": block.get("input"),
+                                              "given": json.dumps(block.get("input") or {},
+                                                                  sort_keys=True),
                                               "words": spelt(block.get("input"))})
                 elif block.get("type") == "tool_result":
                     text, other = flat(block.get("content"))
                     keep(results, block["tool_use_id"], {**base, "text": text, "other": other,
-                                                         "words": text,
+                                                         "words": text, "given": text,
                                                          "error": bool(block.get("is_error"))})
             if entry.get("type") == "api-request-blob" or entry.get("operation") == "remove":
                 continue        # each repeats a notice another line holds
@@ -498,6 +501,15 @@ def self_test():
         expect("a notice that a tool's output opens with", chose("output", [
             line("assistant", "4:00.000", call("a5", "x")),
             line("user", "4:01.000", result("a5", notice.format("a")))], "--text=probe"), [1])
+
+        words = "chosen call(s) that another line repeats with another input"
+        for what, one, two, wanted in (
+                ("in another order", {"a": 1, "b": 2}, {"b": 2, "a": 1}, False),
+                ("of another type", {"a": 1}, {"a": "1"}, True)):
+            made = [line("assistant", "1:00.000", [{**call("i1", "")[0], "input": given}])
+                    for given in (one, two)]
+            _, text, _, _ = on("input", made, "--text=a: 1")
+            expect(f"a repeated input {what} is said to differ", words in (text or ""), wanted)
 
         expect("exit with no selection", run("bare")[0], 2)
         expect("exit for a name that is a path", run("a/b", "--text=probe")[0], 2)
