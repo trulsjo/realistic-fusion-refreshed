@@ -243,11 +243,13 @@ running after step 6: that section has more for it to do. Step 7 is done after t
    > against each member. Where it was about an item of a ticket that is unmet, or its fix rewords a
    > claim about something a ticket asked for and does not do the thing, hold it, beyond the diff,
    > against the three things the second rule says settle an unmet item: the work in the diff, with
-   > the output that shows it, `<the file of each made since your review, or "none">`, the
-   > draft's lines, now `<its Closes and Refs lines>`, and Truls's comments on the ticket, `<the
-   > link to each made since your review, or "none">`. Then review every other added line in that
-   > diff as new work: a fix that adds a sentence adds a claim. Number any new finding on from your
-   > last, with no score. Reply with one line per finding.
+   > the output that shows it, `<the file of each made since your review, or "none">`, the draft's
+   > lines, now `<its Closes and Refs lines>`, and Truls's comments on the ticket, `<the link to
+   > each made since your review, or "none">`. Then review every other added line in that diff as
+   > new work: a fix that adds a sentence adds a claim. List each check or self-test half the diff
+   > adds, and each passing run cited since your lists were made, with the entry your first brief
+   > asks for (#929). Those passes: `<each, and where its output is, or "none">`. Number any new
+   > finding on from your last, with no score. Reply with one line per finding.
 
    **Do not send a list of what was done for each finding.** On #594 the reviewer was sent one,
    confirmed against the list, and passed a false sentence a fix had added. A finding left unfixed
@@ -489,16 +491,16 @@ running after step 6: that section has more for it to do. Step 7 is done after t
    step 5's `check` again (#781): a fix that only corrects a count is the only kind it may list
    now, so it lists no held fix (#891). Each it lists is named in the body as not confirmed.
 
-   **Give each check added and each pass cited since the reviewer made its lists an entry of the
-   same kind** (#929), under the `## Pre-PR review` heading, the last gate run's included.
+   **Give each pass cited since the reviewer's last confirmation an entry of the kind step 3's brief
+   asks for** (#929), under the `## Pre-PR review` heading, the last gate run's included.
 
    Done when the pull request's row on `review-figures.md` no longer holds the open marker, and the
    body has, under the `## Pre-PR review` heading, what met each item of a ticket the reviewer gave
-   as not due yet (#928), and, under the same heading, a line that names what was read again and the
-   head it was read on, the last one if a fix moved it, named as step 6 says (#730): `Read again on
-   "<the head's subject>": <each count and each quoted output, and that the commit messages were
-   read>`. The line names each fix that got no message, as not confirmed. The body is checked before
-   it is sent, as step 6 says.
+   as not due yet (#928), the entry of each pass cited since its last confirmation (#929), and,
+   under the same heading, a line that names what was read again and the head it was read on, the
+   last one if a fix moved it, named as step 6 says (#730): `Read again on "<the head's subject>":
+   <each count and each quoted output, and that the commit messages were read>`. The line names each
+   fix that got no message, as not confirmed. The body is checked before it is sent, as step 6 says.
 
 ## What this does not do
 
