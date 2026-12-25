@@ -484,12 +484,13 @@ running after step 6: that section has more for it to do. Step 7 is done after t
    **The fill comes before the last gate run** (#933), since its commit moves the head, and so does
    a fill made again. Fill the cell from the local draft of the body, whose findings table has the
    last confirmation in it, commit and push. A cell that already says what that table does needs no
-   commit. Then make the reading below, all but the gate run. Once it leaves nothing to commit, run
-   the gate the body quotes, on that head, as step 6 says, and send the body last. A run that fails
-   is not quoted for the head: its cause is fixed as a finding of this reading is, and this step is
-   run again. Start no such run for the body while a fix is still to be committed, or while the cell
-   is open or says other than that table, but for the `scripts/ship-check.ps1` run that step 6 asks
-   for where a body that quotes one is sent before then (#884).
+   commit. Then make the reading below, all but the gate run. Once it leaves nothing to commit, push
+   what it committed, run the gate the body quotes on that head, as step 6 says, and send the body
+   last. A run that fails is not quoted for the head: its cause is fixed as a finding of this
+   reading is, and this step is run again. Start no such run for the body while a fix is still to be
+   committed, or while the cell is open or says other than that table, but for the
+   `scripts/ship-check.ps1` run that step 6 asks for where a body that quotes one is sent before
+   then (#884).
 
    Run each command the body quotes output from for the head, on the head, the gate run last, as
    above. A run the body gives as made on another commit, or with a revert planted, is not made
