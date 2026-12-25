@@ -448,13 +448,20 @@ def self_test():
                line("user", "1:00.000", result("y", [{"type": "text", "text": None}])),
                line("user", "1:00.000", [{"type": "text", "text": 42}]),
                line("assistant", "1:00.000", call("z", "probe"), sessionId=["s-1"]),
-               line("assistant", "1:00.000", call("z", "probe"), version=9)]
+               line("assistant", "1:00.000", call("z", "probe"), version=9),
+               json.dumps({**queued, "content": [{"type": "text", "text": None}]}),
+               json.dumps({"type": "attachment", "attachment": {
+                   "prompt": [{"type": "text", "text": 42}]}})]
         code, text, heads, _ = on("odd", [*odd, line("assistant", "1:00.000", call("y", "probe"))],
                                   "--from=2026-01-02T03:00:00", "--text=probe")
         expect("exit past lines of other shapes", code, 0)
-        expect("what stands beside lines of other shapes", [n for _, n in heads], [13])
-        expect("lines of other shapes are said", "12 line(s) of a shape this script does not know, "
-               "not read: line " + ", ".join(map(str, range(1, 13))) in (text or ""), True)
+        expect("what stands beside lines of other shapes", [n for _, n in heads], [15])
+        expect("lines of other shapes are said", "14 line(s) of a shape this script does not know, "
+               "not read: line " + ", ".join(map(str, range(1, 15))) in (text or ""), True)
+
+        _, _, heads, _ = on("named", [line("assistant", "1:00.000", [
+            {"type": "tool_use", "id": "n", "name": "probe", "input": {}}])], "--text=probe")
+        expect("what a text of a call's name chose", [n for _, n in heads], [1])
 
         two = [line("assistant", "1:00.000", call("r1", "probe")),
                line("user", "1:01.000", result("r1", "one")),
