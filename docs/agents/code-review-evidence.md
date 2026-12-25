@@ -200,6 +200,9 @@ done; the panel then raised the gap.
 What the review panel of #939, the pull request that added the item, found in its wording on
 2026-12-25:
 
+- **An item that rests on a false statement.** The first exception for one let a pull request excuse
+  work the ticket still needs by naming a false statement beside it. The panel's example, which is
+  made up: a ticket asks for the one deprecated call to be replaced and names the wrong file.
 - **Two sources of one ticket that disagree.** #865's triage brief lists "Moving the tools pin" as
   out of scope, and Truls's comment on the ticket later the same day, 2026-12-07, has the branch
   move it. The first wording did not say which of the two a change is held against.
