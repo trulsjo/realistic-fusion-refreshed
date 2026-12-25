@@ -620,14 +620,16 @@ One line for each, newest last. The passages above are not edited.
 - **2026-12-24, #929: each check a change adds has a failing run behind it, and so has each passing
   run its body or a commit message cites as evidence, or one of two other answers.** For an added
   check that is a run for each thing it is said to hold, as Truls ruled on 2026-12-25 on the review
-  panel's finding. Anything else
-  is a finding. The pre-PR reviewer's report lists both, checks the author's evidence, and plants a
-  revert only where that holds no failing run. The other answers are for a cited pass alone: for
-  prose or help text, or for configuration where no revert applies, which is the same ruling's
-  narrowing, what in the change the check would have refused; or why it
+  panel's finding. Anything else is a finding. The pre-PR reviewer's report lists both, checks the
+  author's evidence, and plants a revert only where that holds no failing run. The other answers are
+  for a cited pass alone: for prose or help text, or for configuration where no revert applies,
+  which is the same ruling's narrowing, what in the change the check would have refused; or why it
   could not have failed on the change, and then citing it as evidence is a finding. On #919 and #931
   the review panel was the first to see that a check or a cited pass could not go red. Truls decided
   on 2026-12-11 who produces the failing run, that the finding has no severity and that no other
   pass's brief changes, in the triage brief on #929, and accepted the answer for prose on
-  2026-12-24, in a comment there. The rule is on `code-review.md`, under *What a reviewer checks*,
-  and step 3 of `/pre-pr-review` carries it out. No gate reads it.
+  2026-12-24, in a comment there. On 2026-12-25 Truls ruled there too that the reviewer that
+  confirms a fix makes the entry of a check the fix adds, and that a cited pass's failing run fails
+  on what the pass is cited for. A run of many gates has an entry for each gate that reads the
+  change and one for the rest. The rule is on `code-review.md`, under *What a reviewer checks*, and
+  steps 3, 4 and 7 of `/pre-pr-review` carry it out. No gate reads it.
