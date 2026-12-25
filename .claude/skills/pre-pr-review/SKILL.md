@@ -107,14 +107,14 @@ running after step 6: that section has more for it to do. Step 7 is done after t
    > `docs/agents/issue-tracker.md`, and list what it asks for: its goal, each acceptance criterion,
    > each ruling of Truls's on it, and each item under its triage brief's *Desired behavior*, or
    > under its body's *Proposal* where it has no triage brief. Where two of them disagree, list the
-   > one the second rule says holds and name what it replaced, and say so where the ticket states no
-   > goal. Your report gives each item as met or unmet, with what shows it: a place in the diff, or
-   > an output you were handed. An unmet item is a finding though the body says that it is unmet,
-   > unless one of the three things the second rule names settles it (#928). One that cannot apply
-   > once a false statement in the ticket is corrected you give as that, where the body says so, and
-   > not as unmet (#701). One that can be met only once the pull request is open, or after the last
-   > fix commit, you give as not due yet, with when it is due. One due only after the body's last
-   > edit is unmet.
+   > one the second rule says holds and name what it replaced. List a ticket that states no goal as
+   > stating none. Your report gives each item as met or unmet, with what shows it: a place in the
+   > diff, or an output you were handed. An unmet item is a finding though the body says that it is
+   > unmet, unless one of the three things the second rule names settles it (#928). One that cannot
+   > apply once a false statement in the ticket is corrected you give as that, where the body says
+   > so, and not as unmet (#701). One that can be met only once the pull request is open, or after
+   > the last fix commit, you give as not due yet, with when it is due. One due only after the
+   > body's last edit is unmet.
    >
    > If the branch resolves more than one ticket and the evidence is `ship-check.ps1` alone, confirm
    > that every path `git diff --name-only --no-renames origin/main...HEAD` prints ends in `.md`.
