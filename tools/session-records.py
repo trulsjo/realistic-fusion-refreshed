@@ -14,8 +14,9 @@ WHAT IS CHOSEN: each tool call and each notice from an agent that the selection 
 
     --from, --to   a time, `2026-12-07T16:18:46`, in UTC as the transcript's are unless it names
                    an offset. A call is placed by when it was made, a notice by when it arrived.
-                   Both ends are in the window, and either can be left out. A `--to` on a whole
-                   second takes in all of that second.
+                   Both ends are in the window, and either can be left out. A `--to` given
+                   to the second takes in all of that second, and one with a fraction, `.000`
+                   too, ends where it says.
     --text         words, matched as typed, upper and lower case apart, in a call's name, input
                    or result, or in a notice. Given more than once, any of them is enough. One
                    that opens with a dash is written `--text=--porcelain`, with the `=`.
@@ -70,6 +71,11 @@ NOTICE = re.compile(r"\s*(<(task-notification|agent-message|teammate-message)\b.
 def moment(text):
     when = datetime.fromisoformat(text)
     return when if when.tzinfo else when.replace(tzinfo=timezone.utc)
+
+
+def until(text):
+    """A --to's time, and whether it was given with a fraction, so is no whole second."""
+    return moment(text), re.search(r"[.,][0-9]", text) is not None
 
 
 def opening(said):
@@ -216,8 +222,6 @@ def read(path):
 def choose(found, start, end, texts):
     """The entries the selection holds, in order, and how many had no time to place them by."""
     chosen, untimed = [], 0
-    if end and not end.microsecond:
-        end += timedelta(microseconds=999999)
     entries = []
     for i, call in found["calls"].items():
         result = found["results"].get(i)
@@ -413,9 +417,15 @@ def self_test():
                                        line("assistant", "3:01.000", call("s2", "probe"))],
                             "--to=2026-01-02T03:03:00")
         expect("what a --to on a whole second chose", [n for _, n in heads], [1])
-        _, _, heads, _ = run("fraction", "--to=2026-01-02T03:03:00.400",
-                             source=os.path.join(d, "second.jsonl"))
-        expect("what a --to with a fraction chose", heads, [])
+        for to in ("03:00.400", "03:00.000"):
+            _, _, heads, _ = run("fraction", f"--to=2026-01-02T03:{to}",
+                                 source=os.path.join(d, "second.jsonl"))
+            expect(f"what a --to of {to} chose", heads, [])
+        for to, wanted in (("03:01.000", "03:01.000000"), ("03:01", "03:01")):
+            _, text, _, _ = run("typed", f"--to=2026-01-02T03:{to}",
+                                source=os.path.join(d, "second.jsonl"))
+            expect(f"the head's --to for {to}",
+                   f"--to=2026-01-02T03:{wanted}+00:00\n" in (text or ""), True)
 
         odd = [json.dumps({"type": "user", "message": "probe"}),
                line("assistant", "1:00.000", [{"type": "tool_use", "name": "Bash", "input": {}}]),
@@ -535,7 +545,7 @@ def main(argv, reports=REPORTS):
     parser.add_argument("transcript")
     parser.add_argument("name")
     parser.add_argument("--from", dest="start", type=moment)
-    parser.add_argument("--to", dest="end", type=moment)
+    parser.add_argument("--to", dest="end", type=until)
     parser.add_argument("--text", action="append", default=[])
     try:
         given = parser.parse_args(argv)
@@ -549,10 +559,13 @@ def main(argv, reports=REPORTS):
         return 2
     path = os.path.join(reports, given.name + ".txt")
     found = read(given.transcript)
-    chosen, untimed = choose(found, given.start, given.end, [t for t in given.text if t])
+    end, exact = given.end or (None, False)
+    last = end + timedelta(microseconds=0 if exact else 999999) if end else None
+    chosen, untimed = choose(found, given.start, last, [t for t in given.text if t])
     gaps = left_out(found, chosen, untimed)
-    selection = shlex.join([*(f"--{end}={when.isoformat()}" for end, when in
-                              (("from", given.start), ("to", given.end)) if when),
+    written = end and end.isoformat(timespec="microseconds" if exact else "auto")
+    selection = shlex.join([*([f"--from={given.start.isoformat()}"] if given.start else []),
+                            *([f"--to={written}"] if end else []),
                             *(f"--text={t}" for t in given.text)])
     notices = sum("tag" in entry for entry, _ in chosen)
     counts = f"{len(chosen) - notices} call(s) and {notices} notice(s)"
