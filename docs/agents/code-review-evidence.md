@@ -259,6 +259,8 @@ commits of #938 to #942; and, on 2026-12-25, from the reviews of #943 and Truls'
 - **A bar with no start.** The sentence that then allowed that run had no other made for the body
   before the reading's last commit. The pre-PR reviewer found the same day that this barred the run
   step 2 of `/pre-pr-review` has made before the review, when the pull request has no row yet.
+- **A revert named without its commit.** `/plugin-pass` then had a quoted run named with a commit or
+  a planted revert. The panel found that a run named by the revert alone cannot be made again.
 
 ### Cases the second rule carried until 2026-12-23
 

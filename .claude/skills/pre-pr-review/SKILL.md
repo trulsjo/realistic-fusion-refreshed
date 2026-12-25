@@ -494,15 +494,14 @@ running after step 6: that section has more for it to do. Step 7 is done after t
 
    Run each command the body quotes output from for the head, on the head, the gate run last, as
    above. A run the body gives as made on another commit, or with a revert planted, is not made
-   again: it stays named with what it was made on. Count
-   what each count counts. A
-   commit message that the head contradicts is reworded as step 4 says; one that a later message
-   names and narrows, as the rule has it, is not contradicted (#783). Tracked prose is a
-   comment or a help block as much as a `.md` file. What the reading turns up is fixed and
-   committed, its diff is sent to the reviewer in a message of its own as step 4 sends one, and
-   what that fix changed is read again. **A fix that only corrects a count gets no message**
-   (#665): the rule says which fix that is. Commit it and read again what it changed. Then run
-   step 5's `check` again (#781): a fix that only corrects a count is the only kind it may list
+   again: it stays named with the commit it was made on, and with the revert where one was planted.
+   Count what each count counts. A commit message that the head contradicts is reworded as step 4
+   says; one that a later message names and narrows, as the rule has it, is not contradicted (#783).
+   Tracked prose is a comment or a help block as much as a `.md` file. What the reading turns up is
+   fixed and committed, its diff is sent to the reviewer in a message of its own as step 4 sends
+   one, and what that fix changed is read again. **A fix that only corrects a count gets no
+   message** (#665): the rule says which fix that is. Commit it and read again what it changed. Then
+   run step 5's `check` again (#781): a fix that only corrects a count is the only kind it may list
    now, so it lists no held fix (#891). Each it lists is named in the body as not confirmed.
 
    **Give each pass cited since the reviewer's last confirmation an entry of the kind step 3's brief
@@ -510,13 +509,14 @@ running after step 6: that section has more for it to do. Step 7 is done after t
 
    Done when the pull request's row on `review-figures.md` no longer holds the open marker, the
    passing gate run the body quotes for the head was made after the last commit of this reading, the
-   fill among them, each other gate run it quotes is named with what it was made on, and the body
-   has, under the `## Pre-PR review` heading, what met each item of a ticket the reviewer gave as
-   not due yet (#928), the entry of each pass cited since its last confirmation (#929), and, under
-   the same heading, a line that names what was read again and the head it was read on, the last one
-   if a fix moved it, named as step 6 says (#730): `Read again on "<the head's subject>": <each
-   count and each quoted output, and that the commit messages were read>`. The line names each fix
-   that got no message, as not confirmed. The body is checked before it is sent, as step 6 says.
+   fill among them, each other gate run it quotes is named with its commit, and with the revert
+   where one was planted, and the body has, under the `## Pre-PR review` heading, what met each item
+   of a ticket the reviewer gave as not due yet (#928), the entry of each pass cited since its last
+   confirmation (#929), and, under the same heading, a line that names what was read again and the
+   head it was read on, the last one if a fix moved it, named as step 6 says (#730): `Read again on
+   "<the head's subject>": <each count and each quoted output, and that the commit messages were
+   read>`. The line names each fix that got no message, as not confirmed. The body is checked before
+   it is sent, as step 6 says.
 
 ## What this does not do
 
