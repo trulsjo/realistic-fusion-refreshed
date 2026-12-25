@@ -220,7 +220,8 @@ or B on #919, or D on #931; I and M are on a check written after both.
   stayed green while the code it was meant to hold was broken or gone: with `Start-RunReport`'s
   write of the floor line removed (A), and with the line's reasons swapped (B). The fix of A added a
   check to section 15, and I and M were on that: it passed with a warning naming 0.0.10 where 0.0.1
-  was planted (I), and with the line written to the stand-in's report alone (M).
+  was planted (I), and with the line written to the stand-in's report alone (M). A check that comes
+  with a fix is one the reviewer's first lists cannot hold.
 - **Passes a body cited, on #931.** The panel's finding D: the body gave `dated-line.ps1 -SelfTest`
   and `compare-sheets.py --self-test` passing as evidence for #924's fix, and on this machine both
   still passed with the fix removed. Each self-test then asserted its scratch repository's

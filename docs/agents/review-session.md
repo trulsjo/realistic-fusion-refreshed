@@ -149,7 +149,8 @@ order:
    Danger. The body check fails one missing any of those four markers (#753).
 2. **The review sections: `## Pre-PR review`, with every finding** (#610), each with whether it was
    fixed, and one left unfixed with the reason; what met each item of a ticket that was not due yet
-   (#928); and what the plugin pass adds.
+   (#928); the entry of each pass cited after the reviewer's last confirmation (#929); and what the
+   plugin pass adds.
 
 **It also holds the main session's own cost** (#670), which goes in neither table of
 `review-figures.md`: its requests, their tokens summed, the share that is cache reads, and the
