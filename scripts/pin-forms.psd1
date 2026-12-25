@@ -3,13 +3,13 @@
 # script's header (grado-factorio-tools#247). It reads this file from its clones of GitHub's main,
 # so a change here measures nothing until it is merged.
 #
-# One form for each way .githooks/, .github/workflows/gates.yml and .claude/settings.json run a
-# tools script, the
+# One form for each way .githooks/, the two files under .github/workflows/ and
+# .claude/settings.json run a tools script, the
 # -SelfTest of every tools script this repository runs or loads (grado-factorio-tools#318, ruling
 # 3), and each script of this repository's own that a gate runs and that reaches into vendor/.
 # The pull request body rule in docs/agents/issue-tracker.md runs pr-body-check.ps1 on a file, and
 # no placeholder gives a form a file holding a body, so that way is not measured: the -Body form
-# below is gates.yml's. Four forms start the game and need Factorio where the harness finds it.
+# below is pr-body.yml's. Four forms start the game and need Factorio where the harness finds it.
 # In two runs on 2026-11-14 each took 12 to 73 s at a pin, and a whole run took 22 minutes for
 # the 16 forms of the first and 21 min 30 s for the 19 of the second.
 @{
@@ -26,7 +26,8 @@
         # repository has into the submodule's docs/ fail at both pins, here and in
         # ship-check-selftest below.
         @{ Name = 'markdown-check-all'; From = 'tools'; Script = 'markdown-check.ps1'; Args = @('-All') }
-        # gates.yml runs both; the body form once for each of the last two merged pull requests.
+        # gates.yml runs the first and pr-body.yml the second, which is measured once for each of
+        # the last two merged pull requests.
         @{ Name = 'pr-body-check-selftest'; From = 'tools'; Script = 'pr-body-check.ps1'; Args = @('-SelfTest') }
         @{ Name = 'pr-body-check-body'; From = 'tools'; Script = 'pr-body-check.ps1'; Args = @('-Body', '{prbody:last-merged:2}') }
         # gates.yml runs both on the whole tree, as written there, and since #865 nothing else here
