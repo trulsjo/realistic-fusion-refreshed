@@ -235,7 +235,7 @@ or B on #919, or D on #931; I and M are on a check written after both.
 
 Under the reading after the last fix commit, on the findings cell. Read on 2026-12-24 from #931's
 body, from #933, the ticket filed from the retrospective of 2026-12-11, and from the bodies and
-commits of #938 to #942.
+commits of #938 to #942; and, on 2026-12-25, from the reviews of #943 and Truls's rulings on #933.
 
 - **A run quoted before a fill.** The body quoted a full run on "fill #931's pre-PR findings cell".
   The confirmation of two findings then made the cell stale, and the pre-PR reviewer's finding 18
@@ -246,6 +246,9 @@ commits of #938 to #942.
   seconds.
 - **The order kept.** #938 to #942, of 2026-12-24, each filled the cell first, and the body of each
   quotes one passing full run, on the commit that filled it. None of the five had this rule yet.
+- **A run older than the reading's last commit.** The first wording had the run made after the last
+  fill. The review panel of #943 found that the same reading commits a fix that only corrects a
+  count, and that a run made between the two is not the head's.
 
 ### Cases the second rule carried until 2026-12-23
 
