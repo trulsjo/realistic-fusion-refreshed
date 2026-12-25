@@ -218,11 +218,14 @@ def choose(found, start, end, texts):
     chosen, untimed = [], 0
     if end and not end.microsecond:
         end += timedelta(microseconds=999999)
-    entries = [(c, "\n".join([c["name"], *(w for e in (c, r) if e for w in (e["words"], *e["others"]))]), r)
-               for c, r in ((c, found["results"].get(i)) for i, c in found["calls"].items())]
-    entries += [(notice, notice["text"], None) for notice in found["notices"]]
-    for entry, words, result in entries:
-        if texts and not any(t in words for t in texts):
+    entries = []
+    for i, call in found["calls"].items():
+        result = found["results"].get(i)
+        held = [words for e in (call, result) if e for words in (e["words"], *e["others"])]
+        entries.append((call, [call["name"], *held], result))
+    entries += [(notice, [notice["text"]], None) for notice in found["notices"]]
+    for entry, held, result in entries:
+        if texts and not any(t in words for t in texts for words in held):
             continue
         if start or end:
             if entry["time"] is None:
@@ -441,6 +444,9 @@ def self_test():
         _, text, heads, _ = on("results", two, "--text=two")
         expect("what a text only the second result holds chose", [n for _, n in heads], [1])
         expect("a second result is said", words in (text or ""), True)
+        for text in ("one\ntwo", "probe\none"):
+            expect(f"exit for a text no one of a call's parts holds, {text!r}",
+                   on("across", two, f"--text={text}")[0], 1)
         _, text, _, _ = on("same", [*two[:2], line("user", "1:02.000", result("r1", "one"))],
                            "--text=probe")
         expect("a result repeated in the same words is not said", words in (text or ""), False)
