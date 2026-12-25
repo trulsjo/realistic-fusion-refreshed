@@ -795,9 +795,10 @@ The first three rows are one split of the 71, and the last two another. The verd
 10.4 million for the panel's row, from a total already rounded; its 41 375 161 tokens over 4 are
 10.3 million.
 
-**What it catches.** 27 of the 28 are false sentences or wrong figures. The other is #881's, a
-clean-up step that would have removed a running subagent's checkout. None was broken code in a mod
-or a script.
+**What it catches.** By their rows, 26 of the 28 are false sentences or wrong figures. #876's is a
+sentence of `CLAUDE.md` that misleads and is not false, and #881's is a clean-up step that would
+have removed a running subagent's checkout. None was broken code in a mod or a script. The verdict's
+comment has 27, with #876's counted as false.
 
 **The verifier, judged at the same revisit.** It was handed 124 candidates and found 66 real, 57 not
 real and one, on #901, not verified.
