@@ -98,7 +98,17 @@ it. They are outside the repository, so a worktree does not lack them."
    `CLAUDE.md` paths the reviewers are given, and the body is the summary of the change. The last
    two print the same hash, the `<hash>` of the briefs; if they differ, push or check out first.
 
-   Done when the six have been read.
+   **Where the reviewers will be spawned with isolation, list what is there already** (#926),
+   before the first spawn, and keep what it prints for step 4. These three also run unchanged in
+   Git Bash and in PowerShell, and the last prints `absent` for a folder that does not exist:
+
+   ```
+   git worktree list --porcelain
+   git branch --list "worktree-agent-*"
+   python -c "import os, sys; [print(d, os.listdir(d) if os.path.isdir(d) else 'absent') for d in sys.argv[1:]]" .claude/worktrees .git/worktrees
+   ```
+
+   Done when the six have been read, and that listing printed where the pass uses isolation.
 
 2. **Spawn the five reviewers in one message**, on Sonnet (`model: sonnet`). Each brief is the
    block below with one task from the list under it, and nothing about what the author thinks is
@@ -210,6 +220,35 @@ it. They are outside the repository, so a worktree does not lack them."
    other process, every other `.claude/worktrees/agent-*` worktree, a branch with a commit off
    `origin/main`, and a branch `-d` refuses are left, and the pull request's body names each one
    left and why.
+
+   **Where an isolated spawn of this pass was refused, post a comment on #882** (#926) with
+   `gh issue comment 882 --body-file`. With none refused, post nothing. The spawns' times come from
+   the session's transcript, which is beside the directory step 6 names, as `<session id>.jsonl`:
+
+   ```
+   python tools/session-records.py "<transcript>" isolated-spawns-<n> "--text=plugin pass #<n>: "
+   ```
+
+   The file it writes has each spawn's call time, its result's time and a refusal's text. The
+   comment is:
+
+   ```
+   ### Refused isolated spawns: the plugin pass on #<n>, <date>
+
+   Pass <1, 2 or 3> of the three after #935's. Claude Code <version>.
+
+   | Spawn | Called (UTC) | Returned after | Refused |
+   |---|---|---|---|
+   | <each isolated spawn, a retry included> | <time> | <seconds> | <yes or no> |
+
+   <each refusal's text, whole, in a fenced block>
+
+   Before the first spawn: <what step 1's three lines printed, in a fenced block>
+
+   Records: `.probe-reports/isolated-spawns-<n>.txt`, on one machine and in no commit.
+   ```
+
+   Where it is pass 3, tell the user that #882's question is due.
 
 5. **Check eligibility again** with step 1's second line, and **post two comments** with
    `gh pr comment <n> --body-file`. The first:

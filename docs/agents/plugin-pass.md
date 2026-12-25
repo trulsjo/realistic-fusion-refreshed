@@ -54,6 +54,15 @@ is for one told not to, and it adds only where such a pass runs.
   of those locked by the session's own process is unlocked and removed with them; one locked by
   any other is left, and so is every other `.claude/worktrees/agent-*` worktree. Step 4 of
   `/plugin-pass` says how, and what else it leaves.
+- **Each refusal of an isolated spawn is recorded in a comment on #882** (Truls, 2026-12-24, #926),
+  which stays open to collect them, because what makes the Agent tool refuse is not known. The
+  comment gives each refusal's exact text, how long each isolated spawn of the pass took from its
+  call to its result, and which worktrees, `worktree-agent-*` branches and leftover folders existed
+  before the first spawn. A refusal cannot be foreseen, so the session lists those before the first
+  spawn on every pass that uses isolation. A pass with no refusal posts nothing. **Truls takes the
+  question up again after three more passes with a refusal**, counted from the first after #935's,
+  so the comment says which of the three it is.
+  [The research note](../research/isolated-spawn-refusals.md) has what is known so far.
 - **Where herdr's command fails, or a hook refuses the isolated spawn, the session does not go
   round it.** The user makes one worktree for the pass: the session asks for `! git worktree add
   --detach <dir> <hash>`, in a directory outside the repository, names it in each brief as the
