@@ -252,6 +252,10 @@ commits of #938 to #942; and, on 2026-12-25, from the reviews of #943 and Truls'
 - **A run the head cannot repeat.** Step 7 had each command the body quotes output from run on the
   head. The panel found that this took in a run the body names as made on an older commit, or with a
   revert planted.
+- **A body that could not be sent.** The review panel of #943 had the bar on an early run reach
+  whichever gate the body quotes. The pre-PR reviewer then found, on 2026-12-25, that `/plugin-pass`
+  edits the body while the cell is open, and that one quoting `ship-check.ps1` goes out only with a
+  passing run on the head (#884), which the bar did not allow.
 
 ### Cases the second rule carried until 2026-12-23
 
