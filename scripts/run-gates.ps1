@@ -203,12 +203,19 @@ if ($SelfTest) {
 
     function Invoke-WithoutPathConversion([scriptblock] $Body) {
         <#  Runs a half with MSYS_NO_PATHCONV=1, where Git Bash hands pwsh a path as Git Bash
-            writes it, /c/... for one (#932), and puts the variable back as it was. A string the
+            writes it, /c/... for one (#932), and puts the variable back as it was. Throws where the
+            variable is not in effect, since each half passes without it. A string the
             half returns is said to be from such a run. Anything else goes on as it is, so a half
             that returns nothing, or more than its one string, still fails in the runner.  #>
         $before = $env:MSYS_NO_PATHCONV
         $env:MSYS_NO_PATHCONV = '1'
         try {
+            # An alias that opens with ! runs in Git's shell, and git.exe is a native program there,
+            # so what it is handed says whether the variable is in effect.
+            $handed = "$(git -c 'alias.rf-path=!git rev-parse --sq-quote /c/rf-path' rf-path 2>&1)".Trim()
+            if ($handed -ne "'/c/rf-path'") {
+                throw "with MSYS_NO_PATHCONV=1, Git's shell handed git /c/rf-path as $handed, so this half would run as the one without it does."
+            }
             & $Body | ForEach-Object {
                 if ($_ -is [string] -and $_.Trim()) { "with MSYS_NO_PATHCONV=1, $_" } else { Write-Output -NoEnumerate $_ }
             }
