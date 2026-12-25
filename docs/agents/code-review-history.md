@@ -644,6 +644,8 @@ One line for each, newest last. The passages above are not edited.
   `review-session.md`, as #884's rule was given one on its page. On 2026-12-25 Truls had the review
   panel's findings fixed, and what its confirmation raised: the run is made after the last commit of
   the reading and not of the fill alone; a run the body gives as made on another commit, or on a
-  planted revert, is not made again on the head; and a `ship-check.ps1` run is allowed before then
-  for a body that quotes one. The rule is there, under *The reading after the last fix commit*, and
-  step 7 of `/pre-pr-review` carries it out. No gate reads it.
+  planted revert, is not made again on the head, and is named with its commit, and with the revert
+  where one was planted; and while the cell is open, or says other than the body's table, no gate
+  run is made for the body but a `ship-check.ps1` run for one that quotes it. The rule is there,
+  under *The reading after the last fix commit*, and step 7 of `/pre-pr-review` carries it out. No
+  gate reads it.
