@@ -136,14 +136,16 @@ code](code-review-evidence.md#measured-not-assumed-230-328-and-329).
   the ticket has no triage brief, since the brief replaces it. Where two of them disagree, Truls's
   latest ruling holds, then the latest triage brief, then the body, and the list names what was
   replaced. A ticket that states no goal is listed as stating none. **An item the change leaves
-  unmet is a finding, though the pull request says that it is unmet.** One of three things settles
-  it: the work is done; the pull request says `Refs #N` in place of `Closes #N`; or a comment of
-  Truls's on the ticket allows it. Disclosing the item settles nothing, and neither does rewording a
-  claim to match what was built. An item that can be met only later, once the pull request is open
-  or after the last fix commit as the history line below, but before the body is last edited, is
-  listed as not due yet, with when it is due. The pre-PR reviewer confirms what met it, but for a
-  gate's pass, which the body quotes. One still unmet at that edit is an unmet item, and one due
-  only after it is unmet from the start. The pre-PR reviewer checks this.
+  unmet is a finding, though the pull request says that it is unmet.** An item that cannot apply
+  once a false statement in the ticket is corrected is listed as that and not as unmet, where the
+  pull request says so (#701). One of three things settles an unmet item: the work is done; the pull
+  request says `Refs #N` in place of `Closes #N`; or a comment of Truls's on the ticket allows it.
+  Disclosing the item settles nothing, and neither does rewording a claim to match what was built.
+  An item that can be met only later, once the pull request is open or after the last fix commit as
+  the history line below, but before the body is last edited, is listed as not due yet, with when it
+  is due. The pre-PR reviewer confirms what met it, but for a gate's pass, which the body quotes.
+  One still unmet at that edit is an unmet item, and one due only after it is unmet from the start.
+  The pre-PR reviewer checks this.
 
 **The fixed state is reviewed, not just the original** (#592). A confirmation by the reviewer that
 raised a finding is weaker than fresh eyes; the plugin pass is the full second round.
@@ -190,10 +192,10 @@ raised a finding is weaker than fresh eyes; the plugin pass is the full second r
 - **A ticket is such a source too** (#701). A claim it makes about an earlier pull request, issue or
   commit is read from that source before the session implementing it restates it in tracked prose or
   a commit body. Where they disagree the source wins, and the pull request says where the change
-  departs from the ticket. That is for a false statement in a ticket, and for an item that rests on
-  one, as work on a sentence that is not there. Other work the ticket asks for and
-  the change leaves undone is an unmet item, which *What a reviewer checks* says how to settle
-  (#928).
+  departs from the ticket. That is for a false statement in a ticket, and for an item that cannot
+  apply once such a statement is corrected, as work on a sentence that is not there. Any other work
+  the ticket asks for and the change leaves undone, as where the ticket names the wrong file, is an
+  unmet item, which *What a reviewer checks* says how to settle (#928).
 - **A ticket's evidence and a retrospective's are read from their source the same way** (#637): a
   figure, or a claim about a past pull request, issue or commit, before the ticket is published or
   the retrospective's candidate is put forward. A ticket's evidence also follows the four rules of
