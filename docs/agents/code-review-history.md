@@ -635,12 +635,15 @@ One line for each, newest last. The passages above are not edited.
   steps 3, 4 and 7 of `/pre-pr-review` carry it out. No gate reads it.
 - **2026-12-24, #933: the pre-PR findings cell is filled before the last gate run, and the gate run
   a body quotes for the head is made after the last commit of that reading, the fill among them.**
-  The fill is a commit, so a run made before it is not the head's, and the review panel found that a
-  corrected count after it moves the head too. On #931 a run made before a fill cost a round of
-  review and one more full run. Truls chose on the retrospective of 2026-12-11 that the skill states
-  the order, and not that the fill is left out of the key a run's log is named for; #933 records it.
-  The branch's pre-PR review found that the first wording let a run start once a stale cell had to
-  be filled again. It found too that the order stood in the step alone, and the session gave it a
-  sentence on `review-session.md`, as #884's rule was given one on its page. The rule is there,
-  under *The reading after the last fix commit*, and step 7 of `/pre-pr-review` carries it out. No
-  gate reads it.
+  The fill is a commit, so a run made before it is not the head's, and a corrected count after it
+  moves the head too. On #931 a run made before a fill cost a round of review and one more full run.
+  Truls chose on the retrospective of 2026-12-11 that the skill states the order, and not that the
+  fill is left out of the key a run's log is named for; #933 records it. The branch's pre-PR review
+  found that the first wording let a run start once a stale cell had to be filled again. It found
+  too that the order stood in the step alone, and the session gave it a sentence on
+  `review-session.md`, as #884's rule was given one on its page. On 2026-12-25 Truls had the review
+  panel's findings fixed, and what its confirmation raised: the run is made after the last commit of
+  the reading and not of the fill alone; a run the body gives as made on another commit, or on a
+  planted revert, is not made again on the head; and a `ship-check.ps1` run is allowed before then
+  for a body that quotes one. The rule is there, under *The reading after the last fix commit*, and
+  step 7 of `/pre-pr-review` carries it out. No gate reads it.
