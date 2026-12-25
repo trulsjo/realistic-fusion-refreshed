@@ -28,7 +28,8 @@ WHAT IS COPIED, word for word and in the order it happened: a call's name, its i
 and the time of each; and a notice, with its time. A notice is a `<task-notification>`, an
 `<agent-message>` or a `<teammate-message>` that a turn of the session, its queue or an attachment
 opens with, or that follows such a one with nothing between: one quoted further on is part of the
-turn, and one in a tool's output part of that output. Nothing is summed up. The head of the file names the session, the transcript, the selection and the Claude Code version.
+turn, and one in a tool's output part of that output. Nothing is summed up. The head of the file
+names the session, the transcript, the selection and the Claude Code version.
 
 ONE CALL CAN STAND ON SEVERAL LINES, and some of them have no `timestamp` (#927): a request that
 follows a call repeats it. The line that has a time is the one copied, wherever it stands. The
@@ -37,11 +38,12 @@ The head counts both, and a text that only the repeat holds chooses the call too
 
 WHAT IS LEFT OUT IS SAID, in the file's head and in what is printed: a chosen call with no result,
 as one still running; a line that is not a JSON object; one whose message, call, result or time is
-of a shape this script does not know; a line with bytes that are not UTF-8, each copied as U+FFFD; a call or a notice with no time, where a window was given; a result whose call is
-not there; and a block of a result that is not text. A chosen call's result with no time is copied,
-and its line says that the transcript gives none. A selection that matches nothing writes no file
-and exits 1, and names an earlier file of that name it leaves. Half of a surrogate pair, which UTF-8 cannot hold, is written as its escape,
-`\\ud83d`.
+of a shape this script does not know; a line with bytes that are not UTF-8, each copied as U+FFFD;
+a call or a notice with no time, where a window was given; a result whose call is not there; and a
+block of a result that is not text. A chosen call's result with no time is copied, and its line says
+that the transcript gives none. A selection that matches nothing writes no file and exits 1, and
+names an earlier file of that name it leaves. Half of a surrogate pair, which UTF-8 cannot hold, is
+written as its escape, `\\ud83d`.
 
 WHAT IT CANNOT SEE: what a subagent did, which is in its own transcript under `subagents/`, and
 which can be given to this script in its turn. A result the harness cut short and saved to a file
@@ -288,7 +290,8 @@ def left_out(found, chosen, untimed):
             "line " + ", ".join(map(str, found["mangled"])))
     add(untimed, "call(s) or notice(s) with no time, so not placed in the window")
     add(len(set(found["results"]) - set(found["calls"])), "result(s) whose call is not there")
-    add(sum(len(r["other"]) for _, r in calls if r), "block(s) of a chosen result that are not text")
+    add(sum(len(r["other"]) for _, r in calls if r),
+        "block(s) of a chosen result that are not text")
     add(sum(e["differs"] for e, _ in calls),
         "chosen call(s) that another line repeats with another input, which is not copied")
     add(sum(r["differs"] for _, r in calls if r),
@@ -389,19 +392,20 @@ def self_test():
         _, _, heads, _ = run("repeat", "--text=cd x &&")
         expect("what a text only a repeated input holds chose", [n for _, n in heads], [1, 5])
 
-        _, _, heads, _ = run("window", "--from=2026-01-02T03:02:00", "--to=2026-01-02T04:03:00+01:00")
+        _, _, heads, _ = run("window", "--from=2026-01-02T03:02:00",
+                             "--to=2026-01-02T04:03:00+01:00")
         expect("what the window chose", [n for _, n in heads], [5, 8])
         _, _, heads, _ = run("both", "--from=2026-01-02T03:05:00", "--text=probe", "--text=x")
         expect("what a window and two texts chose", [n for _, n in heads], [14, 18])
 
         code, text, _, _ = run("half", "--text", "half")
         expect("exit with half of a surrogate pair", code, 0)
-        expect("half of a surrogate pair, and a bad byte", "half \\ud83d of a pair, and a bad \ufffd\n"
-               in (text or ""), True)
+        expect("half of a surrogate pair, and a bad byte",
+               "half \\ud83d of a pair, and a bad \ufffd\n" in (text or ""), True)
         expect("a bad byte is said", "1 line(s) with bytes that are not UTF-8, each copied as "
                "U+FFFD: line 17" in (text or ""), True)
-        expect("a text that is also the file's name is in the head", "--text=half\n" in (text or ""),
-               True)
+        expect("a text that is also the file's name is in the head",
+               "--text=half\n" in (text or ""), True)
 
         code, text, _, said = run("none", "--text=Probe")
         expect("exit of a selection that matches nothing", code, 1)
@@ -409,9 +413,9 @@ def self_test():
         expect("nothing matched is said", "matched nothing" in said, True)
         # 17:00+02:00 is 15:00Z, and as text it comes after 15:30Z.
         early, late = "2026-01-02T17:00:00+02:00", "2026-01-02T15:30:00Z"
-        _, _, heads, _ = on("offsets", [line("assistant", None, call("o1", "probe"), timestamp=early),
-                                        line("assistant", None, call("o2", "probe"), timestamp=late)],
-                            "--text=probe")
+        _, _, heads, _ = on("offsets", [
+            line("assistant", None, call("o1", "probe"), timestamp=early),
+            line("assistant", None, call("o2", "probe"), timestamp=late)], "--text=probe")
         expect("the order of two offsets", [n for _, n in heads], [1, 2])
         _, _, heads, _ = on("arrival", [json.dumps({**queued, "timestamp": late}),
                                         line("user", None, notice.format("a"), timestamp=early)],
@@ -455,7 +459,8 @@ def self_test():
         two = [line("assistant", "1:00.000", call("r1", "probe")),
                line("user", "1:01.000", result("r1", "one")),
                line("user", "1:02.000", result("r1", "two"))]
-        words = "1 chosen call(s) whose result another line has in other words, which are not copied"
+        words = ("1 chosen call(s) whose result another line has in other words, "
+                 "which are not copied")
         _, text, heads, _ = on("results", two, "--text=two")
         expect("what a text only the second result holds chose", [n for _, n in heads], [1])
         expect("a second result is said", words in (text or ""), True)
@@ -479,8 +484,9 @@ def self_test():
         _, _, _, said = run("all", "--text=Probe")
         expect("an earlier file left standing is said", "still stands: " in said, True)
 
-        _, text, _, _ = on("version", [json.dumps({**queued, "timestamp": "2026-01-02T03:03:00Z"}),
-                                       line("user", "3:01.000", notice.format("a"))], "--text=probe")
+        _, text, _, _ = on("version", [
+            json.dumps({**queued, "timestamp": "2026-01-02T03:03:00Z"}),
+            line("user", "3:01.000", notice.format("a"))], "--text=probe")
         expect("the version of a notice queued first", "Claude Code  9.9.9\n" in (text or ""), True)
 
         def chose(name, made, *selection):
@@ -496,16 +502,17 @@ def self_test():
                       "--- result, at no time the transcript gives (line 4)\n"):
             expect(f"said of no time, {words!r}", words in (text or ""), True)
         _, text, heads, _ = on("placed", made, "--from=2026-01-02T03:00:00")
-        expect("what a window chose of calls with and without a time", [n for _, n in heads], [2, 1])
-        expect("an entry with no time is said", "1 call(s) or notice(s) with no time, so not placed "
-               "in the window" in (text or ""), True)
+        expect("what a window chose of calls with and without a time",
+               [n for _, n in heads], [2, 1])
+        expect("an entry with no time is said", "1 call(s) or notice(s) with no time, so not "
+               "placed in the window" in (text or ""), True)
         failed = [{**result("a4", "x")[0], "is_error": True}]
         _, text, _, _ = on("error", [line("assistant", "1:00.000", call("a4", "probe")),
                                      line("user", "1:01.000", failed),
                                      line("user", "1:02.000", result("gone", "x"))], "--text=probe")
         expect("the mark of an error", "--- result, marked as an error, " in (text or ""), True)
-        expect("a result with no call is said", "1 result(s) whose call is not there" in (text or ""),
-               True)
+        expect("a result with no call is said",
+               "1 result(s) whose call is not there" in (text or ""), True)
         at = {"timestamp": "2026-01-02T03:03:00.000Z"}
         turn = line("user", "3:01.000", notice.format("a"))
         expect("a notice taken off the queue", chose("removed", [
@@ -540,7 +547,9 @@ def self_test():
         expect("exit for a text with a dash", run("dash", "--text=--porcelain")[0], 1)
     for w in wrong:
         print(f"WRONG: {w}", file=sys.stderr)
-    print(f"session-records: {f'{len(wrong)} of the self-test wrong' if wrong else 'each call and notice copied once with its time, and what is left out said'}.")
+    print("session-records: " + (f"{len(wrong)} of the self-test wrong." if wrong else
+                                  "each call and notice copied once with its time, and what is "
+                                  "left out said."))
     return 1 if wrong else 0
 
 
