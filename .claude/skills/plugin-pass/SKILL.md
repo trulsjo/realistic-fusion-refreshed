@@ -242,8 +242,8 @@ it. They are outside the repository, so a worktree does not lack them."
    **Then count whether the rule's next revisit is due** (#947). `docs/agents/plugin-pass.md`, in the
    paragraph that opens "The rule is next revisited at", has how many rows it takes and the pull
    request they are counted after, `<last>` here. The first line prints how many pull requests
-   after `<last>` have a row. The second lists every ticket, open or closed, whose title holds
-   "revisit". Each runs unchanged in Git Bash and in PowerShell:
+   after `<last>` have a row. The second lists the tickets, open or closed, among the newest 500
+   whose title holds "revisit". Each runs unchanged in Git Bash and in PowerShell:
 
    ```
    python -c "import re; print(len({n for n in re.findall('(?m)^[|] #([0-9]+)', open('docs/agents/review-figures.md', encoding='utf-8').read()) if int(n) > <last>}))"
@@ -251,8 +251,9 @@ it. They are outside the repository, so a worktree does not lack them."
    ```
 
    Fewer than that many rows: nothing more. That many or more: run the second line, right before
-   filing. A ticket for this revisit is one that names `<last>`'s row as the one counted from. Where
-   there is one, in either state, file none. Where there is none, file one labelled `enhancement`
+   filing. A ticket for this revisit is one whose title holds `#<last>`: the ticket that held the
+   last verdict names that row in its text, and is not one. Where there is one, in either state,
+   file none. Where there is none, file one labelled `enhancement`
    and `ready-for-human`, as `docs/agents/issue-tracker.md` says, titled
    `Decide the plugin pass's next revisit: <count> rows since #<last>'s`. Its body says that the
    revisit is due, at which row, and what it decides, from *What the next revisit decides* on that

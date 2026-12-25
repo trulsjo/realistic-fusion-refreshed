@@ -788,10 +788,12 @@ waiting on Truls. The passes used 182 766 435 tokens over all requests, 2 574 17
 | touch a mod | 19 | 12 | 5.4 million |
 | scripts, no mod | 35 | 9 | 9.5 million |
 | Markdown only | 17 | 7 | 4.7 million |
-| also read by a review panel | 14 | 4 | 10.4 million |
+| also read by a review panel | 14 | 4 | 10.3 million |
 | no panel found | 57 | 24 | 5.9 million |
 
-The first three rows are one split of the 71, and the last two another.
+The first three rows are one split of the 71, and the last two another. The verdict's comment has
+10.4 million for the panel's row, from a total already rounded; its 41 375 161 tokens over 4 are
+10.3 million.
 
 **What it catches.** 27 of the 28 are false sentences or wrong figures. The other is #881's, a
 clean-up step that would have removed a running subagent's checkout. None was broken code in a mod
