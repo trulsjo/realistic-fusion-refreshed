@@ -282,11 +282,12 @@ comments, and one with no comment behind it is a finding.
 item.
 
 **The reviewer that raised a finding confirms its fix** (#592), from the diff of the fixes, by
-reading each against its own finding. For an unmet item of a ticket it also reads the pull request's
-`Closes` and `Refs` lines and Truls's comments on the ticket, since either can settle one with no
-work in the diff (#928). **A fix that adds a sentence adds a claim, and the confirmation checks it
-like any other.** The pre-PR reviewer confirms the plugin pass's fixes too (#593), and a review
-panel's beside the panel member that raised the finding (#892).
+reading each against its own finding. For an unmet item of a ticket it also reads the output made
+since the review that shows the item met, the pull request's `Closes` and `Refs` lines and Truls's
+comments on the ticket, since each can settle one that the diff alone does not (#928). **A fix that
+adds a sentence adds a claim, and the confirmation checks it like any other.** The pre-PR reviewer
+confirms the plugin pass's fixes too (#593), and a review panel's beside the panel member that
+raised the finding (#892).
 
 **What only the session running the review acts on is on [`review-session.md`](review-session.md)**:
 which commits a reviewer was handed, which fixes are held or put to Truls first, what the pull
