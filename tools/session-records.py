@@ -384,6 +384,9 @@ def self_test():
             expect(f"said in the file, {words!r}", words in text, True)
             expect(f"said on the console, {words!r}", words in said, True)
 
+        _, _, heads, _ = run("repeat", "--text=cd x &&")
+        expect("what a text only a repeated input holds chose", [n for _, n in heads], [1, 5])
+
         _, _, heads, _ = run("window", "--from=2026-01-02T03:02:00", "--to=2026-01-02T04:03:00+01:00")
         expect("what the window chose", [n for _, n in heads], [5, 8])
         _, _, heads, _ = run("both", "--from=2026-01-02T03:05:00", "--text=probe", "--text=x")
