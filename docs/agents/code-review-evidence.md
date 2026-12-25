@@ -841,10 +841,10 @@ a later session's; one listing was also in a file outside the repository.
 
 Under the paragraph on where the plugin pass's subagents work. On #935's pass the Agent tool refused
 two isolated spawns. The session had read `git worktree list` and the `worktree-agent-*` branches
-before the first spawn, and not the folders `.claude/worktrees/` and `.git/worktrees/`, so whether a
-leftover folder was there cannot be told afterwards. That is why the listing is made on every pass
-with isolation. Both texts, the reads before them and the spawn times are in
-[the research note](../research/isolated-spawn-refusals.md).
+before the first spawn, and not the folders `.claude/worktrees/` and `.git/worktrees/`. It read them
+only after the first refusal, and those reads leave open a leftover that was gone by then. That is
+why the listing is made before the first spawn, on every pass with isolation. Both texts, the reads
+and the spawn times are in [the research note](../research/isolated-spawn-refusals.md).
 
 ### Cases the fourth rule carried until 2026-12-23
 
