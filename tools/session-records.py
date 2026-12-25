@@ -9,6 +9,7 @@ docs/agents/review-session.md, under *Handing the branch over*, says when such a
 The transcript is a session's JSONL file, `projects/<project>/<session id>.jsonl` under the Claude
 configuration directory. The copy is `.probe-reports/<name>.txt` in the checkout this script is
 in, which git ignores: a transcript can hold private details. A file of that name is replaced.
+A name is letters, digits, `_`, `.` and `-`, and does not open with `.` or `-`.
 
 WHAT IS CHOSEN: each tool call and each notice from an agent that the selection holds.
 
@@ -531,6 +532,7 @@ def self_test():
             _, text, _, _ = on("input", made, "--text=a: 1")
             expect(f"a repeated input {what} is said to differ", words in (text or ""), wanted)
 
+        expect("exit for a name that opens with a dot", run(".audit", "--text=probe")[0], 2)
         expect("exit with no selection", run("bare")[0], 2)
         expect("exit for a name that is a path", run("a/b", "--text=probe")[0], 2)
         expect("exit for a name of dots", run("..", "--text=probe")[0], 2)
