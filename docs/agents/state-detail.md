@@ -790,6 +790,6 @@ One line for each change to a gate, newest last, with its date and its ticket.
   2026-12-07, in a run by hand (#923). No other gate's `-SelfTest` runs there, and
   `run-gates.ps1` still runs none.
 - 2026-12-25, #930: the check of a pull request's body runs from a workflow file of its own,
-  `pr-body.yml`, and `gates.yml` no longer starts on an edit of the body. Such a run skipped each
+  `pr-body.yml`, and `gates.yml` no longer starts on a body-only edit. Such a run skipped each
   of its jobs, and the pull request's checks list showed "skipping" over the results, as #941's did.
   A changed base, which is the same event, has `pr-body.yml` call `gates.yml`.
