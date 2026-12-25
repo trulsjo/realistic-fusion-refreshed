@@ -72,8 +72,9 @@ running after step 6: that section has more for it to do. Step 7 is done after t
    where it is not installed write them by hand to the shape of its template, which
    `docs/agents/review-session.md` lists; and put one `Closes #N` line per ticket above them, as
    `docs/agents/issue-tracker.md` requires (#730), or `Refs #N` for a ticket with an unmet item that
-   no comment of Truls's on it allows (#928). The reviewer reads it like the commit messages. The
-   `## Pre-PR review` section is added below it in steps 5 and 6.
+   no comment of Truls's on it allows (#928). An item that can be met only later, but before the
+   body is last edited, keeps the `Closes` line: step 7 settles it. The reviewer reads it like the
+   commit messages. The `## Pre-PR review` section is added below it in steps 5 and 6.
 
    Done when every figure or pass the branch claims, and every command a ticket's acceptance
    criteria name, has its output in a file, and the draft of the body is in `<scratch>/body.md`.
