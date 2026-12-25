@@ -609,6 +609,11 @@ One line for each, newest last. The passages above are not edited.
   it or rewording a claim does not. On #918 to #920 the pre-PR review raised each gap or a finding
   beside it, and the fix changed the words and not the work. Truls decided the four, the three and
   that the plugin pass's briefs stay as they are, in the triage brief on #928. On the branch's
-  pre-PR review an item that can be met only later was given a name of its own, not due yet. The
-  rule is on `code-review.md`, under *What a reviewer checks*, and the session's half on
-  `review-session.md`; steps 2 to 7 of `/pre-pr-review` carry it out. No gate reads it.
+  pre-PR review an item that can be met only later was given a name of its own, not due yet. On
+  2026-12-25 Truls had the review panel's findings fixed, and what its confirmation raised: where a
+  ticket's sources disagree, Truls's latest ruling holds, then the latest brief, then the body; an
+  item not due yet is unmet if it is so at the body's last edit, and the pre-PR reviewer confirms
+  what met it, but for a gate's pass; and an item is exempt by a false statement in the ticket only
+  where it cannot apply once that is corrected. The rule is on `code-review.md`, under *What a
+  reviewer checks*, and the session's half on `review-session.md`; steps 2 to 7 of `/pre-pr-review`
+  carry it out. No gate reads it.
