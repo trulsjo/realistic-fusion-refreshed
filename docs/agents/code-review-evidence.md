@@ -256,6 +256,9 @@ commits of #938 to #942; and, on 2026-12-25, from the reviews of #943 and Truls'
   whichever gate the body quotes. The pre-PR reviewer then found, on 2026-12-25, that `/plugin-pass`
   edits the body while the cell is open, and that one quoting `ship-check.ps1` goes out only with a
   passing run on the head (#884), which the bar did not allow.
+- **A bar with no start.** The sentence that then allowed that run had no other made for the body
+  before the reading's last commit. The pre-PR reviewer found the same day that this barred the run
+  step 2 of `/pre-pr-review` has made before the review, when the pull request has no row yet.
 
 ### Cases the second rule carried until 2026-12-23
 
