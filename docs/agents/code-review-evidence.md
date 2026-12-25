@@ -249,6 +249,9 @@ commits of #938 to #942; and, on 2026-12-25, from the reviews of #943 and Truls'
 - **A run older than the reading's last commit.** The first wording had the run made after the last
   fill. The review panel of #943 found that the same reading commits a fix that only corrects a
   count, and that a run made between the two is not the head's.
+- **A run the head cannot repeat.** Step 7 had each command the body quotes output from run on the
+  head. The panel found that this took in a run the body names as made on an older commit, or with a
+  revert planted.
 
 ### Cases the second rule carried until 2026-12-23
 

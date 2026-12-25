@@ -487,7 +487,9 @@ running after step 6: that section has more for it to do. Step 7 is done after t
    says, and send the body last. Start no `scripts/run-gates.ps1` run for the body while a fix is
    still to be committed, or while the cell is open or says other than the body's findings table.
 
-   Run each command the body quotes output from, on the head, the gate run last, as above. Count
+   Run each command the body quotes output from for the head, on the head, the gate run last, as
+   above. A run the body gives as made on another commit, or with a revert planted, is not made
+   again: it stays named with what it was made on. Count
    what each count counts. A
    commit message that the head contradicts is reworded as step 4 says; one that a later message
    names and narrows, as the rule has it, is not contradicted (#783). Tracked prose is a

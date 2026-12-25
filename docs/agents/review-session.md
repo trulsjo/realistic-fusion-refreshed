@@ -182,7 +182,8 @@ reviewer in a message of its own, because it restates the rule and is a claim. W
 a finding in it is fixed and confirmed first. The reading is then made on the head after that, of
 each of these:
 
-- **Quoted output in the body**: run the command on the head and compare what it prints.
+- **Quoted output in the body**: run the command on the head and compare what it prints, but for a
+  run the body gives as made on another commit or with a revert planted.
 - **Each count in the body, and each the branch added to tracked prose**: count the rows, cases,
   findings or files it counts.
 - **The pre-PR findings cell in the pull request's row of `review-figures.md`**: fill it here and
