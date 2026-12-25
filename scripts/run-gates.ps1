@@ -217,8 +217,9 @@ if ($SelfTest) {
             # so what it is handed says whether the variable is in effect.
             $handed = "$(git -c 'alias.rf-path=!git rev-parse --sq-quote /c/rf-path' rf-path 2>&1)".Trim()
             # Off Windows no shell converts, so there the path arrives as it was in both states.
-            if (($handed -eq "'/c/rf-path'") -ne ($Off -or -not $IsWindows)) {
-                throw "$state, Git's shell handed git /c/rf-path as $handed, so this half would run as the one in the other state does."
+            $due = ($Off -or -not $IsWindows) ? "'/c/rf-path'" : "'C:/rf-path'"
+            if ($LASTEXITCODE -ne 0 -or $handed -ne $due) {
+                throw "$state, Git's shell should hand git /c/rf-path as $due, and git exited $LASTEXITCODE with: $handed"
             }
             & $Body | ForEach-Object {
                 if ($Off -and $_ -is [string] -and $_.Trim()) { "$state, $_" } else { Write-Output -NoEnumerate $_ }
