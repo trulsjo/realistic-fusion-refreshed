@@ -9,7 +9,7 @@
 #
 # A changed base is an `edited` event too, and it changes what the pull request merges into, so the
 # second job runs gates.yml on that event. Its checks are listed under the job's own name, so a
-# body edit, which skips the job, covers none of gates.yml's own results.
+# body-only edit, which skips the job, covers none of gates.yml's own results.
 #
 # Advisory, as gates.yml is.
 name: pull request
