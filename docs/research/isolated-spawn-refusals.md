@@ -1,9 +1,15 @@
-# Isolated spawns: twenty asked for, none refused
+# Isolated spawns: a probe's twenty, none refused, and two refused on #935's pass
 
 Measured 2026-12-07 ([#882](https://github.com/trulsjo/realistic-fusion-refreshed/issues/882)) on
 **Claude Code 2.1.337** with git 2.56.1.windows.1, Windows 11, in a session with `HERDR_ENV` unset,
-though `herdr-core.exe` was the last of the ancestors its shell listed. **A claim here was measured by this session, or read from the record it names (a review-figures row, the ticket, a page under `docs/agents/`); one marked *Inferred* is concluded from the claims it names.** What the session measured, and one read a later session made, is in three records files copied from the two transcripts, which are on one machine and in no commit; *The records, and what cannot be read again* names them, and quotes the reads. Nothing in `/plugin-pass` or
-`docs/agents/plugin-pass.md` changes with this note.
+though `herdr-core.exe` was the last of the ancestors its shell listed. **A claim here was measured by this session, or read from the record it names (a review-figures row, the ticket, a page under `docs/agents/`); one marked *Inferred* is concluded from the claims it names.** What the session measured, and one read a later session made, is in three records files copied from the two transcripts, which are on one machine and in no commit; *The records, and what cannot be read again* names them, and quotes the reads.
+
+**Added 2026-12-25** ([#926](https://github.com/trulsjo/realistic-fusion-refreshed/issues/926)):
+*Two refusals on #935's pass, and the spawn times of twelve passes*, which names records files of its
+own, and what *What it suggests for `/plugin-pass` step 2* says in the light of it. Neither inference
+the note marks as untested has been probed since. Truls decided on 2026-12-24, on #926, that neither
+is, and that `/plugin-pass` records each later refusal on #882 instead; the rule is in
+`docs/agents/plugin-pass.md`.
 
 ## The question
 
@@ -240,9 +246,79 @@ In both the session ran nothing in a reviewer's worktree until every completion 
 **Unlike the probe's, these worktrees were not taken down when their agents finished.** Each
 pass's brief has its agent run `git checkout --detach` to the pull request's head first, and
 afterwards `git worktree list` showed each of the eleven at that head; a probe agent ran no
-checkout. *Inferred* from those two facts, and not tested: the checkout is what kept them. The
+checkout. *Inferred* from those two facts, and not tested: the checkout is what kept them. It stays
+untested, because `/plugin-pass` step 4 removes the worktrees either way. The
 session removed both passes' worktrees as `/plugin-pass` step 4 says. By their completion notices,
 #918's reviewers ran for 102 to 153 seconds, and #919's for 45 to 54, its verifier for 27.
+
+## Two refusals on #935's pass, and the spawn times of twelve passes
+
+Read on 2026-12-25 from the transcripts of the sessions that ran the passes, copied word for word
+with `tools/session-records.py`. **The copies are in the git-ignored `.probe-reports/` of the main
+checkout on the machine the passes ran on, and in no commit**:
+
+| Records file in `.probe-reports/` | Session | Claude Code | Passes |
+|---|---|---|---|
+| `isolated-spawns-882-passes.txt`, named above | `8588ff55-0b50-4b45-b093-97493c4cdabc` | 2.1.337 | #918, #919 |
+| `isolated-spawns-920.txt` | the same | 2.1.337 | #920 |
+| `isolated-spawns-931.txt` | `fe46348c-f2af-45a3-8373-6e22abbc3079` | 2.1.340 | #931 |
+| `isolated-spawns-935.txt` | `393c66a2-1702-44f2-87e9-baf9f7cecd03` | 2.1.357 | #935 |
+| `isolated-spawns-938-to-948.txt` | `f7da4a30-f8bb-4e16-ba40-f0119cb0d19e` | 2.1.358 | #938 to #943, #948 |
+
+`isolated-spawns-935.txt` holds every call and notice of its session from 19:53:13 to 20:10:01 UTC
+on 2026-12-23. The other three made for this section hold what names the passes' spawns.
+
+**#935's pass had two spawns refused, both for reviewer 5.** `HERDR_ENV` was empty.
+
+- **The first**, the fifth of five in one message, was called at 19:54:21.665 and refused at
+  19:55:02.926:
+
+  ```
+  Refusing to use C:\src\factorio\realistic-fusion-refreshed\.claude\worktrees\agent-aba6dd6b9b76fb723 as an isolation worktree: the protected checkout C:/src/factorio/realistic-fusion-refreshed has git metadata that could not be resolved, so its git identity could not be verified. Isolation is refused rather than assumed — recreate the worktree (or remove the corrupt .git entry) and retry.
+  ```
+
+- **The second**, a retry on its own, was called at 19:56:04.525 and refused at 19:56:23.010:
+
+  ```
+  Refusing to use C:\src\factorio\realistic-fusion-refreshed\.claude\worktrees\agent-a293b6084afbf1553 as an isolation worktree: git could not be run to resolve it, so its git identity could not be verified. Isolation is refused rather than assumed — recreate the worktree (or remove the corrupt .git entry) and retry.
+  ```
+
+What the session had run before each:
+
+- **Before the first**, `git worktree list` and `git branch --list "worktree-agent-*"`, in the
+  command called at 19:53:13, printed the main checkout alone and no branch. The session's only
+  calls between that command and the refusal were the five spawns, so it had run nothing in a
+  worktree of the pass. What the reviewers already started ran in their own is in their transcripts,
+  which were not read. `.claude/worktrees/` and `.git/worktrees/` were not listed, so a leftover
+  folder that git no longer names is not ruled out.
+- **Before the retry**, in the command called at 19:55:33, the session ran `git status --short` and
+  `git rev-parse HEAD` in the first refused worktree. Git answered both: no change, and
+  `028d38506480f56b83477018eddfea19e97a02fe`, which was not the pull request's head. The worktree was
+  on its `worktree-agent-` branch, with the lock line of the session's own `claude.exe`.
+
+**The refused spawns were slow, and slowness alone is not enough.** A time here is from a spawn's
+call to its result, so in a message of several spawns it takes in the wait for the rest of the
+message. "On its own" is the verifier, and on #935 the retry; #918's and #941's passes had none.
+
+| Pass | Isolated spawns | Refused | Fifth of five in one message, s | On its own, s |
+|---|---|---|---|---|
+| #918 | 5 | 0 | 8.8 | |
+| #919 | 6 | 0 | 5.4 | 2.0 |
+| #920 | 6 | 0 | 6.6 | 2.1 |
+| #931 | 6 | 0 | 4.1 | 1.6 |
+| #935 | 6 | 2 | 41.3, refused | 18.5, refused |
+| #938 | 6 | 0 | 19.8 | 8.2 |
+| #939 | 6 | 0 | 12.7 | 5.0 |
+| #940 | 6 | 0 | 7.0 | 3.1 |
+| #941 | 5 | 0 | 8.2 | |
+| #942 | 6 | 0 | 6.5 | 10.2 |
+| #943 | 6 | 0 | 4.1 | 6.4 |
+| #948 | 6 | 0 | 27.2 | 43.0 |
+
+The seven passes after #935's asked for 41 isolated spawns and had none refused. *Inferred* from
+#935's two times, one pass, and not tested: slow setup plays a part in a refusal. #948's verifier is
+the case against it being enough: it took 43.0 seconds, longer than either refused spawn, and was
+not refused.
 
 ## What it suggests for `/plugin-pass` step 2
 
@@ -265,7 +341,10 @@ These suggestions are not decisions. Step 2 is not changed here.
   *Inferred* from that likeness, and not tested: a git command run in a reviewer's worktree while
   it is torn down can
   leave what a later isolation check refuses. If so, step 2 would avoid running anything in a
-  reviewer's worktree until its completion notice has arrived.
+  reviewer's worktree until its completion notice has arrived. **It does not cover every refusal**:
+  #935's first came when the session had run no command in a worktree of that pass.
+- **A slow setup may play a part**, *inferred* from #935's two refused spawns, one pass, and not
+  tested. It is not enough on its own: #948's verifier was slower than both and was not refused.
 - **The twenty worktrees started at the commit `main` and `origin/main` both held, not at the
   branch the session was on.** On #901 the refused worktree sat at `main`'s head, by #882's
   comment on that pass. Whether the tool starts from `main` or from `origin/main`, the probe
