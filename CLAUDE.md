@@ -146,7 +146,7 @@ into Python, `review-usage.py`, `rewrap.py`, `review-coverage.py` and `session-r
 `models/test_rf_blender.py`. **It can also be started by hand on any branch** with `gh workflow run
 gates.yml --ref <branch>` (#813), which runs what a push to `main` runs less the commit check. **It
 also runs the shared `pr-body-check.ps1 -SelfTest`, and `pr-body.yml`, the only other file under
-`.github/`, the check itself on a pull request's body** (#730, #930); an edit to the body runs that
+`.github/`, the check itself on a pull request's body** (#730, #930); a body-only edit runs that
 file alone, so the gates' results stand, and a changed base runs the gates again; `run-gates.ps1`
 runs neither. A pull request with a merge conflict gets no run at all, which looks the same as one
 not yet run. **Everything else `run-gates.ps1` runs, and everything else it leaves out, stays

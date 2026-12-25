@@ -4,7 +4,7 @@
 # checked again. The body reaches the script through the environment, never pasted into the command.
 # The script refuses a shallow clone.
 #
-# In a file of its own so that an edit of the body starts no run of gates.yml (#930): one that
+# In a file of its own so that a body-only edit starts no run of gates.yml (#930): one that
 # skipped its jobs hid their results on the pull request, as gates.yml's header says.
 #
 # A changed base is an `edited` event too, and it changes what the pull request merges into, so the
