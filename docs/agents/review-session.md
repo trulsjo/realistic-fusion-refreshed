@@ -189,9 +189,9 @@ each of these:
 - **The pre-PR findings cell in the pull request's row of `review-figures.md`**: fill it here and
   not before, from the body's findings table, and again whenever this reading is made again (#715,
   #883). The fill is a commit and moves the head, so the gate run the body quotes for the head is
-  made after the last commit of this reading, the fill among them, and none is made for the body
-  before that but a `scripts/ship-check.ps1` run that an earlier edit of it needs to be sent (#884,
-  #933).
+  made after the last commit of this reading, the fill among them (#933). While the cell is open, or
+  says other than that table, no gate run is made for the body but a `scripts/ship-check.ps1` run
+  that an edit of it needs to be sent (#884).
 - **The branch's own commit messages**: hold each statement of what the change does against the
   code at the head, and reword one that is contradicted, as above.
 
