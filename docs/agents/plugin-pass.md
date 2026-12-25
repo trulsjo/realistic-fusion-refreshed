@@ -116,8 +116,9 @@ verified. The reason for the verifier is what the scores decided: over
 the eleven passes from #628's to #674's a score placed 3 of 33 candidates in the posted comment, and
 the scorers used 30.8% of the passes' tokens; [the evidence page has both
 tables](code-review-evidence.md#what-the-scores-decided-on-eleven-passes-626). **The verifier
-stays** (Truls, 2026-10-14, at this rule's second revisit, and again on 2026-10-16 at its third),
-has no count of its own, and is on [what the next revisit decides](#what-the-next-revisit-decides).
+stays** (Truls, 2026-10-14, at this rule's second revisit, on 2026-10-16 at its third and on
+2026-12-25 at its fourth), has no count of its own, and is on [what the next revisit
+decides](#what-the-next-revisit-decides).
 
 ## Measured, not assumed
 
@@ -236,23 +237,34 @@ grade, so nine of their cells still say he has not seen it; #712's, with nothing
 nothing of it. [What the verdict rested
 on](code-review-evidence.md#what-the-verdict-of-2026-10-16-rested-on) is on the evidence page.
 
-**The rule is next revisited at ten more routine rows, or at the first five that touch a mod,
-whichever comes first** (Truls, 2026-10-16, the trigger he set on 2026-10-10). Both are counted from
-the row after #721's. Ten more is the fortieth routine row, which is the forty-sixth of the first
-table. A row touches a mod when its pull request changes a file under
-`realistic-fusion-refreshed-assets/`, `realistic-fusion-refreshed-core/` or
-`realistic-fusion-refreshed/`; that is this page's reading of "touch a mod", and the wording is his
-to correct. Of the ten after #673's, only #690's does, and it was the tenth; of the ten after
-#690's, only #711's does. The second revisit was set on 2026-10-10 by the same trigger, and the
-third on 2026-10-14. The first was set at ten routine rows, which was sixteen in the first table
-(Truls, 2026-10-07, #593). A routine row is one for a pull request opened after the verdict of
-2026-10-07, when the pass stopped waiting to be asked for: #628's is the first, the pull request
-that closed #627, and #625's is not one. That cut is Truls's ruling (2026-10-18,
-#629, in [a reply on
-#593](https://github.com/trulsjo/realistic-fusion-refreshed/issues/593#issuecomment-6249100930)).
+**The verdict of 2026-12-25: the rule stands a fourth time.** The fourth revisit fell due at #743's
+row, the tenth routine one after #721's, and no ticket raised it until #947, 61 rows later. Truls
+kept the plugin pass on every pull request, and the verifier. By the test above 28 of the 63 fixed
+findings in the 71 rows after #721's were serious, on 23 of the 71 branches. **Findings on the
+review's own records are not counted apart from findings on the change**, which #724 had left for
+this revisit, and no column is added for it. Truls was shown the rows' figures summed and split,
+not each row's grade, so no cell changes what it says of that. [What the verdict rested
+on](code-review-evidence.md#what-the-verdict-of-2026-12-25-rested-on) is on the evidence page.
+
+**The rule is next revisited at the fiftieth row after #943's, whatever the rows touch** (Truls,
+2026-12-25, #947). Every pull request's row counts, and a pull request counts once, though it has a
+row in each table. #943's was the last row when the verdict was given; counting from it is the
+session's reading of "50 more rows", and the wording is Truls's to correct. **The session that adds
+a row counts, and where there are fifty or more and no ticket for this revisit, open or closed, it
+files one labelled `enhancement` and `ready-for-human`**, as step 6 of `/plugin-pass` says. It is
+fifty or more, and not fifty, because the rows of stacked pull requests can land out of order, and
+a count that was missed is then caught by the next pass. The test is the same, no pass mark is set
+in advance, and the verdict is Truls's. The next verdict changes the number and the row here, and
+nowhere else.
+
+**A routine row, in the verdicts above, is one for a pull request opened after the verdict of
+2026-10-07**, when the pass stopped waiting to be asked for: #628's is the first, the pull request
+that closed #627, and #625's is not one. That cut is Truls's ruling (2026-10-18, #629, in [a reply
+on #593](https://github.com/trulsjo/realistic-fusion-refreshed/issues/593#issuecomment-6249100930)).
 The verdict's own comment says "opened from 2026-10-07 on" and is left as written; #622 and #625
-were opened that day before it. The test is the same, no pass mark is set in advance, and the
-verdict is his.
+were opened that day before it. The first revisit was set at ten routine rows, which was sixteen in
+the first table (Truls, 2026-10-07, #593), and the evidence page has [the trigger the next three
+fell due by](code-review-evidence.md#what-the-verdict-of-2026-12-25-rested-on).
 
 ## What the next revisit decides
 
@@ -261,18 +273,8 @@ ruling that put it here (2026-10-14, #698). At the second revisit the verifier w
 the verdict, because #626 had deferred it in the verifier's own paragraph and in a history line.
 
 - **This rule**: whether the plugin pass still runs on every pull request (Truls, 2026-10-14, #691,
-  by the trigger he set on 2026-10-10, and again on 2026-10-16, #722).
+  by the trigger he set on 2026-10-10, again on 2026-10-16, #722, and by a new one on 2026-12-25,
+  #947).
 - **The verifier**: whether one verifier with no score still checks the plugin pass's candidates
-  (Truls, 2026-10-14, #691, as #626 set on 2026-10-11, and again on 2026-10-16, #722).
-- **Findings on the change, and findings on the review's own records**: whether the review's
-  findings on the records the review process writes itself are counted apart from its findings on
-  the change, with each figure given both ways for the rows the revisit is drawn from when it falls
-  due (Truls, 2026-10-16, #724). A finding on records is one about a commit message, a row of
-  `review-figures.md`, the line on `code-review-history.md`, or the pull request's body; this is
-  this page's reading of "records", and the wording is his to correct. On #721, 9 of the pre-PR
-  review's 15 findings were on records alone by that reading: finding 7, in its first report, and
-  the eight it raised while it confirmed fixes. Its finding 1 was on both, a paragraph and a commit
-  body, and is counted with the change. The sums behind the verdict of 2026-10-16 count every
-  finding together, so they cannot show that. The split
-  is not applied to rows already written, and no column is added for it; whether to add one is for
-  the revisit.
+  (Truls, 2026-10-14, #691, as #626 set on 2026-10-11, again on 2026-10-16, #722, and on
+  2026-12-25, #947).

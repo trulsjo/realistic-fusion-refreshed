@@ -2,15 +2,15 @@
 
 The measurements and the cases behind the rules of [`code-review.md`](code-review.md) and the two
 pages that hold parts of them, [`review-session.md`](review-session.md) and
-[`plugin-pass.md`](plugin-pass.md). Each section but twenty-six was part of `code-review.md` and is
-as it stood there, so "this file" in one is `code-review.md`, and "this rule", "this paragraph" and
-"the paragraph above" are that file's. All but five of those were moved on 2026-10-10 (#672), the
-one on what the threshold dropped on 2026-10-11 (#626), and the four whose headings open "Cases the"
-on 2026-12-23. The twenty-six written for this page are the ones for #651, #653, #670, #671, #720,
-#753, #755, #761, #780 to #783, #788, #813, #816, #818 to #820, #878, #879, #892, #914, #927, #928,
-#929 and #933, the ones on the verdicts of 2026-10-10, 2026-10-14 and 2026-10-16, the one on the
-wrap width and the one on what the scores decided. What each pull request's two passes found and
-cost is on a third page, [`review-figures.md`](review-figures.md).
+[`plugin-pass.md`](plugin-pass.md). Each section but twenty-seven was part of `code-review.md` and
+is as it stood there, so "this file" in one is `code-review.md`, and "this rule", "this paragraph"
+and "the paragraph above" are that file's. All but five of those were moved on 2026-10-10 (#672),
+the one on what the threshold dropped on 2026-10-11 (#626), and the four whose headings open "Cases
+the" on 2026-12-23. The twenty-seven written for this page are the ones for #651, #653, #670, #671,
+#720, #753, #755, #761, #780 to #783, #788, #813, #816, #818 to #820, #878, #879, #892, #914, #927,
+#928, #929 and #933, the ones on the verdicts of 2026-10-10, 2026-10-14, 2026-10-16 and 2026-12-25,
+the one on the wrap width and the one on what the scores decided. What each pull request's two
+passes found and cost is on a third page, [`review-figures.md`](review-figures.md).
 
 **Read this page** when a rule is revisited or doubted, and when the case behind a rule's ticket
 number is wanted in full. Reviewing a branch does not need it. **The rule is the one
@@ -676,7 +676,7 @@ figure and was not split out.
 **None of the ten touches a mod.** Each changes files under `docs/`, `.claude/`, `scripts/`,
 `tools/` or `.github/`, or `CLAUDE.md`, and nothing else, read from each pull request's list of
 files on 2026-10-10. So the ten say nothing of what the pass finds in Lua or in a prototype, which
-is why the next revisit also falls due at five rows that touch one.
+is why the second revisit was also set to fall due at five rows that touch one.
 
 ### What the verdict of 2026-10-14 rested on
 
@@ -761,6 +761,56 @@ still say he has not seen it; #712's, with nothing to grade, says nothing of it.
 touches a mod**, #711, with one file under `realistic-fusion-refreshed/`, a comment in
 `realistic-fusion-refreshed/prototypes/entities.lua`, read from each pull request's list of files on
 2026-10-16. So the ten still say almost nothing of what the pass finds in Lua or in a prototype.
+
+### What the verdict of 2026-12-25 rested on
+
+Under the same rule, at its fourth revisit. Written for this page on 2026-12-25 (#947), from the
+rows of [`review-figures.md`](review-figures.md) as they were that day at `f7d4bfe`, and from the
+pull requests' changed files and comments, read with `gh api graphql`. [Truls's verdict is a comment
+on #947](https://github.com/trulsjo/realistic-fusion-refreshed/issues/947#issuecomment-8074404304).
+
+**The trigger it fell due by** was ten more routine rows, or the first five that touch a mod,
+whichever came first, which Truls set on 2026-10-10 and kept on 2026-10-14 and 2026-10-16. A row
+touches a mod when its pull request changes a file under `realistic-fusion-refreshed-assets/`,
+`realistic-fusion-refreshed-core/` or `realistic-fusion-refreshed/`, which was `plugin-pass.md`'s
+reading of the words. Counted from the row after #721's, the tenth routine row is #743's and the
+fifth that touches a mod is #822's, so the ten came first. Nothing in `/plugin-pass` raised it. The
+61 rows from #746's to #943's say that this revisit has no verdict yet. They are left as written,
+and #743's has the verdict's date.
+
+The rows are the 71 from #723's to #943's. **28 of the 63 findings the plugin pass raised and that
+were fixed were serious, on 23 of the 71 branches.** The third verdict's ten rows had 5 of 10, on 5
+of 10. 31 of the 71 passes led to no fix, #795's among them, whose two real findings its row has as
+waiting on Truls. The passes used 182 766 435 tokens over all requests, 2 574 175 a pass.
+
+| Pull requests after #721's row | Number | Serious findings | Tokens for each serious finding |
+|---|---|---|---|
+| touch a mod | 19 | 12 | 5.4 million |
+| scripts, no mod | 35 | 9 | 9.5 million |
+| Markdown only | 17 | 7 | 4.7 million |
+| also read by a review panel | 14 | 4 | 10.4 million |
+| no panel found | 57 | 24 | 5.9 million |
+
+The first three rows are one split of the 71, and the last two another.
+
+**What it catches.** 27 of the 28 are false sentences or wrong figures. The other is #881's, a
+clean-up step that would have removed a running subagent's checkout. None was broken code in a mod
+or a script.
+
+**The verifier, judged at the same revisit.** It was handed 124 candidates and found 66 real, 57 not
+real and one, on #901, not verified.
+
+**The review's own records**, a commit message, a row of `review-figures.md`, a line on
+`code-review-history.md` or a pull request's body: none of the 28 serious findings was about one.
+Truls ruled that such findings are not counted apart.
+
+What the figures do not show:
+
+- **That last split was not made for the pre-PR review**, where #724 saw the problem, nor for the
+  pass's findings that are not graded serious. Truls was told the first.
+- **The grades are the sessions' own**, and Truls was shown sums and not each row's grade.
+- **A panel is counted only where the pull request's comments name its reviewers.**
+- **Most of the tokens are cache reads**, so they are not a price.
 
 ### A probe whose reads were in no file, on #920 (#927)
 
