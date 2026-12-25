@@ -110,8 +110,8 @@
     `commit-refused-no-pathconv` and `stale-marker-no-pathconv` run
     those two again with MSYS_NO_PATHCONV=1 set, and the first two run with it cleared, each pair
     after a check that the setting is in effect. With it set, a hook that hands pwsh its directory
-    as Git Bash writes it, /c/... for one, has every commit refused: the first reaches pre-commit
-    alone, and the second commit-msg too.
+    in the shell's own form, /c/... for one, which then arrives unconverted, has every commit
+    refused: the first reaches pre-commit alone, and the second commit-msg too.
 
 .EXAMPLE
     pwsh -File scripts/run-gates.ps1
@@ -204,11 +204,11 @@ if ($SelfTest) {
 
     function Invoke-WithPathConversion([scriptblock] $Body, [switch] $Off) {
         <#  Runs a half with MSYS_NO_PATHCONV cleared, whatever this process inherited, or, with
-            -Off, with it set to 1, where Git Bash hands pwsh a path as Git Bash
-            writes it, /c/... for one (#932), and puts the variable back as it was. Throws where the
-            variable is not in effect, since each half passes without it. A string the half returns
-            with -Off is said to be from such a run. Anything else goes on as it is, so a half that
-            returns nothing, or more than its one string, still fails in the runner.  #>
+            -Off, with it set to 1, where Git's shell hands pwsh its own form of a path, /c/... for
+            one, unconverted (#932), and puts the variable back as it was. Throws where that setting
+            is not in effect, since each half passes in either. A string the half returns with -Off
+            is said to be from such a run. Anything else goes on as it is, so a half that returns
+            nothing, or more than its one string, still fails in the runner.  #>
         $before = $env:MSYS_NO_PATHCONV
         $env:MSYS_NO_PATHCONV = $Off ? '1' : $null
         $state = $Off ? 'with MSYS_NO_PATHCONV=1' : 'with MSYS_NO_PATHCONV cleared'
