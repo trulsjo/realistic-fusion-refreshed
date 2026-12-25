@@ -108,10 +108,12 @@
     marker naming a process that has exited and requires the commit to go through, the hook saying
     the marker was stale and dated-line.ps1, which commit-msg runs, printing its line. Since #932
     `commit-refused-no-pathconv` and `stale-marker-no-pathconv` run
-    those two again with MSYS_NO_PATHCONV=1 set, and the first two run with it cleared, each pair
+    those two again with MSYS_NO_PATHCONV=1 set, and `commit-refused-during-run` and
+    `stale-marker-ignored` run with it cleared, each of the four
     after a check that the setting is in effect. With it set, a hook that hands pwsh its directory
     in the shell's own form, /c/... for one, which then arrives unconverted, has every commit
-    refused: the first reaches pre-commit alone, and the second commit-msg too.
+    refused: `commit-refused-no-pathconv` reaches pre-commit alone, and `stale-marker-no-pathconv`
+    commit-msg too.
 
 .EXAMPLE
     pwsh -File scripts/run-gates.ps1
