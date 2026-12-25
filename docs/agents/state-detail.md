@@ -780,4 +780,5 @@ One line for each change to a gate, newest last, with its date and its ticket.
   that a repeat whose input has its keys in another order is not said to differ, and one with a
   number turned into a string is; that a `--to` ending in `.000` ends there, and the file's head
   gives a `--to` back with the fraction it was given; and that a malformed session, version or text
-  is said, in a result, a turn, a queue's line or an attachment.
+  is said, in a result, a turn, a queue's line or an attachment. A name that opens with a dot, as
+  `.audit`, is proven refused too.
