@@ -210,7 +210,7 @@ if ($SelfTest) {
         $env:MSYS_NO_PATHCONV = '1'
         try {
             & $Body | ForEach-Object {
-                if ($_ -is [string] -and $_.Trim()) { "with MSYS_NO_PATHCONV=1, $_" } else { $_ }
+                if ($_ -is [string] -and $_.Trim()) { "with MSYS_NO_PATHCONV=1, $_" } else { Write-Output -NoEnumerate $_ }
             }
         } finally { $env:MSYS_NO_PATHCONV = $before }
     }
