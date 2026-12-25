@@ -107,10 +107,11 @@
     pre-commit to refuse it naming the process the marker holds; and `stale-marker-ignored` plants a
     marker naming a process that has exited and requires the commit to go through, the hook saying
     the marker was stale and dated-line.ps1, which commit-msg runs, printing its line. Since #932
-    `commit-refused-no-pathconv` and `stale-marker-no-pathconv` run those two again with
-    MSYS_NO_PATHCONV=1 set, where a hook that hands pwsh its directory as Git Bash writes it, /c/...
-    for one, has every commit refused: the first reaches pre-commit alone, and the second commit-msg
-    too.
+    `commit-refused-no-pathconv` and `stale-marker-no-pathconv` run
+    those two again with MSYS_NO_PATHCONV=1 set, and the first two run with it cleared, each pair
+    after a check that the setting is in effect. With it set, a hook that hands pwsh its directory
+    as Git Bash writes it, /c/... for one, has every commit refused: the first reaches pre-commit
+    alone, and the second commit-msg too.
 
 .EXAMPLE
     pwsh -File scripts/run-gates.ps1
@@ -201,23 +202,26 @@ if ($SelfTest) {
         return $out
     }
 
-    function Invoke-WithoutPathConversion([scriptblock] $Body) {
-        <#  Runs a half with MSYS_NO_PATHCONV=1, where Git Bash hands pwsh a path as Git Bash
+    function Invoke-WithPathConversion([scriptblock] $Body, [switch] $Off) {
+        <#  Runs a half with MSYS_NO_PATHCONV cleared, whatever this process inherited, or, with
+            -Off, with it set to 1, where Git Bash hands pwsh a path as Git Bash
             writes it, /c/... for one (#932), and puts the variable back as it was. Throws where the
-            variable is not in effect, since each half passes without it. A string the
-            half returns is said to be from such a run. Anything else goes on as it is, so a half
-            that returns nothing, or more than its one string, still fails in the runner.  #>
+            variable is not in effect, since each half passes without it. A string the half returns
+            with -Off is said to be from such a run. Anything else goes on as it is, so a half that
+            returns nothing, or more than its one string, still fails in the runner.  #>
         $before = $env:MSYS_NO_PATHCONV
-        $env:MSYS_NO_PATHCONV = '1'
+        $env:MSYS_NO_PATHCONV = $Off ? '1' : $null
+        $state = $Off ? 'with MSYS_NO_PATHCONV=1' : 'with MSYS_NO_PATHCONV cleared'
         try {
             # An alias that opens with ! runs in Git's shell, and git.exe is a native program there,
             # so what it is handed says whether the variable is in effect.
             $handed = "$(git -c 'alias.rf-path=!git rev-parse --sq-quote /c/rf-path' rf-path 2>&1)".Trim()
-            if ($handed -ne "'/c/rf-path'") {
-                throw "with MSYS_NO_PATHCONV=1, Git's shell handed git /c/rf-path as $handed, so this half would run as the one without it does."
+            # Off Windows no shell converts, so there the path arrives as it was in both states.
+            if (($handed -eq "'/c/rf-path'") -ne ($Off -or -not $IsWindows)) {
+                throw "$state, Git's shell handed git /c/rf-path as $handed, so this half would run as the one in the other state does."
             }
             & $Body | ForEach-Object {
-                if ($_ -is [string] -and $_.Trim()) { "with MSYS_NO_PATHCONV=1, $_" } else { Write-Output -NoEnumerate $_ }
+                if ($Off -and $_ -is [string] -and $_.Trim()) { "$state, $_" } else { Write-Output -NoEnumerate $_ }
             }
         } finally { $env:MSYS_NO_PATHCONV = $before }
     }
@@ -302,13 +306,13 @@ if ($SelfTest) {
             if ($LASTEXITCODE -ne 0) { throw "the script exited $LASTEXITCODE when only a git-ignored file was written:`n$($out | Out-String)" }
             'a run that writes only a git-ignored file exits 0, as it did before the tree was watched.'
         } }
-        @{ Name = 'commit-refused-during-run'; Body = $commitRefused }
-        @{ Name = 'stale-marker-ignored'; Body = $staleIgnored }
+        @{ Name = 'commit-refused-during-run'; Body = { Invoke-WithPathConversion $commitRefused } }
+        @{ Name = 'stale-marker-ignored'; Body = { Invoke-WithPathConversion $staleIgnored } }
         @{ Name = 'commit-refused-no-pathconv'; Body = {
-            Invoke-WithoutPathConversion $commitRefused
+            Invoke-WithPathConversion $commitRefused -Off
         } }
         @{ Name = 'stale-marker-no-pathconv'; Body = {
-            Invoke-WithoutPathConversion $staleIgnored
+            Invoke-WithPathConversion $staleIgnored -Off
         } }
     ) } finally { Remove-Item -Recurse -Force $temp -ErrorAction SilentlyContinue }
     Write-Host '-SelfTest: PASS' -ForegroundColor Green

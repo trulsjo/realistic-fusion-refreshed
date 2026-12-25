@@ -803,3 +803,6 @@ One line for each change to a gate, newest last, with its date and its ticket.
   `dated-line.ps1` prints, so a `commit-msg` that no longer runs that check fails both.
 - 2026-12-25, #932: each no-pathconv half first has Git's shell hand `git` a `/c/...` path, and
   fails unless it arrives unconverted, so a variable that is not in effect is no pass.
+- 2026-12-25, #932: `commit-refused-during-run` and `stale-marker-ignored` run with
+  `MSYS_NO_PATHCONV` cleared, whatever the shell that started the self-test had set, and on
+  Windows fail unless the same path arrives converted.
