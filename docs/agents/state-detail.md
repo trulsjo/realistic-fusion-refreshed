@@ -807,4 +807,4 @@ One line for each change to a gate, newest last, with its date and its ticket.
   `MSYS_NO_PATHCONV` cleared, whatever the shell that started the self-test had set, and on
   Windows fail unless the same path arrives converted.
 - 2026-12-25, #932: the check of that path in all four halves also fails where the `git` that prints
-  it does, whose error had passed for a converted path.
+  it does. In the two that ask for a converted path, its error had passed for one.
