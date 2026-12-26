@@ -228,7 +228,8 @@ it. They are outside the repository, so a worktree does not lack them."
    nothing. The first line below prints one line for each pass with a comment of this form there so
    far, #935's included, so the count of its lines before this comment is posted is this pass's
    number. It reads each comment's first `###` heading alone, so one quoted further down, or a second
-   comment for the same pass, adds nothing. The second gets the spawns' times from the session's
+   comment for the same pass, adds nothing. Where #935's line is not printed, the read failed: run it
+   again. The second gets the spawns' times from the session's
    transcript, `<session id>.jsonl`, which is beside the `<session id>` directory that holds step 6's
    `subagents`. Both run unchanged in Git Bash and in PowerShell 7:
 
