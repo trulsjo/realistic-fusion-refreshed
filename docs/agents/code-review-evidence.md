@@ -2,15 +2,15 @@
 
 The measurements and the cases behind the rules of [`code-review.md`](code-review.md) and the two
 pages that hold parts of them, [`review-session.md`](review-session.md) and
-[`plugin-pass.md`](plugin-pass.md). Each section but twenty-seven was part of `code-review.md` and
+[`plugin-pass.md`](plugin-pass.md). Each section but twenty-eight was part of `code-review.md` and
 is as it stood there, so "this file" in one is `code-review.md`, and "this rule", "this paragraph"
 and "the paragraph above" are that file's. All but five of those were moved on 2026-10-10 (#672),
 the one on what the threshold dropped on 2026-10-11 (#626), and the four whose headings open "Cases
-the" on 2026-12-23. The twenty-seven written for this page are the ones for #651, #653, #670, #671,
-#720, #753, #755, #761, #780 to #783, #788, #813, #816, #818 to #820, #878, #879, #892, #914, #927,
-#928, #929 and #933, the ones on the verdicts of 2026-10-10, 2026-10-14, 2026-10-16 and 2026-12-25,
-the one on the wrap width and the one on what the scores decided. What each pull request's two
-passes found and cost is on a third page, [`review-figures.md`](review-figures.md).
+the" on 2026-12-23. The twenty-eight written for this page are the ones for #651, #653, #670, #671,
+#720, #753, #755, #761, #780 to #783, #788, #813, #816, #818 to #820, #878, #879, #892, #914, #926,
+#927, #928, #929 and #933, the ones on the verdicts of 2026-10-10, 2026-10-14, 2026-10-16 and
+2026-12-25, the one on the wrap width and the one on what the scores decided. What each pull
+request's two passes found and cost is on a third page, [`review-figures.md`](review-figures.md).
 
 **Read this page** when a rule is revisited or doubted, and when the case behind a rule's ticket
 number is wanted in full. Reviewing a branch does not need it. **The rule is the one
