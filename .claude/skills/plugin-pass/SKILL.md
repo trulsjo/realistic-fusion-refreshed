@@ -235,8 +235,10 @@ it. They are outside the repository, so a worktree does not lack them."
    python tools/session-records.py "<transcript>" isolated-spawns-<n> "--text=plugin pass #<n>: "
    ```
 
-   The file the second writes has each spawn's call time, its result's time and a refusal's text. The
-   comment is:
+   The file the second writes has each spawn's call time, its result's time and a refusal's text. It
+   takes in every call that holds those words, a spawn without isolation among them, so the ones for
+   the comment's table are the calls of `Agent` that hold the line `isolation: worktree`. The comment
+   is:
 
    ```
    ### Refused isolated spawns: the plugin pass on #<n>, <date>
