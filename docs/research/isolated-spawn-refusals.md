@@ -305,7 +305,7 @@ What the session had run before each:
   `028d38506480f56b83477018eddfea19e97a02fe`, which was not the pull request's head. The worktree was
   on its `worktree-agent-` branch, with the lock line of the session's own `claude.exe`.
 
-**The refused spawns were slow, and slowness alone is not enough.** A time here is from a spawn's
+**The refused spawns were slow, and a slower one was not refused.** A time here is from a spawn's
 call to its result, so in a message of several spawns it takes in the wait for the rest of the
 message, and it does not say what the time went to. "On its own" is the verifier, and on #935 the
 retry; #918's and #941's passes had none.
@@ -326,9 +326,9 @@ retry; #918's and #941's passes had none.
 | #948 | 6 | 0 | 27.2 | 43.0 |
 
 The seven passes after #935's asked for 41 isolated spawns and had none refused. *Inferred* from
-#935's two times, one pass, and not tested: slow setup of the worktree is what those times show, and
-it plays a part in a refusal. #948's verifier is the case against a slow spawn being enough: it took
-43.0 seconds, longer than either refused spawn, and was not refused.
+#935's two times, one pass, and not tested: those spawns were slow because the worktree's setup was,
+and slow setup plays a part in a refusal. #948's verifier took 43.0 seconds, longer than either
+refused spawn, and was not refused. *Inferred* from that: slowness alone is not enough.
 
 ## What it suggests for `/plugin-pass` step 2
 
@@ -355,8 +355,8 @@ These suggestions are not decisions. Step 2 is not changed here.
   reviewer's worktree until its completion notice has arrived. **It does not cover every refusal**:
   #935's first came when the session had run no command in a worktree of that pass.
 - **A slow setup may play a part**, *inferred* from the time from call to result of #935's two
-  refused spawns, one pass, and not tested. A slow spawn is not enough on its own: #948's verifier
-  took longer than both and was not refused.
+  refused spawns, one pass, and not tested. Slowness alone is not enough, *inferred* from #948's
+  verifier, which took longer than both and was not refused.
 - **The twenty worktrees started at the commit `main` and `origin/main` both held, not at the
   branch the session was on.** On #901 the refused worktree sat at `main`'s head, by #882's
   comment on that pass. Whether the tool starts from `main` or from `origin/main`, the probe
