@@ -342,7 +342,7 @@ These suggestions are not decisions. Step 2 is not changed here.
   request's head and reads the change, on the two passes above for 45 to 153 seconds. A probe
   agent did neither, and by their completion notices ran for 15.2 to 30.2 seconds. The refusal may
   depend on one of those, and this probe cannot say which.
-- **One thing the probe did see is close to three refusals.** #901's said, as #882's comment on
+- **One thing the probe did see is close to refusals on three passes.** #901's said, as #882's comment on
   that pass quotes it, that "the protected checkout C:/src/factorio/realistic-fusion-refreshed has
   git metadata that could not be resolved", and to "remove the corrupt .git entry"; #935's first
   said the same; #916's row
