@@ -227,14 +227,15 @@ it. They are outside the repository, so a worktree does not lack them."
    comment on #882** (#926) with `gh issue comment 882 --body-file`. With none refused, post
    nothing. The first line below prints one line for each pass with a comment of this form there so
    far, #935's included, so the count of its lines before this comment is posted is this pass's
-   number. It reads each comment's first `###` heading alone, so one quoted further down, or a second
-   comment for the same pass, adds nothing. Where #935's line is not printed, the read failed: run it
-   again. The second gets the spawns' times from the session's
+   number. It takes a comment only where it opens with the heading, below one quoted line at most, so
+   a heading further down in any comment, or a second comment for the same pass, adds nothing. Where
+   #935's line is not printed, the read failed: run it again. The second gets the spawns' times from
+   the session's
    transcript, `<session id>.jsonl`, which is beside the `<session id>` directory that holds step 6's
    `subagents`. Both run unchanged in Git Bash and in PowerShell 7:
 
    ```
-   gh issue view 882 --json comments --jq '[.comments[].body | [scan("(?m)^### .*")][0] // "" | scan("^### Refused isolated spawns: the plugin pass on #[0-9]+")] | unique | .[]'
+   gh issue view 882 --json comments --jq '[.comments[].body | scan("^(?:>.*[\r\n]+)?### (Refused isolated spawns: the plugin pass on #[0-9]+)") | .[0]] | unique | .[]'
    python tools/session-records.py "<transcript>" isolated-spawns-<n> "--text=plugin pass #<n>: "
    ```
 
