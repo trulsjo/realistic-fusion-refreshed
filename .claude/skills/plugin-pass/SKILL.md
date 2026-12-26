@@ -100,12 +100,14 @@ it. They are outside the repository, so a worktree does not lack them."
 
    **Where the reviewers will be spawned with isolation, list what is there already** (#926),
    before the first spawn, and keep what it prints for step 4. These three also run unchanged in
-   Git Bash and in PowerShell, and the last prints `absent` for a folder that does not exist:
+   Git Bash and in PowerShell. The last names `.claude/worktrees` twice, in the session's directory
+   and in the main checkout, which differ where the session runs in a linked worktree, and prints
+   `absent` for a folder that does not exist:
 
    ```
    git worktree list --porcelain
    git branch --list "worktree-agent-*"
-   python -c "import os, sys; [print(d, os.listdir(d) if os.path.isdir(d) else 'absent') for d in sys.argv[1:]]" .claude/worktrees "$(git rev-parse --git-common-dir)/worktrees"
+   python -c "import os, sys; [print(d, os.listdir(d) if os.path.isdir(d) else 'absent') for d in sys.argv[1:]]" .claude/worktrees "$(git rev-parse --git-common-dir)/../.claude/worktrees" "$(git rev-parse --git-common-dir)/worktrees"
    ```
 
    Done when the six have been read, and that listing printed where the pass uses isolation.
