@@ -326,8 +326,8 @@ retry; #918's and #941's passes had none.
 | #948 | 6 | 0 | 27.2 | 43.0 |
 
 The seven passes after #935's asked for 41 isolated spawns and had none refused. *Inferred* from
-#935's two times, one pass, and not tested: those spawns were slow because the worktree's setup was,
-and slow setup plays a part in a refusal. #948's verifier took 43.0 seconds, longer than either
+#935's two times, one pass, and not tested: the worktree's setup may have been what was slow, and
+slow setup may play a part in a refusal. #948's verifier took 43.0 seconds, longer than either
 refused spawn, and was not refused. *Inferred* from that: slowness alone is not enough.
 
 ## What it suggests for `/plugin-pass` step 2
