@@ -55,7 +55,7 @@ is for one told not to, and it adds only where such a pass runs.
   any other is left, and so is every other `.claude/worktrees/agent-*` worktree. Step 4 of
   `/plugin-pass` says how, and what else it leaves.
 - **Each refusal of an isolated spawn is recorded in a comment on #882** (Truls, 2026-12-24, #926),
-  a hook's refusal included, which its text tells apart. The ticket stays open to collect them,
+  a hook's refusal included, which its text tells apart. #882 stays open to collect them,
   because what makes the Agent tool refuse is not known. The comment gives each
   refusal's exact text, how long each isolated spawn of the pass took from its call to its result,
   and which worktrees, `worktree-agent-*` branches and leftover folders existed before the first
