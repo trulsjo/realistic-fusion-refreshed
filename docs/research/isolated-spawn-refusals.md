@@ -307,7 +307,8 @@ What the session had run before each:
 
 **The refused spawns were slow, and slowness alone is not enough.** A time here is from a spawn's
 call to its result, so in a message of several spawns it takes in the wait for the rest of the
-message. "On its own" is the verifier, and on #935 the retry; #918's and #941's passes had none.
+message, and it does not say what the time went to. "On its own" is the verifier, and on #935 the
+retry; #918's and #941's passes had none.
 
 | Pass | Isolated spawns | Refused | Fifth of five in one message, s | On its own, s |
 |---|---|---|---|---|
@@ -325,9 +326,9 @@ message. "On its own" is the verifier, and on #935 the retry; #918's and #941's 
 | #948 | 6 | 0 | 27.2 | 43.0 |
 
 The seven passes after #935's asked for 41 isolated spawns and had none refused. *Inferred* from
-#935's two times, one pass, and not tested: slow setup plays a part in a refusal. #948's verifier is
-the case against it being enough: it took 43.0 seconds, longer than either refused spawn, and was
-not refused.
+#935's two times, one pass, and not tested: slow setup of the worktree is what those times show, and
+it plays a part in a refusal. #948's verifier is the case against a slow spawn being enough: it took
+43.0 seconds, longer than either refused spawn, and was not refused.
 
 ## What it suggests for `/plugin-pass` step 2
 
@@ -353,8 +354,9 @@ These suggestions are not decisions. Step 2 is not changed here.
   leave what a later isolation check refuses. If so, step 2 would avoid running anything in a
   reviewer's worktree until its completion notice has arrived. **It does not cover every refusal**:
   #935's first came when the session had run no command in a worktree of that pass.
-- **A slow setup may play a part**, *inferred* from #935's two refused spawns, one pass, and not
-  tested. It is not enough on its own: #948's verifier was slower than both and was not refused.
+- **A slow setup may play a part**, *inferred* from the time from call to result of #935's two
+  refused spawns, one pass, and not tested. A slow spawn is not enough on its own: #948's verifier
+  took longer than both and was not refused.
 - **The twenty worktrees started at the commit `main` and `origin/main` both held, not at the
   branch the session was on.** On #901 the refused worktree sat at `main`'s head, by #882's
   comment on that pass. Whether the tool starts from `main` or from `origin/main`, the probe
