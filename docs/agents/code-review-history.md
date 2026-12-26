@@ -649,6 +649,16 @@ One line for each, newest last. The passages above are not edited.
   run is made for the body but a `ship-check.ps1` run for one that quotes it. The rule is there,
   under *The reading after the last fix commit*, and step 7 of `/pre-pr-review` carries it out. No
   gate reads it.
+- **2026-12-24, #926: each refusal of an isolated spawn on a plugin pass is recorded in a comment on
+  #882**, with its text, how long each isolated spawn of the pass took, the pass's number and what
+  worktrees, `worktree-agent-*` branches and leftover folders existed before the first spawn. A pass
+  that uses isolation lists those before it spawns, whether or not a refusal follows. #882's probe
+  had found no refusal, and #935's pass then had two. Truls decided in the triage brief on #926 that
+  neither of the two inferences the ticket names is probed, that each refusal is recorded on #882,
+  with what, and that he takes the question up again after three more passes with a refusal. The
+  branch's pre-PR review found that a wording of the session's left a hook's refusal out, where he
+  had ruled on each. The rule is on `plugin-pass.md`, under *What the session does*, and steps 1 and
+  4 of `/plugin-pass` carry it out. No gate reads it.
 - **2026-12-25, #947: Truls's verdict on the fourth rule's fourth revisit.** The plugin pass
   stays on every pull request, and so does the verifier. Findings on the review's own records are
   not counted apart, which settles what #724 left for this revisit. The rule is next revisited at
