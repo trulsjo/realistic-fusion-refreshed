@@ -837,7 +837,7 @@ a later session's; one listing was also in a file outside the repository.
   the third in the file: the note said that the worktrees' directories and branches were read only
   after a round, where three reads between notices listed them too.
 
-### Two refused spawns with no listing before them, on #935 (#926)
+### Two refused spawns with no full listing before them, on #935 (#926)
 
 Under the paragraph on where the plugin pass's subagents work. On #935's pass the Agent tool refused
 two isolated spawns. The session had read `git worktree list` and the `worktree-agent-*` branches
