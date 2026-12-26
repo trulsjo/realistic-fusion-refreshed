@@ -221,8 +221,9 @@ it. They are outside the repository, so a worktree does not lack them."
    `origin/main`, and a branch `-d` refuses are left, and the pull request's body names each one
    left and why.
 
-   **Where the Agent tool itself refused an isolated spawn of this pass, post a comment on #882**
-   (#926) with `gh issue comment 882 --body-file`. With none so refused, post nothing. The first
+   **Where an isolated spawn of this pass was refused, by the Agent tool or by a hook, post a
+   comment on #882** (#926) with `gh issue comment 882 --body-file`. With none refused, post
+   nothing. The first
    line below prints a line for each pass recorded there so far, #935's included, so the count of
    its lines before this comment is posted is this pass's number. The second gets the spawns' times
    from the session's transcript, which is beside the directory step 6 names, as
