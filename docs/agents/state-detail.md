@@ -98,10 +98,12 @@ where the fetcher is run from.
 directory, loads and dumps through `vendor/grado-factorio-tools/scripts/load-harness-lib.ps1`, and
 since #456 the third-party sets come from the shared `fetch-mods.ps1`, pinned in
 `scripts/mod-sets.psd1`. Both need the submodule initialised — `git submodule update --init`, the
-same step the commit hook already asks for — and the fetcher caches under `.mod-cache/<set>` of the
-directory it runs in, so run it from the repository root. Since #458 `factorio-lib.ps1` takes the
-same harness for every script that sources it, so every gate here needs the submodule, the one that
-starts no game (`ship-check.ps1`) included. From #462 until #608 none of the harness's functions
+same step the commit hook already asks for — and the fetcher fills `.mod-cache/<set>` of the
+directory it runs in, so run it from the repository root. Since #950's pin it puts there links into
+one store of mods that every project on the machine shares, outside the repository
+(grado-factorio-tools#648). Since #458 `factorio-lib.ps1` takes the same harness for every script
+that sources it, so every gate here needs the submodule, the one that starts no game
+(`ship-check.ps1`) included. From #462 until #608 none of the harness's functions
 was defined a second time in this repo. **Five are again since #608's pin**, `733821b`
 (2026-10-12): `Get-ModLinks`, `Get-LocaleFailure`, `Invoke-FactorioStep`, `Invoke-SelfTestHalves`
 and `Test-SelfTestRunner`, which the tools repository took from `scripts/factorio-lib.ps1`
@@ -808,3 +810,16 @@ One line for each change to a gate, newest last, with its date and its ticket.
   Windows fail unless the same path arrives converted.
 - 2026-12-25, #932: the check of that path in all four halves also fails where the `git` that prints
   it does. In the two that ask for a converted path, its error had passed for one.
+- 2026-12-30, the tools pin moves from `a5a905c` to `48eb7f5`, #950, measured with `pin-measure.ps1`
+  on `main` at `ee294bc`, the table in #950's pull request: of 40 rows, four exits change, each from
+  0 to 1. They are the `-SelfTest -Settings` of `ask-before-download.ps1`,
+  `refuse-python-heredoc.ps1`, `refuse-hanging-bash.ps1` and `refuse-cd-into-mod-cache.ps1`, which
+  at the new pin fail on the `case` lines `main` had in `.claude/settings.json`. The move's commit
+  copies the new lines from the scripts, and all eight session hooks pass on it. The lines start a
+  hook for a name in capitals too, and `refuse-cd-into-mod-cache.ps1` guards the shared mod store
+  beside the two caches. `refuse-git-discard.ps1` reads a `/c/...` path as `C:/...`, so it checks a
+  command that begins with a `cd` to one, which it let through as not checked.
+  Of what the gates and git hooks run, `commit-check.ps1` and `pr-body-check.ps1` also refuse an
+  invisible format character, and the harness throws on a mod link whose folder is gone, where the
+  mod would have been left out of the load. `scripts/pin-forms.psd1` gains the self-tests of
+  `get-dump.ps1` and `dev-launch.ps1`, which pass at both pins.

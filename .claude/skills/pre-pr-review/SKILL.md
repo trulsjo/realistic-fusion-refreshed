@@ -365,7 +365,7 @@ running after step 6: that section has more for it to do. Step 7 is done after t
    pwsh -NoProfile -File vendor/grado-factorio-tools/scripts/pr-body-check.ps1 "<scratch>/body.md" && gh pr edit <n> --body-file "<scratch>/body.md"
    ```
 
-   A body it fails is not sent; the shared `pr-body-convention.md`, *The four rules every run
+   A body it fails is not sent; the shared `pr-body-convention.md`, *The five rules every run
    checks*, which `docs/agents/issue-tracker.md` links, has what it checks.
 
    **A body that quotes a `scripts/ship-check.ps1` result is sent only when a run on the head
