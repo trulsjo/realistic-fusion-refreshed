@@ -69,6 +69,11 @@
         # The tech-tree viewer .gitignore and docs/research/tree-layout-levers.md name. Starts the
         # game.
         @{ Name = 'tree-viewer-selftest'; From = 'tools'; Script = 'tree-viewer.ps1'; Args = @('-SelfTest') }
+        # tools/extract-geometry.py takes its dump with it, and load-check.ps1 runs that. Its
+        # self-test starts no game.
+        @{ Name = 'get-dump-selftest'; From = 'tools'; Script = 'get-dump.ps1'; Args = @('-SelfTest') }
+        # Hand play starts the game with it (CLAUDE.md). Its self-test starts none.
+        @{ Name = 'dev-launch-selftest'; From = 'tools'; Script = 'dev-launch.ps1'; Args = @('-SelfTest') }
         # load-harness-lib.ps1 has no -SelfTest. Run as a file it only defines its functions, so
         # this form proves no more than that it parses; load-check-fromzips below is what runs it.
         @{ Name = 'load-harness-lib'; From = 'tools'; Script = 'load-harness-lib.ps1'; Args = @() }

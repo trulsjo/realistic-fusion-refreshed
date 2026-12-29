@@ -38,7 +38,7 @@ parts. What this repository's own rules were measured on is on
   *Blocked by* says, as the tickets are created. **Run the POST with the Bash tool**: a
   `Bash(...)` rule in the tracked `.claude/settings.json` allows it there, for a ticket of this
   repository, `grado-factorio-modpack`, `grado-factorio-tools` or `true-nukes-refreshed` (#859).
-- **Pull request body**: the shared page's four rules, with no switch turned on here. The
+- **Pull request body**: the shared page's five rules, with no switch turned on here. The
   `mattpocock-skills:pr` skill fills the template's three headings where that plugin is installed,
   and they are written by hand where it is not. This repository adds to what it produces: above
   the template, one `Closes #<n>` line of its own for each ticket the branch resolves, where it

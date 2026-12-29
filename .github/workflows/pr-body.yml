@@ -1,8 +1,8 @@
 # The pull request's body, checked by the shared pr-body-check.ps1 (#730): the pr template's three
-# headings and, since #753, its four markers, no commit cited that is not on main, and no closing
-# keyword outside a lone `Closes #N` line. `edited` is among the triggers so an edited body is
-# checked again. The body reaches the script through the environment, never pasted into the command.
-# The script refuses a shallow clone.
+# headings and, since #753, its four markers, no commit cited that is not on main, no closing
+# keyword outside a lone `Closes #N` line and, since #950, no invisible format character. `edited`
+# is among the triggers so an edited body is checked again. The body reaches the script through the
+# environment, never pasted into the command. The script refuses a shallow clone.
 #
 # In a file of its own so that a body-only edit starts no run of gates.yml (#930): one that
 # skipped its jobs hid their results on the pull request, as gates.yml's header says.
