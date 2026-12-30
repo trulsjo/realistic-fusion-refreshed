@@ -10,8 +10,9 @@ Issues and PRDs for this repo live as GitHub issues. Use the `gh` CLI for all op
 the tools submodule at its pin
 ([on GitHub](https://github.com/trulsjo/grado-factorio-tools/blob/main/docs/tracker-conventions.md),
 whose `main` may be ahead of the pin): reading an issue with `--json`, multi-line bodies through
-`--body-file`, searching before filing, blocked-by, closing, and the bar for a follow-up ticket.
-Read it before filing, blocking or closing an issue. What a pull request's body holds is on
+`--body-file`, searching before filing, blocked-by, closing, narrowing a ticket's scope at triage,
+and the bar for a follow-up ticket. Read it before filing, blocking, closing or narrowing an issue.
+What a pull request's body holds is on
 [`pr-body-convention.md`](../../vendor/grado-factorio-tools/docs/pr-body-convention.md)
 ([on GitHub](https://github.com/trulsjo/grado-factorio-tools/blob/main/docs/pr-body-convention.md)),
 and what a ticket's evidence holds on

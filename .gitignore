@@ -27,8 +27,9 @@ graphify-out/
 # vendor/grado-factorio-tools/scripts/pack-mods.ps1 (see docs/agents/shipping.md)
 dist/
 
-# Third-party mods fetched at the pins in scripts/mod-sets.psd1. Reproducible, and
-# large -- Krastorio 2 alone is 30 MB. Never this repo's own code.
+# Third-party mods fetched at the pins in scripts/mod-sets.psd1: links into the store every project
+# shares since #950, and the mods themselves in a folder filled before it. Reproducible, and never
+# this repo's own code.
 .mod-cache*/
 
 # Rendered tech-tree viewers -- rebuildable from any mod set with vendor/grado-factorio-tools/scripts/tree-viewer.ps1

@@ -816,9 +816,15 @@ One line for each change to a gate, newest last, with its date and its ticket.
   `refuse-python-heredoc.ps1`, `refuse-hanging-bash.ps1` and `refuse-cd-into-mod-cache.ps1`, which
   at the new pin fail on the `case` lines `main` had in `.claude/settings.json`. The move's commit
   copies the new lines from the scripts, and all eight session hooks pass on it. The lines start a
-  hook for a name in capitals too, and `refuse-cd-into-mod-cache.ps1` guards the shared mod store
-  beside the two caches. `refuse-git-discard.ps1` reads a `/c/...` path as `C:/...`, so it checks a
-  command that begins with a `cd` to one, which it let through as not checked.
+  hook for a name in capitals too, all but `gh release download`'s, and
+  `refuse-cd-into-mod-cache.ps1` guards the shared mod store beside the two caches.
+  `refuse-git-discard.ps1` reads a `/c/...` path as `C:/...`, so it checks a command that begins
+  with a `cd` to one, which it let through as not checked. It also judges a git call after `!`, a
+  shell keyword such as `time`, or a leading redirection, and one after a `cd` that may not run, at
+  each place it may run; it let these through in silence. Two kinds of call it refused are now
+  let through as NOT checked: a git call after a `cd` behind a keyword, as in
+  `if false; then cd <dir>; fi; git checkout -- f`, and under the Bash tool one after
+  `Set-Location`, which Git Bash does not have.
   Of what the gates and git hooks run, `commit-check.ps1` and `pr-body-check.ps1` also refuse an
   invisible format character, and the harness throws on a mod link whose folder is gone, where the
   mod would have been left out of the load. `scripts/pin-forms.psd1` gains the self-tests of

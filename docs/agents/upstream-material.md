@@ -30,8 +30,9 @@ upstream LGPLv3 is the root, not the whole tree**:
 `Krastorio2Assets/compatibility/IndustrialRevolution/` carries a `SUB-LICENSE.txt` putting its five
 PNGs under **CC BY-NC-ND 4.0**, which the NonCommercial or NoDerivatives rule in `CLAUDE.md` rules
 out outright. Nothing from it is in any of the three mods and nothing from it is committed, checked
-2026-09-12 — the directory is present three times under the git-ignored `.mod-cache*/`, which is
-where the gates unpack upstream. This repo uses the same scheme — see `legal-note.txt`.
+2026-09-12 — the directory was present three times under the git-ignored `.mod-cache*/`, where the
+gates then unpacked upstream. Since #950 the fetcher unpacks into a store outside the repository and links
+to it from `.mod-cache/<set>`. This repo uses the same scheme — see `legal-note.txt`.
 
 **Every item in `C:\src\factorio\_reference\` — what it is, where it came from, when it was obtained
 and what terms it states — is inventoried in `docs/research/reference-provenance.md`** (#234). This
