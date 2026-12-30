@@ -189,15 +189,19 @@ exactly the terms ADR 0001 rules out outright. The directory holds
 
 **The directory was on disk three times all the same that day**, six files each, at
 `.mod-cache/krastorio2/`, `.mod-cache/k2-spaceex/` and `.mod-cache-portal/` — upstream mods the gates
-had downloaded and unpacked there. Since #950 a fetch of a set puts links into a store outside the
-repository in the first two. `.gitignore` excludes `.mod-cache*/`, so none of it is tracked and the
-position is unchanged. Say "not in any shipped mod", not "not in this repo".
+had downloaded and unpacked there (*Measured* 2026-09-12). Since #950 a fetch of a set puts links into
+a store outside the repository in the first two (*Read from source*, `fetch-mods.ps1` of the tools at
+`48eb7f5`). `.gitignore` excludes `.mod-cache*/`, so none of it is tracked and the position is
+unchanged (*Read from source*, `.gitignore`). Say "not in any shipped mod", not "not in this repo".
 
 **Grep for the directory, not for the filenames.** `imersite` is an ordinary Krastorio 2 resource
-name, so searching the working tree for these filenames returns hundreds of hits — almost all of them
-legitimate K2 material with nothing to do with these five PNGs, and the count depends on which mods
-the caches last fetched. `find -L . -type d -name IndustrialRevolution` finds the copies under the
-caches, those behind a link included, which `find` without `-L` does not follow.
+name. On 2026-12-31 a `find -L .` for files with `imersite`, `crushed-rare-metals` or
+`lithium-sulfur-battery` in their names gave 136, all under the caches: 15 were the three copies of
+these five PNGs, and the other 121 were legitimate Krastorio 2 and Space Exploration material
+(*Measured*). The count depends on which mods the caches last fetched.
+`find -L . -type d -name IndustrialRevolution` finds the copies under the caches, those behind a link
+included: a folder behind a junction was found with `-L` and not without it (*Measured* 2026-12-31,
+GNU find 4.11.0).
 
 The finding is a hazard for the next person who copies a sprite out of `Krastorio2Assets/`, not a
 defect in what is already here.

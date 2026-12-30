@@ -824,9 +824,9 @@ One line for each change to a gate, newest last, with its date and its ticket.
   a `cd` that may not run, at each place it may run. The old script let all but the first of these
   through in silence. The other way, a git call after a move it cannot follow is now let through as
   NOT checked, where the old script did not read the move, or read it as made, and refused the call.
-  Such a move is a `cd` behind a keyword, as in `if false; then cd <dir>; fi; git checkout -- f`, a
-  `popd` with no `pushd` before it, or under the Bash tool `Set-Location` or `CD`; the script's
-  header has the rest.
+  Such a move is a `popd` with no `pushd` before it, or, under the Bash tool alone, `Set-Location`,
+  `CD`, or a `cd` behind a keyword, as in `if false; then cd <dir>; fi; git checkout -- f`; the
+  script's header has the rest.
   Of what the gates and git hooks run, `commit-check.ps1` and `pr-body-check.ps1` also refuse an
   invisible format character, and the harness throws on a mod link whose folder is gone, where the
   mod would have been left out of the load. `scripts/pin-forms.psd1` gains the self-tests of
