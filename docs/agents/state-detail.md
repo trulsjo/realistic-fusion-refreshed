@@ -821,10 +821,11 @@ One line for each change to a gate, newest last, with its date and its ticket.
   `refuse-git-discard.ps1` reads a `/c/...` path as `C:/...`, so it checks a command that begins
   with a `cd` to one, which it let through as not checked. It also judges a git call after `!`, a
   shell keyword such as `time`, or a leading redirection, and one after a `cd` that may not run, at
-  each place it may run; it let these through in silence. Two kinds of call it refused are now
-  let through as NOT checked: a git call after a `cd` behind a keyword, as in
-  `if false; then cd <dir>; fi; git checkout -- f`, and under the Bash tool one after
-  `Set-Location`, which Git Bash does not have.
+  each place it may run; it let these through in silence. The other way, a git call after a move it
+  cannot follow is now let through as NOT checked, where the old script did not read the move, or
+  read it as made, and refused the call. Such a move is a `cd` behind a keyword, as in
+  `if false; then cd <dir>; fi; git checkout -- f`, a `popd` with no `pushd` before it, or under the
+  Bash tool `Set-Location` or `CD`; the script's header has the rest.
   Of what the gates and git hooks run, `commit-check.ps1` and `pr-body-check.ps1` also refuse an
   invisible format character, and the harness throws on a mod link whose folder is gone, where the
   mod would have been left out of the load. `scripts/pin-forms.psd1` gains the self-tests of
