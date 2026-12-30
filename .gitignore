@@ -29,7 +29,8 @@ dist/
 
 # Third-party mods fetched at the pins in scripts/mod-sets.psd1. Since #950 .mod-cache/<set> holds
 # links into a store all projects share; a folder filled before that, or one given with
-# -CacheDirectory, holds the mods themselves. Reproducible, and never this repo's own code.
+# -CacheDirectory and no -Link, holds the mods themselves. Reproducible, and never this repo's own
+# code.
 .mod-cache*/
 
 # Rendered tech-tree viewers -- rebuildable from any mod set with vendor/grado-factorio-tools/scripts/tree-viewer.ps1
