@@ -191,14 +191,15 @@ exactly the terms ADR 0001 rules out outright. The directory holds
 `.mod-cache/krastorio2/`, `.mod-cache/k2-spaceex/` and `.mod-cache-portal/` — upstream mods the gates
 had downloaded and unpacked there (*Measured* 2026-09-12). Since #950 a fetch of a set puts links into
 a store outside the repository in the first two (*Read from source*, `fetch-mods.ps1` of the tools at
-`48eb7f5`). `.gitignore` excludes `.mod-cache*/`, so none of it is tracked and the position is
-unchanged (*Read from source*, `.gitignore`). Say "not in any shipped mod", not "not in this repo".
+`48eb7f5`). `.gitignore` excludes `.mod-cache*/`, and `git ls-files` lists nothing under it
+(*Measured* 2026-12-31), so the position is unchanged (*Inferred* from that). Say "not in any shipped
+mod", not "not in this repo".
 
 **Grep for the directory, not for the filenames.** `imersite` is an ordinary Krastorio 2 resource
 name. On 2026-12-31 a `find -L .` for files with `imersite`, `crushed-rare-metals` or
 `lithium-sulfur-battery` in their names gave 136, all under the caches: 15 were the three copies of
-these five PNGs, and the other 121 were legitimate Krastorio 2 and Space Exploration material
-(*Measured*). The count depends on which mods the caches last fetched.
+these five PNGs, and the other 121 were other Krastorio 2 and Space Exploration files (*Measured*).
+The count depends on which mods the caches last fetched.
 `find -L . -type d -name IndustrialRevolution` finds the copies under the caches, those behind a link
 included: a folder behind a junction was found with `-L` and not without it (*Measured* 2026-12-31,
 GNU find 4.11.0).
