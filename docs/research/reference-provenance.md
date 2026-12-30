@@ -187,16 +187,17 @@ exactly the terms ADR 0001 rules out outright. The directory holds
 `buildings`, `entities`, `fluids`, `items`, `pipe`, `pipe-to-ground`, `technologies` and
 `virtual-signals` — nested further inside them.
 
-**The directory is on disk three times all the same**, six files each, at
-`.mod-cache/krastorio2/`, `.mod-cache/k2-spaceex/` and `.mod-cache-portal/` — unpacked upstream mods
-the gates download. `.gitignore` excludes `.mod-cache*/`, so none of it is tracked and the position is
-unchanged. Say "not in any shipped mod", not "not in this repo".
+**The directory was on disk three times all the same that day**, six files each, at
+`.mod-cache/krastorio2/`, `.mod-cache/k2-spaceex/` and `.mod-cache-portal/` — upstream mods the gates
+had downloaded and unpacked there. Since #950 a fetch of a set puts links into a store outside the
+repository in the first two. `.gitignore` excludes `.mod-cache*/`, so none of it is tracked and the
+position is unchanged. Say "not in any shipped mod", not "not in this repo".
 
 **Grep for the directory, not for the filenames.** `imersite` is an ordinary Krastorio 2 resource
 name, so searching the working tree for these filenames returns hundreds of hits — almost all of them
 legitimate K2 material with nothing to do with these five PNGs, and the count depends on which mods
-the caches last fetched. `find . -type d -name IndustrialRevolution` finds the three copies and
-nothing else.
+the caches last fetched. `find -L . -type d -name IndustrialRevolution` finds the copies under the
+caches, those behind a link included, which `find` without `-L` does not follow.
 
 The finding is a hazard for the next person who copies a sprite out of `Krastorio2Assets/`, not a
 defect in what is already here.

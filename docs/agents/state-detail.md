@@ -818,14 +818,15 @@ One line for each change to a gate, newest last, with its date and its ticket.
   copies the new lines from the scripts, and all eight session hooks pass on it. The lines start a
   hook for a name in capitals too, all but `gh release download`'s, and
   `refuse-cd-into-mod-cache.ps1` guards the shared mod store beside the two caches.
-  `refuse-git-discard.ps1` reads a `/c/...` path as `C:/...`, so it checks a command that begins
-  with a `cd` to one, which it let through as not checked. It also judges a git call after `!`, a
-  shell keyword such as `time`, or a leading redirection, and one after a `cd` that may not run, at
-  each place it may run; it let these through in silence. The other way, a git call after a move it
-  cannot follow is now let through as NOT checked, where the old script did not read the move, or
-  read it as made, and refused the call. Such a move is a `cd` behind a keyword, as in
-  `if false; then cd <dir>; fi; git checkout -- f`, a `popd` with no `pushd` before it, or under the
-  Bash tool `Set-Location` or `CD`; the script's header has the rest.
+  Under the Bash tool `refuse-git-discard.ps1` reads a `/c/...` path as `C:/...`, so it checks a
+  command that begins with a `cd` to one, which it let through as not checked, and it judges a git
+  call after `!`, a shell keyword such as `time`, or a leading redirection. It also judges one after
+  a `cd` that may not run, at each place it may run. The old script let all but the first of these
+  through in silence. The other way, a git call after a move it cannot follow is now let through as
+  NOT checked, where the old script did not read the move, or read it as made, and refused the call.
+  Such a move is a `cd` behind a keyword, as in `if false; then cd <dir>; fi; git checkout -- f`, a
+  `popd` with no `pushd` before it, or under the Bash tool `Set-Location` or `CD`; the script's
+  header has the rest.
   Of what the gates and git hooks run, `commit-check.ps1` and `pr-body-check.ps1` also refuse an
   invisible format character, and the harness throws on a mod link whose folder is gone, where the
   mod would have been left out of the load. `scripts/pin-forms.psd1` gains the self-tests of

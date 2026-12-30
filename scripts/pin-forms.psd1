@@ -69,7 +69,7 @@
         # The tech-tree viewer .gitignore and docs/research/tree-layout-levers.md name. Starts the
         # game.
         @{ Name = 'tree-viewer-selftest'; From = 'tools'; Script = 'tree-viewer.ps1'; Args = @('-SelfTest') }
-        # tools/extract-geometry.py takes its dump with it, and load-check.ps1 runs that. Its
+        # tools/extract-geometry.py takes a dump with it where it is run without --dump. Its
         # self-test starts no game.
         @{ Name = 'get-dump-selftest'; From = 'tools'; Script = 'get-dump.ps1'; Args = @('-SelfTest') }
         # Hand play starts the game with it (CLAUDE.md). Its self-test starts none.
