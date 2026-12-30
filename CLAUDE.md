@@ -105,8 +105,8 @@ check, the commit check, the body check, `absolute-words.ps1`, the eight session
 comment-line check, the four AST lints, the line-citation and cited-commit checks and
 `get-dump.ps1` are `vendor/grado-factorio-tools`'s
 (#861, #863); the other checks are this repository's. The sets are pinned in
-`scripts/mod-sets.psd1`, and the fetcher caches under `.mod-cache/<set>` of the directory it runs
-in, so run it from the repository root.
+`scripts/mod-sets.psd1`, and the fetcher fills `.mod-cache/<set>` of the directory it runs in with
+links into a mod store all projects share, so run it from the repository root.
 
 **`scripts/run-gates.ps1` runs them all in one step** (#567): the Lua suites, the `--self-test` of
 six scripts under `tools/` that are not gates, four of which the workflow also runs and two of
