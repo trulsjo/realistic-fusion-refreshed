@@ -191,9 +191,9 @@ exactly the terms ADR 0001 rules out outright. The directory holds
 `.mod-cache/krastorio2/`, `.mod-cache/k2-spaceex/` and `.mod-cache-portal/` — upstream mods the gates
 had downloaded and unpacked there (*Measured* 2026-09-12). Since #950 a fetch of a set puts links into
 a store outside the repository in the first two (*Read from source*, `fetch-mods.ps1` of the tools at
-`48eb7f5`). `.gitignore` excludes `.mod-cache*/`, and `git ls-files` lists nothing under it
-(*Measured* 2026-12-31), so the position is unchanged (*Inferred* from that). Say "not in any shipped
-mod", not "not in this repo".
+`48eb7f5`), and #936 deleted the third on 2026-12-31. `.gitignore` excludes
+`.mod-cache*/`, and `git ls-files` lists nothing under it (*Measured* 2026-12-31), so the position is
+unchanged (*Inferred* from that). Say "not in any shipped mod", not "not in this repo".
 
 **Grep for the directory, not for the filenames.** `imersite` is an ordinary Krastorio 2 resource
 name. On 2026-12-31 a `find -L .` for files with `imersite`, `crushed-rare-metals` or
