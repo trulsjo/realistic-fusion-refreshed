@@ -101,8 +101,10 @@
     the shared fetch-mods.ps1 wrote for one of #61's coexistence lanes. Same shape load-check.ps1
     takes it in, and for the same reason: this script downloads nothing.
 
-        pwsh -File vendor/grado-factorio-tools/scripts/fetch-mods.ps1 -PinFile scripts/mod-sets.psd1
-        -Set angels pwsh -File scripts/name-check.ps1 -AlsoModDirectory .mod-cache/angels
+        $fetch = 'vendor/grado-factorio-tools/scripts/fetch-mods.ps1'
+        pwsh -File $fetch -PinFile scripts/mod-sets.psd1 -Set angels
+
+        pwsh -File scripts/name-check.ps1 -AlsoModDirectory .mod-cache/angels
 
     THIS IS THE PER-SET COLLISION CHECK, and it is a stronger instrument than the scan. The set is
     junctioned in and enabled in BOTH dumps, so the baseline becomes "the game with that set and

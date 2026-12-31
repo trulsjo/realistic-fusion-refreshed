@@ -111,11 +111,11 @@
     listed like the rest. load-check.ps1's own floor requires all three, because there a lost
     category is a gate failure rather than a row in a report. The
     others are the run refusing to happen at all rather than reporting on it: a missing or empty
-    -AlsoModDirectory, an unknown -With name, a Factorio run that exits non-zero
-    (Invoke-FactorioStep throws), or a dump that is not where it should be (Get-OurConnections
-    throws, on either run). None of those is a finding either, and none of them can be mistaken for
-    one -- which is the property that matters, and is a narrower claim than this paragraph used to
-    make.
+    -AlsoModDirectory, a mod link in it whose folder is gone, an unknown -With name, a Factorio run
+    that exits non-zero (Invoke-FactorioStep throws), or a dump that is not where it should be
+    (Get-OurConnections throws, on either run). None of those is a finding either, and none of them
+    can be mistaken for one -- which is the property that matters, and is a narrower claim than this
+    paragraph used to make.
 
     A PROTOTYPE OF OURS THAT IS GONE from the loaded side is reported as a row rather than skipped.
     It is not a category change and the probe does not pretend it is one, but a set that removes or
