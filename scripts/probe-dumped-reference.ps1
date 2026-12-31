@@ -137,9 +137,7 @@ if ($AlsoModDirectory) {
     # A relative path is fine and is left relative. A junction target must be absolute, but
     # New-ModJunctions in the shared load-harness-lib.ps1 resolves every target itself, so the
     # conversion this probe used to do here was dead once #462 made that function the harness's.
-    $alsoMods = @(Get-ChildItem -Path $AlsoModDirectory -Directory |
-        Where-Object { Test-Path (Join-Path $_.FullName 'info.json') } |
-        ForEach-Object { $_.Name } | Sort-Object)
+    $alsoMods = @(Get-SetMods -Path $AlsoModDirectory)
     if (-not $alsoMods) {
         throw "-AlsoModDirectory holds no mod directories (a directory with an info.json in it): $AlsoModDirectory"
     }

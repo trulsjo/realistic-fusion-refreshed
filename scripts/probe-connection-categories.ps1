@@ -178,9 +178,7 @@ $PLASMA_CATEGORY = 'rf-plasma'
 if (-not (Test-Path $AlsoModDirectory)) { throw "-AlsoModDirectory not found: $AlsoModDirectory" }
 # ABSOLUTE, BECAUSE A JUNCTION TARGET MUST BE -- the trap #60 hit in load-check.ps1.
 $AlsoModDirectory = (Resolve-Path -LiteralPath $AlsoModDirectory).Path
-$alsoMods = @(Get-ChildItem -Path $AlsoModDirectory -Directory |
-    Where-Object { Test-Path (Join-Path $_.FullName 'info.json') } |
-    ForEach-Object { $_.Name } | Sort-Object)
+$alsoMods = @(Get-SetMods -Path $AlsoModDirectory)
 if (-not $alsoMods) {
     throw "-AlsoModDirectory holds no mod directories (a directory with an info.json in it): $AlsoModDirectory"
 }

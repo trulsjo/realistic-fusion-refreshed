@@ -143,6 +143,10 @@ if ($AlsoModDirectory) {
     }
     $lanes = @(Get-ChildItem -Path $ModCache -Directory | Sort-Object Name | ForEach-Object { $_.FullName })
 }
+# Every lane is listed before the first dump, so a dead mod link in the last one stops the probe
+# here and not after the lanes before it have run.
+$laneMods = @{}
+foreach ($lane in $lanes) { $laneMods[$lane] = @(Get-SetMods -Path $lane) }
 
 $temp   = Join-Path ([IO.Path]::GetTempPath()) ('rf-hidden-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
 $modDir = Join-Path $temp 'mods'
@@ -219,8 +223,7 @@ try {
 
     foreach ($lane in $lanes) {
         $laneName = Split-Path -Leaf $lane
-        $mods = @(Get-ChildItem -Path $lane -Directory |
-            Where-Object { Test-Path (Join-Path $_.FullName 'info.json') } | ForEach-Object { $_.Name })
+        $mods = $laneMods[$lane]
         if (-not $mods) {
             Write-Host "  $laneName -- holds no mod directory, skipped"
             continue

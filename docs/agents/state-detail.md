@@ -831,3 +831,9 @@ One line for each change to a gate, newest last, with its date and its ticket.
   invisible format character, and the harness throws on a mod link whose folder is gone, where the
   mod would have been left out of the load. `scripts/pin-forms.psd1` gains the self-tests of
   `get-dump.ps1` and `dev-launch.ps1`, which pass at both pins.
+- 2026-12-31, #936: `name-check.ps1` stops on a set that holds a mod link whose folder is gone, and
+  names the link and where it led. It had left the mod out and could pass without it. The listing is
+  `Get-SetMods` in `scripts/factorio-lib.ps1`, which four probes share, and the refusal is the
+  harness's `Get-HarnessMods`, as in `load-check.ps1`. No gate's `-SelfTest` proves it: #936's pull
+  request has the runs, before and after. The mod cache hook is now wired with
+  `-CacheName .mod-cache`, since `.mod-cache-portal` is gone.
