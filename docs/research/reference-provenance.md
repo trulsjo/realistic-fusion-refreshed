@@ -196,10 +196,11 @@ a store outside the repository in the first two (*Read from source*, `fetch-mods
 unchanged (*Inferred* from that). Say "not in any shipped mod", not "not in this repo".
 
 **Grep for the directory, not for the filenames.** `imersite` is an ordinary Krastorio 2 resource
-name. On 2026-12-31 a `find -L .` for files with `imersite`, `crushed-rare-metals` or
-`lithium-sulfur-battery` in their names gave 136, all under the caches: 15 were the three copies of
-these five PNGs, and the other 121 were other Krastorio 2 and Space Exploration files (*Measured*).
-The count depends on which mods the caches last fetched.
+name. On 2026-12-31, before #936 deleted `.mod-cache-portal/`, a `find -L .` for files with
+`imersite`, `crushed-rare-metals` or `lithium-sulfur-battery` in their names gave 136, all under the
+caches: 15 were the three copies of these five PNGs, and the other 121 were other Krastorio 2 and
+Space Exploration files (*Measured*). Later that day, with it deleted, the same search gave 92, 10
+of them the two copies left (*Measured*). The count depends on which mods the caches last fetched.
 `find -L . -type d -name IndustrialRevolution` finds the copies under the caches, those behind a link
 included: a folder behind a junction was found with `-L` and not without it (*Measured* 2026-12-31,
 GNU find 4.11.0).

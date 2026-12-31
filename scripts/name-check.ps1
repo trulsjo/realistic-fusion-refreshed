@@ -174,7 +174,7 @@
     `auto_barrel = false`, and a fill recipe whose `empty-` half the baseline does not hold. Then a
     tooltip row naming nothing of ours, a row of theirs reworded in the same diff as one of ours, a
     field outside the shape's own changing, and any entry being removed must all still be reported.
-    It It pins the host threshold itself since #222, with a baseline carrying EXACTLY ONE qualifying
+    It pins the host threshold itself since #222, with a baseline carrying EXACTLY ONE qualifying
     barrel unlock that must still be exempt -- the case that fails if `0 -lt` is ever raised to
     `1 -lt`, which nothing here could tell apart before, because every other re-homing case is built
     on a fixture holding two and the negatives hold none. It also asserts each exemption is granted
@@ -745,8 +745,7 @@ function Get-DerivedWiring {
                 #      barrelling technology, would have had its `replaces:` suppressed under a
                 #      sentence saying base Factorio generated it. Both halves below close it.
                 #   2. the destination technology ALREADY UNLOCKED barrels THE GAME GENERATED, in
-                #   the
-                #      baseline -- CONSTRUCTED the same way condition 1 constructs ours, as
+                #      the baseline -- CONSTRUCTED the same way condition 1 constructs ours, as
                 #      `<fluid>-barrel` and `empty-<fluid>-barrel` from the fluids present in the
                 #      BASELINE dump, and gated the same way: the fluid does not set
                 #      `auto_barrel = false`, and the `empty-` half of the pair is a recipe the
