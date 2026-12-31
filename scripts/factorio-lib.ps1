@@ -47,25 +47,27 @@ function Get-RepoMods {
 
 function Get-SetMods {
     <#  The names of the mod folders in one set's folder, sorted: a lane of .mod-cache, or any
-        directory of unpacked mods. A folder that is not a mod is passed over, and so is a zip.
-        Nothing is returned where there is no mod, and what that means is the caller's to say.
+        directory of unpacked mods. A mod is a folder with an info.json in it, and anything else is
+        passed over. Nothing is returned where there is no mod, and what that means is the caller's
+        to say.
 
         A LINK WHOSE FOLDER IS GONE IS AN ERROR, and the message names it and where it led (#936).
         fetch-mods.ps1 fills a set with links into the store all projects share. The five scripts
         that call this each kept the folders where Test-Path found an info.json, which a dead link
-        fails, so the mod dropped out and the script went on to report on a set without it.
+        fails, so the mod dropped out and the script went on to report on a set without it. The
+        message is the harness's own, from Get-HarnessMods, which load-check.ps1 calls directly.
 
-        The refusal and the reading of each info.json are the harness's own Get-HarnessMods, so
-        load-check.ps1, which calls that directly, refuses the same sets. It throws where a folder
-        holds no mods, and probe-hidden-prototypes.ps1 passes over such a lane, so that case is
-        answered here before it is asked.  #>
+        The whole set is not handed to Get-HarnessMods, because that also reads the zips in it and
+        refuses a folder that holds no mods, and probe-hidden-prototypes.ps1 passes over such a
+        lane.  #>
     param([Parameter(Mandatory)] [string] $Path)
 
-    $candidates = @(Get-ChildItem -LiteralPath $Path -Directory |
-        Where-Object { $_.LinkType -or (Test-Path -LiteralPath (Join-Path $_.FullName 'info.json')) })
-    if (-not $candidates) { return }
-    return @(Get-HarnessMods -Path $Path | Where-Object Kind -eq 'directory' |
-        ForEach-Object { Split-Path -Leaf $_.Path } | Sort-Object)
+    $names = foreach ($dir in Get-ChildItem -LiteralPath $Path -Directory) {
+        if (Test-Path -LiteralPath (Join-Path $dir.FullName 'info.json')) { $dir.Name; continue }
+        $end = if ($dir.LinkType) { $dir.ResolveLinkTarget($true) }
+        if ($end -and -not $end.Exists) { [void](Get-HarnessMods -Path $dir.FullName) }
+    }
+    return @($names | Sort-Object)
 }
 
 function Get-ModTreeFingerprint {
