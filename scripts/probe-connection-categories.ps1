@@ -3,9 +3,9 @@
     Probe: does a mod set reassign a pipe connection category on a prototype of OURS?
 
 .DESCRIPTION
-    A PROBE, NOT A GATE. It asserts nothing about what it finds and exits 0 whatever it reports, so a
-    row saying containment was overwritten is a measurement and not a failure. Nothing here decides
-    anything and nothing here ships.
+    A PROBE, NOT A GATE. It asserts nothing about what it finds and exits 0 whatever it reports, so
+    a row saying containment was overwritten is a measurement and not a failure. Nothing here
+    decides anything and nothing here ships.
 
     THE GATE LANDED IN #209 and it is `load-check.ps1`, which now fails when a category our data
     stage wrote is gone from the loaded dump. The two are not redundant, and this one is still worth
@@ -25,8 +25,8 @@
     Plasma containment is enforced in the data stage and nowhere else: contain() in
     realistic-fusion-refreshed/prototypes/entities.lua gives every plasma-carrying pipe connection
     the category `rf-plasma`, and 2.0 joins two connections only when their categories match. A
-    vanilla pipe beside a plasma line therefore does not connect -- the plasma never enters, which is
-    a stronger statement than noticing that it did (GLOSSARY.md, ADR 0010, #26).
+    vanilla pipe beside a plasma line therefore does not connect -- the plasma never enters, which
+    is a stronger statement than noticing that it did (GLOSSARY.md, ADR 0010, #26).
 
     That guarantee lasts exactly as long as nobody rewrites the field. `no-pipe-touching` 1.1.28, in
     the `seablock` set, has a final `data-final-fixes` pass over `data.raw["pipe-to-ground"]` whose
@@ -36,14 +36,15 @@
     literal "pipe-to-ground" over every underground connection and appends every pipe name it
     collected to the surface ones.
 
-    All of that is READ FROM SOURCE. Verification in this repository is by running the game, and when
-    this probe was written the two checks that load a set were both blind here: `load-check` asked
-    whether the game starts and `name-check` asks what we do to THEIR prototypes, not what they do to
-    ours (ADR 0007, finding 4). A dump-and-diff of this shape had been done by hand before -- #131 and
-    #132 measured Angel's editing 41 of our 145 prototype objects that way, and #153 records it -- but
-    nothing committed did it, so the containment guarantee had no repeatable instrument until this
-    one. Since #209 `load-check` is no longer blind to the containment slice of that: it makes the
-    same comparison and fails on it. The rest of finding 4's blind spot is still a blind spot.
+    All of that is READ FROM SOURCE. Verification in this repository is by running the game, and
+    when this probe was written the two checks that load a set were both blind here: `load-check`
+    asked whether the game starts and `name-check` asks what we do to THEIR prototypes, not what
+    they do to ours (ADR 0007, finding 4). A dump-and-diff of this shape had been done by hand
+    before -- #131 and #132 measured Angel's editing 41 of our 145 prototype objects that way, and
+    #153 records it -- but nothing committed did it, so the containment guarantee had no repeatable
+    instrument until this one. Since #209 `load-check` is no longer blind to the containment slice
+    of that: it makes the same comparison and fails on it. The rest of finding 4's blind spot is
+    still a blind spot.
 
     HOW IT MEASURES
 
@@ -63,30 +64,30 @@
 
     COMPARED AS CATEGORY SETS, NOT AS PRINTED TEXT, and that is load-bearing rather than tidy.
     `contain()` writes the BARE STRING "rf-plasma"; `no-pipe-touching` assigns `unify(...)` back to
-    the field on every connection it merely INSPECTS (has_default_category, data-final-fixes.lua:14),
-    so twelve contained connections of ours come back as the one-element list ["rf-plasma"]. That is
-    the same category to the engine and changes nothing about what connects. Compared as text it
-    would be twelve rows filed under WIDENED -- a box reported as opened with nothing added to it.
-    Measured on the seablock lane, not assumed: all twelve are rewritten and all twelve are
-    set-identical.
+    the field on every connection it merely INSPECTS (has_default_category,
+    data-final-fixes.lua:14), so twelve contained connections of ours come back as the one-element
+    list ["rf-plasma"]. That is the same category to the engine and changes nothing about what
+    connects. Compared as text it would be twelve rows filed under WIDENED -- a box reported as
+    opened with nothing added to it. Measured on the seablock lane, not assumed: all twelve are
+    rewritten and all twelve are set-identical.
 
-    EVERY REAL DIFFERENCE IS REPORTED AND THEY ARE NOT ONE FINDING, so each row carries a verdict and
-    the verdicts sort before the rows. A category WE WROTE that is gone is containment removed. One
-    that survives beside additions is containment WIDENED, which is a breach as well -- a connection
-    category is a whitelist, and adding to one we wrote opens the box to whatever was added.
-    Additions to a connection we left `default` are neither: that is an ordinary box of ours being
-    treated like every other ordinary box in the game, and against `seablock` it is 44 of the 46
-    rows. Sorting them last is what makes the other two readable. A `default` that is REPLACED rather
-    than added to gets its own verdict, because it is not a containment finding and must not claim to
-    be one -- Expand-Category synthesises `default` for an absent field, and a synthesised value is
-    not a declaration of ours.
+    EVERY REAL DIFFERENCE IS REPORTED AND THEY ARE NOT ONE FINDING, so each row carries a verdict
+    and the verdicts sort before the rows. A category WE WROTE that is gone is containment removed.
+    One that survives beside additions is containment WIDENED, which is a breach as well -- a
+    connection category is a whitelist, and adding to one we wrote opens the box to whatever was
+    added. Additions to a connection we left `default` are neither: that is an ordinary box of ours
+    being treated like every other ordinary box in the game, and against `seablock` it is 44 of the
+    46 rows. Sorting them last is what makes the other two readable. A `default` that is REPLACED
+    rather than added to gets its own verdict, because it is not a containment finding and must not
+    claim to be one -- Expand-Category synthesises `default` for an absent field, and a synthesised
+    value is not a declaration of ours.
 
     WALKED AS AN OBJECT GRAPH, NOT BY KNOWN FIELD NAME. A pipe connection is not only at
     `fluid_box.pipe_connections`: the heat exchanger's is nested inside its energy source
-    (`energy_source.fluid_box`), a position whose handling by the engine was worth a probe of its own
-    (#82), and a crafting machine's are in a `fluid_boxes` list. Anything that walked a list of field
-    names would silently not look at the boxes most likely to be missed. Every object holding a
-    `pipe_connections` array is read wherever it sits, and the path it sits at is the connection's
+    (`energy_source.fluid_box`), a position whose handling by the engine was worth a probe of its
+    own (#82), and a crafting machine's are in a `fluid_boxes` list. Anything that walked a list of
+    field names would silently not look at the boxes most likely to be missed. Every object holding
+    a `pipe_connections` array is read wherever it sits, and the path it sits at is the connection's
     identity in the report.
 
     OURS BY PREFIX, WHICH IS EXACT HERE BECAUSE ANOTHER CHECK MAKES IT SO. `scripts/name-check.ps1`
@@ -110,10 +111,11 @@
     listed like the rest. load-check.ps1's own floor requires all three, because there a lost
     category is a gate failure rather than a row in a report. The
     others are the run refusing to happen at all rather than reporting on it: a missing or empty
-    -AlsoModDirectory, an unknown -With name, a Factorio run that exits non-zero (Invoke-FactorioStep
-    throws), or a dump that is not where it should be (Get-OurConnections throws, on either run).
-    None of those is a finding either, and none of them can be mistaken for one -- which is the
-    property that matters, and is a narrower claim than this paragraph used to make.
+    -AlsoModDirectory, an unknown -With name, a Factorio run that exits non-zero
+    (Invoke-FactorioStep throws), or a dump that is not where it should be (Get-OurConnections
+    throws, on either run). None of those is a finding either, and none of them can be mistaken for
+    one -- which is the property that matters, and is a narrower claim than this paragraph used to
+    make.
 
     A PROTOTYPE OF OURS THAT IS GONE from the loaded side is reported as a row rather than skipped.
     It is not a category change and the probe does not pretend it is one, but a set that removes or
@@ -130,9 +132,9 @@
     Path to Factorio.exe. Defaults to $env:FACTORIO_EXE, then the Steam install on this machine.
 
 .PARAMETER AlsoModDirectory
-    A directory of unpacked mods to load beside ours -- a lane's cache from the shared `fetch-mods.ps1`,
-    read the same way `load-check.ps1` and `name-check.ps1` read it. Mandatory: with no set loaded
-    the two dumps are the same dump, and there is no question to answer.
+    A directory of unpacked mods to load beside ours -- a lane's cache from the shared
+    `fetch-mods.ps1`, read the same way `load-check.ps1` and `name-check.ps1` read it. Mandatory:
+    with no set loaded the two dumps are the same dump, and there is no question to answer.
 
 .PARAMETER With
     Bundled mods to enable, closed over their hard and `+` dependencies. The `seablock` lane runs
@@ -157,6 +159,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+# Under pwsh -File a list arrives as one string, so it is split here.
+$With = @($With -split ',' | Where-Object { $_ })
 . "$PSScriptRoot/factorio-lib.ps1"
 
 $repoRoot = Split-Path $PSScriptRoot -Parent
@@ -229,10 +233,10 @@ try {
     New-ModJunctions -ModDirectory $modDir -Links (Get-ModLinks -Root $repoRoot -Mods $ourMods)
     $declared = Get-OurConnections -Mods $ourMods -Tag 'declared'
 
-    # Every rf- prototype is in $declared, most of them with no connections at all -- items, recipes,
-    # technologies. Only the ones that HAVE a pipe connection are subjects; the rest are in the map
-    # solely so that a prototype's ABSENCE from the loaded dump can be told from its fluid box being
-    # emptied, which are different accidents.
+    # Every rf- prototype is in $declared, most of them with no connections at all -- items,
+    # recipes, technologies. Only the ones that HAVE a pipe connection are subjects; the rest are in
+    # the map solely so that a prototype's ABSENCE from the loaded dump can be told from its fluid
+    # box being emptied, which are different accidents.
     $subjects = @($declared.Keys | Where-Object { $declared[$_].Count } | Sort-Object)
 
     # THE FLOOR. Everything below reports by finding nothing, so a broken walk reads as containment
@@ -258,8 +262,9 @@ try {
     # EVERY DIFFERENCE IS REPORTED, AND THEY ARE NOT ALL THE SAME FINDING. Measured against
     # `seablock`, 44 of 46 differences are `no-pipe-touching` appending its collected pipe names to
     # connections we left DEFAULT -- which is that mod doing exactly what it exists to do, on boxes
-    # this repo never contained. Printing those in one undifferentiated list buries the two rows that
-    # answer the question. So each row carries a verdict, and the verdicts sort before the rows.
+    # this repo never contained. Printing those in one undifferentiated list buries the two rows
+    # that answer the question. So each row carries a verdict, and the verdicts sort before the
+    # rows.
     #
     # The three are distinct in consequence, not merely in wording:
     #
@@ -281,12 +286,13 @@ try {
 
     # Sorted, not merely labelled: the answer has to be at the top of the output.
     #
-    # LOST says "a category WE WROTE is gone" and it must not say it about a category we never wrote.
-    # Expand-Category synthesises `default` for an absent field, because that is what the engine
-    # reads an absent field as and the comparison turns on it -- but that synthesised value is not a
-    # declaration of ours. Without $REPLACED below, a set that OVERWRITES an ordinary box of ours
-    # would land in LOST, sorted above the real findings, claiming we declared something we did not.
-    # `no-pipe-touching` writes exactly such a literal at :225, so this is a shape that exists.
+    # LOST says "a category WE WROTE is gone" and it must not say it about a category we never
+    # wrote. Expand-Category synthesises `default` for an absent field, because that is what the
+    # engine reads an absent field as and the comparison turns on it -- but that synthesised value
+    # is not a declaration of ours. Without $REPLACED below, a set that OVERWRITES an ordinary box
+    # of ours would land in LOST, sorted above the real findings, claiming we declared something we
+    # did not. `no-pipe-touching` writes exactly such a literal at :225, so this is a shape that
+    # exists.
     $LOST       = 'LOST -- a category we wrote is gone'
     $WIDE       = 'WIDENED -- added to a connection we categorised'
     $REPLACED   = 'REPLACED -- an ordinary box of ours no longer holds the default category'

@@ -102,6 +102,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+# Under pwsh -File a list arrives as one string, so it is split here.
+$With = @($With -split ',' | Where-Object { $_ })
 . "$PSScriptRoot/factorio-lib.ps1"
 
 $repoRoot = Split-Path $PSScriptRoot -Parent
@@ -145,8 +147,8 @@ New-Item -ItemType Directory -Path $rigDir -Force | Out-Null
 # prototype is not in this game". #84 moved both writers onto Add-RigData, so order no longer
 # matters and the read-back is gone.
 
-# The plasma feed: an infinity pipe carrying the plasma category, because a vanilla one cannot join a
-# contained line at all. Shared with every other rig here so they cannot drift.
+# The plasma feed: an infinity pipe carrying the plasma category, because a vanilla one cannot join
+# a contained line at all. Shared with every other rig here so they cannot drift.
 $feedName = Write-PlasmaFeed -RigDirectory $rigDir
 $subject = @'
 

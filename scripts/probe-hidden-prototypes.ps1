@@ -3,34 +3,33 @@
     Probe: does a mod set hide prototypes of OURS from the player?
 
 .DESCRIPTION
-    A PROBE, NOT A GATE. It asserts nothing about what it finds and exits 0 whatever it reports, so a
-    lane hiding nine of our fluids is a measurement and not a failure. Nothing here decides anything
-    and nothing here ships. Whether this repository should work around another mod's pass is a
-    coexistence decision and is deliberately not this script's to take
-    (#219).
+    A PROBE, NOT A GATE. It asserts nothing about what it finds and exits 0 whatever it reports, so
+    a lane hiding nine of our fluids is a measurement and not a failure. Nothing here decides
+    anything and nothing here ships. Whether this repository should work around another mod's pass
+    is a coexistence decision and is deliberately not this script's to take (#219).
 
-    IT RUNS NO MAP, which puts it with the minority of probes here rather than the majority: thirteen
-    of the sixteen build one, and `probe-connection-categories.ps1` and `probe-dumped-reference.ps1`
-    are the two that already did not. It only dumps prototypes, the way `name-check.ps1` and
-    `locale-check.ps1` do, because `hidden` is a data-stage field and a running game would add nothing
-    to the answer. Read that as "cheap", not as "weaker": there is no runtime behaviour here for a map
-    to reveal.
+    IT RUNS NO MAP, which puts it with the minority of probes here rather than the majority:
+    thirteen of the sixteen build one, and `probe-connection-categories.ps1` and
+    `probe-dumped-reference.ps1` are the two that already did not. It only dumps prototypes, the way
+    `name-check.ps1` and `locale-check.ps1` do, because `hidden` is a data-stage field and a running
+    game would add nothing to the answer. Read that as "cheap", not as "weaker": there is no runtime
+    behaviour here for a map to reveal.
 
     WHY THIS EXISTS
 
-    `hidden` on a fluid takes it out of the crafting UI and out of the tooltips a player reads. On the
-    `seablock` lane, nine of this repository's seventeen fluids come out hidden -- both reactor
+    `hidden` on a fluid takes it out of the crafting UI and out of the tooltips a player reads. On
+    the `seablock` lane, nine of this repository's seventeen fluids come out hidden -- both reactor
     energies and every plasma except D-D, plus tritium, helium-3 and the two mix fluids -- so the
     fuels those reactors burn and the energy they sell are invisible to a player who installed that
     set. Nothing in this repository sets `hidden` on a fluid: the only assignment is
     `combinator.hidden` in realistic-fusion-refreshed/prototypes/signals.lua, which is ADR 0012's
     companion entity.
 
-    AND NEITHER GATE CAN SEE IT, which is ADR 0007's finding 4 exactly. `name-check` compares content
-    only for prototypes present in BOTH dumps and a prototype of ours is by construction in one;
-    `load-check` asserts validity, assets, the simulation's invariants and containment, and a hidden
-    fluid breaks none of them. So the finding had no repeatable instrument until this one, the same
-    gap `probe-connection-categories.ps1` was written to fill for categories.
+    AND NEITHER GATE CAN SEE IT, which is ADR 0007's finding 4 exactly. `name-check` compares
+    content only for prototypes present in BOTH dumps and a prototype of ours is by construction in
+    one; `load-check` asserts validity, assets, the simulation's invariants and containment, and a
+    hidden fluid breaks none of them. So the finding had no repeatable instrument until this one,
+    the same gap `probe-connection-categories.ps1` was written to fill for categories.
 
     WHICH MOD DOES IT IS NOT ANSWERED BY THIS PROBE, and cannot be. A dump records what a prototype
     ENDED UP as, never who wrote it. It was answered by reading instead (#320): on `seablock` it is
@@ -49,9 +48,9 @@
       loaded     The same mods with one lane's set junctioned in. Load order is the game's, and a
                  set's data-final-fixes runs after everything ours does.
 
-    A prototype visible in `declared` and hidden in `loaded` is the finding. The reverse -- hidden by
-    us and shown by them -- is reported too, under its own verdict, because it is the same class of
-    edit and nobody has looked for it.
+    A prototype visible in `declared` and hidden in `loaded` is the finding. The reverse -- hidden
+    by us and shown by them -- is reported too, under its own verdict, because it is the same class
+    of edit and nobody has looked for it.
 
 .PARAMETER FactorioExe
     Path to Factorio.exe. Defaults to $env:FACTORIO_EXE, then the Steam install on this machine.
@@ -60,7 +59,8 @@
     One lane's mod directory, e.g. .mod-cache/seablock. Omit it to walk EVERY lane cached under
     -ModCache, which is what the cross-lane question needs and is the default for that reason.
 
-    This script downloads nothing. The shared `fetch-mods.ps1 -PinFile scripts/mod-sets.psd1 -Set <name>` is what fills the cache.
+    This script downloads nothing. The shared
+    `fetch-mods.ps1 -PinFile scripts/mod-sets.psd1 -Set <name>` is what fills the cache.
 
 .PARAMETER ModCache
     Where the lanes live. Defaults to .mod-cache at the repository root. Every subdirectory holding
@@ -91,6 +91,8 @@ param(
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+# Under pwsh -File a list arrives as one string, so it is split here.
+$With = @($With -split ',' | Where-Object { $_ })
 
 . (Join-Path $PSScriptRoot 'factorio-lib.ps1')
 
@@ -201,7 +203,7 @@ try {
     # would print "no lane hides anything of ours" and exit 0 -- the instrument failing and the
     # report reading like a clean result. This is the one non-zero exit that comes from what was
     # measured rather than from a run refusing to happen.
-    if ($declared.Count -eq 0) {
+    if ($declared.PSBase.Count -eq 0) {
         throw ("the declared dump holds no $($TYPES -join '/') prototype of ours at all. Either the " +
                'prefix has changed or this probe has stopped reading the dump -- and both would ' +
                'otherwise report a clean pass against every lane.')
@@ -212,7 +214,7 @@ try {
     # a fluid, and this repository's only `hidden` assignment is still the signals combinator. The
     # comparison below subtracts these, so a prototype hidden on both sides is never reported.
     $declaredHidden = @($declared.Keys | Where-Object { $declared[$_] })
-    Write-Host ("declared: $($declared.Count) prototype(s) of ours across $($TYPES -join ', '), " +
+    Write-Host ("declared: $($declared.PSBase.Count) prototype(s) of ours across $($TYPES -join ', '), " +
                 "$($declaredHidden.Count) already hidden before any set is loaded")
 
     foreach ($lane in $lanes) {
