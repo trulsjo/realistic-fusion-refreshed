@@ -45,6 +45,29 @@ function Get-RepoMods {
     )
 }
 
+function Get-SetMods {
+    <#  The names of the mod folders in one set's folder, sorted: a lane of .mod-cache, or any
+        directory of unpacked mods. A folder that is not a mod is passed over, and so is a zip.
+        Nothing is returned where there is no mod, and what that means is the caller's to say.
+
+        A LINK WHOSE FOLDER IS GONE IS AN ERROR, and the message names it and where it led (#936).
+        fetch-mods.ps1 fills a set with links into the store all projects share. The five scripts
+        that call this each kept the folders where Test-Path found an info.json, which a dead link
+        fails, so the mod dropped out and the script went on to report on a set without it.
+
+        The refusal and the reading of each info.json are the harness's own Get-HarnessMods, so
+        load-check.ps1, which calls that directly, refuses the same sets. It throws where a folder
+        holds no mods, and probe-hidden-prototypes.ps1 passes over such a lane, so that case is
+        answered here before it is asked.  #>
+    param([Parameter(Mandatory)] [string] $Path)
+
+    $candidates = @(Get-ChildItem -LiteralPath $Path -Directory |
+        Where-Object { $_.LinkType -or (Test-Path -LiteralPath (Join-Path $_.FullName 'info.json')) })
+    if (-not $candidates) { return }
+    return @(Get-HarnessMods -Path $Path | Where-Object Kind -eq 'directory' |
+        ForEach-Object { Split-Path -Leaf $_.Path } | Sort-Object)
+}
+
 function Get-ModTreeFingerprint {
     <#  Every file under each of our mod directories, as path, size and last write time.
 

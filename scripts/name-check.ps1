@@ -284,9 +284,7 @@ if ($AlsoModDirectory) {
     if (-not (Test-Path $AlsoModDirectory)) { throw "-AlsoModDirectory not found: $AlsoModDirectory" }
     # ABSOLUTE, BECAUSE A JUNCTION TARGET MUST BE -- the same trap #60 hit in load-check.ps1.
     $AlsoModDirectory = (Resolve-Path -LiteralPath $AlsoModDirectory).Path
-    $alsoMods = @(Get-ChildItem -Path $AlsoModDirectory -Directory |
-        Where-Object { Test-Path (Join-Path $_.FullName 'info.json') } |
-        ForEach-Object { $_.Name } | Sort-Object)
+    $alsoMods = @(Get-SetMods -Path $AlsoModDirectory)
     # Empty is an error rather than an empty run: it would otherwise report a collision-free pass
     # against a set that was never loaded, which is the exact failure this check is shaped to avoid.
     if (-not $alsoMods) {

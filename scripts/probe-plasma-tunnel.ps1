@@ -116,9 +116,7 @@ if (-not (Test-Path $AlsoModDirectory)) {
            'pwsh -File vendor/grado-factorio-tools/scripts/fetch-mods.ps1 -PinFile scripts/mod-sets.psd1 -Set seablock')
 }
 $AlsoModDirectory = (Resolve-Path -LiteralPath $AlsoModDirectory).Path
-$alsoMods = @(Get-ChildItem -Path $AlsoModDirectory -Directory |
-    Where-Object { Test-Path (Join-Path $_.FullName 'info.json') } |
-    ForEach-Object { $_.Name } | Sort-Object)
+$alsoMods = @(Get-SetMods -Path $AlsoModDirectory)
 if (-not $alsoMods) { throw "-AlsoModDirectory holds no mod directories: $AlsoModDirectory" }
 
 $FactorioExe = Resolve-FactorioExe -Path $FactorioExe
