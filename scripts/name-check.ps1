@@ -1741,8 +1741,7 @@ try {
             } }
 
             @{ Name = 'declared-edit-line'; Body = {
-                # ------------------------------------------------------- the declared-edit line
-                # (#133)
+                # ----------------------------------------------- the declared-edit line (#133)
                 #
                 # THE DECLARED-EDIT LINE SAYS WHAT HAPPENED, NOT WHAT IS PERMITTED (#133). The
                 # number beside "declared" used to be $ALLOWED_EDITS.Count, so it was the same on
