@@ -64,7 +64,8 @@
 
 .PARAMETER ModCache
     Where the lanes live. Defaults to .mod-cache at the repository root. Every subdirectory holding
-    at least one mod directory is a lane; anything else is skipped with a line saying so.
+    at least one mod directory is a lane; anything else is skipped with a line saying so. But a mod
+    link whose folder is gone, in any subdirectory, stops the probe before its first dump.
 
 .PARAMETER With
     Bundled mods to enable, e.g. -With quality. None by default, which is the v1 target (ADR 0003).
@@ -131,7 +132,8 @@ if (-not $ModCache) { $ModCache = Join-Path $repoRoot '.mod-cache' }
 # WHICH LANES TO WALK. One named, or every one cached. A directory holding no mod directory is not a
 # lane and is named rather than skipped silently -- an empty .mod-cache would otherwise report
 # "no set hides anything of ours", which is the shape of pass-by-finding-nothing this file's
-# floor below exists to refuse.
+# floor below exists to refuse. One that holds a mod link whose folder is gone is not passed over:
+# it stops the probe, where the lanes are listed below.
 $lanes = @()
 if ($AlsoModDirectory) {
     if (-not (Test-Path $AlsoModDirectory)) { throw "-AlsoModDirectory not found: $AlsoModDirectory" }
