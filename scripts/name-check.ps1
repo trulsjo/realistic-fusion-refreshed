@@ -24,11 +24,11 @@
     catch, and a prefix-based scan would not see it, because it is looking for rf-.
 
     A set difference alone is not enough, though, and the gap is the important one. A prototype we
-    define under a name the game ALREADY uses appears in both dumps, so it cancels out and would never
-    be checked -- and that is the silent-overwrite case, where our definition simply replaces vanilla's
-    and the game loads without a word. So both dumps are keyed by type AND name and carry the
-    serialised prototype as their value: added names come from the difference, replaced ones from
-    comparing content across what the two dumps share.
+    define under a name the game ALREADY uses appears in both dumps, so it cancels out and would
+    never be checked -- and that is the silent-overwrite case, where our definition simply replaces
+    vanilla's and the game loads without a word. So both dumps are keyed by type AND name and carry
+    the serialised prototype as their value: added names come from the difference, replaced ones
+    from comparing content across what the two dumps share.
 
     Then every name that is ours must start with rf-. That is the ADR 0009 half, and it is the one
     that does the real work: a prefix nothing else uses makes collision with EVERY mod impossible,
@@ -59,8 +59,8 @@
     instrument there is.
 
     And it names the failure. A collision does not stop the game loading -- the second definition
-    silently replaces the first -- so a passing load-check is not evidence of collision-freedom. That
-    is the whole reason this script exists separately.
+    silently replaces the first -- so a passing load-check is not evidence of collision-freedom.
+    That is the whole reason this script exists separately.
 
     So it answers "would these names collide", and does not answer "do these mods load together",
     which is load-check.ps1's job.
@@ -92,16 +92,17 @@
 
 .PARAMETER ReferenceDirectory
     Where the mods to scan against live. Defaults to $env:RF_REFERENCE_DIR, then the survey's own
-    location. These are not this repo's to ship -- see docs/adr/0001-liftable-predecessor-material.md
-    -- so they are read where they already are rather than vendored in.
+    location. These are not this repo's to ship -- see
+    docs/adr/0001-liftable-predecessor-material.md -- so they are read where they already are rather
+    than vendored in.
 
 .PARAMETER AlsoModDirectory
     A directory of third-party mod directories to LOAD as well as scan, e.g. what
-    the shared fetch-mods.ps1 wrote for one of #61's coexistence lanes. Same shape load-check.ps1 takes
-    it in, and for the same reason: this script downloads nothing.
+    the shared fetch-mods.ps1 wrote for one of #61's coexistence lanes. Same shape load-check.ps1
+    takes it in, and for the same reason: this script downloads nothing.
 
-        pwsh -File vendor/grado-factorio-tools/scripts/fetch-mods.ps1 -PinFile scripts/mod-sets.psd1 -Set angels
-        pwsh -File scripts/name-check.ps1 -AlsoModDirectory .mod-cache/angels
+        pwsh -File vendor/grado-factorio-tools/scripts/fetch-mods.ps1 -PinFile scripts/mod-sets.psd1
+        -Set angels pwsh -File scripts/name-check.ps1 -AlsoModDirectory .mod-cache/angels
 
     THIS IS THE PER-SET COLLISION CHECK, and it is a stronger instrument than the scan. The set is
     junctioned in and enabled in BOTH dumps, so the baseline becomes "the game with that set and
@@ -170,14 +171,14 @@
     unlock the game never generated, once per gate: a fluid of theirs carrying
     `auto_barrel = false`, and a fill recipe whose `empty-` half the baseline does not hold. Then a
     tooltip row naming nothing of ours, a row of theirs reworded in the same diff as one of ours, a
-    field outside the shape's own changing, and any entry being removed must all still be reported. It
-    It pins the host threshold itself since #222, with a baseline carrying EXACTLY ONE qualifying
+    field outside the shape's own changing, and any entry being removed must all still be reported.
+    It It pins the host threshold itself since #222, with a baseline carrying EXACTLY ONE qualifying
     barrel unlock that must still be exempt -- the case that fails if `0 -lt` is ever raised to
     `1 -lt`, which nothing here could tell apart before, because every other re-homing case is built
-    on a fixture holding two and the negatives hold none. It
-    also asserts each exemption is granted under the RIGHT label -- `unlock`, `rehomed`,
-    `unlock+rehomed` or `tooltip` -- since one loop dispatches every one of them and a prototype
-    excused for the wrong reason prints a sentence that is not true.
+    on a fixture holding two and the negatives hold none. It also asserts each exemption is granted
+    under the RIGHT label -- `unlock`, `rehomed`, `unlock+rehomed` or `tooltip` -- since one loop
+    dispatches every one of them and a prototype excused for the wrong reason prints a sentence that
+    is not true.
 
     The sixth pins Get-FiredEdits, which carries the other claim this run makes to a human: the
     declared-edit line must say what actually FIRED rather than what is permitted. The number beside
@@ -189,7 +190,8 @@
     run to name technology/fluid-handling and only it. Since #223 the empty case binds the result
     UNWRAPPED, the shape Get-Replaced's pair uses: it requires the function to hand an empty result
     back as $null, which is the precondition that makes the @() at every call site load-bearing, and
-    then that @() around it is an empty array. A rewrite returning an explicit $null fails it by name.
+    then that @() around it is an empty array. A rewrite returning an explicit $null fails it by
+    name.
 
     WHAT NO ASSERTION HERE CAN CATCH, and #223 is where it was measured rather than assumed:
     dropping the @() INSIDE Get-FiredEdits. On PowerShell 7 `return @($pipeline)` and
@@ -220,6 +222,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+# Under pwsh -File a list arrives as one string, so it is split here.
+$With = @($With -split ',' | Where-Object { $_ })
 . "$PSScriptRoot/factorio-lib.ps1"
 
 $repoRoot = Split-Path $PSScriptRoot -Parent
@@ -231,9 +235,9 @@ $PREFIX   = 'rf-'   # ADR 0009: everything this project defines carries it
 # Base Factorio generates a recipe to EMPTY each barrelled fluid, named empty-<fluid>-barrel, so a
 # fluid of ours arrives as `empty-rf-brine-barrel`. That name is ours by consequence, not by choice,
 # and no amount of discipline here would change it short of turning barrels off. The recipe that
-# FILLS the barrel needs no exception: 2.0 names it after the barrel item, which is `rf-brine-barrel`
-# and prefixed already. Checked against a base-only --dump-data on 2.0.77 -- 217 recipes, `empty-`
-# among them and no `fill-` at all -- rather than assumed from the 1.1 naming.
+# FILLS the barrel needs no exception: 2.0 names it after the barrel item, which is
+# `rf-brine-barrel` and prefixed already. Checked against a base-only --dump-data on 2.0.77 -- 217
+# recipes, `empty-` among them and no `fill-` at all -- rather than assumed from the 1.1 naming.
 #
 # It still embeds the prefix, so it cannot collide with another mod either; what it cannot do is
 # start with it. Barrels have already caused one wrong result in this repo (d2a8a30).
@@ -241,11 +245,11 @@ $DERIVED = "^empty-$PREFIX.+-barrel$"
 
 # Vanilla prototypes this repo is allowed to CHANGE rather than merely add beside.
 #
-# Modifying a vanilla prototype is legitimate integration, not a collision, but it has to be declared
-# so that the day an unintended one appears it stands out. Exactly one is expected, and it is not even
-# written by hand: base Factorio's barrel generation appends an unlock-recipe effect per barrelled
-# fluid to `fluid-handling`, so our fluids land in vanilla's own technology. Only the `effects` field
-# differs -- checked, not assumed.
+# Modifying a vanilla prototype is legitimate integration, not a collision, but it has to be
+# declared so that the day an unintended one appears it stands out. Exactly one is expected, and it
+# is not even written by hand: base Factorio's barrel generation appends an unlock-recipe effect per
+# barrelled fluid to `fluid-handling`, so our fluids land in vanilla's own technology. Only the
+# `effects` field differs -- checked, not assumed.
 $ALLOWED_EDITS = @('technology/fluid-handling')
 
 # The mods to scan, and the smallest harvest that is credible for each. The floor is the point:
@@ -327,9 +331,9 @@ function Get-PrototypeNames {
     $rawPath = Join-Path $temp 'write-data/script-output/data-raw-dump.json'
     if (-not (Test-Path $rawPath)) { throw "no data-raw-dump.json at $rawPath." }
 
-    # Every run writes to the same path, so each overwrites the one before -- two runs, or three with
-    # a set loaded. Kept aside under the run's tag so -KeepTemp leaves every dump to compare rather
-    # than only the last.
+    # Every run writes to the same path, so each overwrites the one before -- two runs, or three
+    # with a set loaded. Kept aside under the run's tag so -KeepTemp leaves every dump to compare
+    # rather than only the last.
     Copy-Item -LiteralPath $rawPath -Destination (Join-Path $temp "$Tag-data-raw.json") -Force
 
     $found = @{}
@@ -351,8 +355,8 @@ function Get-OurNames {
     <#  The prototypes present with this repo loaded and absent without it, as name -> its types.
 
         Derived by difference rather than by prefix. Deriving them from the prefix would assume the
-        thing being checked: a prototype named `fusion-reactor` is exactly the failure this exists to
-        catch, and a prefix-based scan is looking for rf- and would not see it.  #>
+        thing being checked: a prototype named `fusion-reactor` is exactly the failure this exists
+        to catch, and a prefix-based scan is looking for rf- and would not see it.  #>
     param([hashtable] $WithUs, [hashtable] $Baseline)
 
     $names = @{}
@@ -400,12 +404,12 @@ function Get-FiredEdits {
         old wording said the opposite to the one reader who most needed the truth -- the one chasing
         that lane's replaces: finding and deciding whether it was ours.
 
-        ITS OWN FUNCTION RATHER THAN AN EXPRESSION AT THE CALL SITE, for the reason Get-DerivedWiring
-        is one: this file's rule is that a judgement printed to a human must be breakable in the
-        self-test, and an inline Where-Object cannot be. The declared-edit-line half poses it four
-        questions a real run
-        does not -- a declared edit that differs, one that does not, one absent from the baseline,
-        and an undeclared name that differs -- and then checks the live answer as well.
+        ITS OWN FUNCTION RATHER THAN AN EXPRESSION AT THE CALL SITE, for the reason
+        Get-DerivedWiring is one: this file's rule is that a judgement printed to a human must be
+        breakable in the self-test, and an inline Where-Object cannot be. The declared-edit-line
+        half poses it four questions a real run does not -- a declared edit that differs, one that
+        does not, one absent from the baseline, and an undeclared name that differs -- and then
+        checks the live answer as well.
 
         NOT SHARED WITH Get-Replaced, though the comparison inside is the same one. That function
         walks every shared key and EXCLUDES the declared list; this one walks the declared list and
@@ -468,55 +472,59 @@ function Get-SetDerived {
     <#  Names in the difference that the LOADED SET built out of ours: name -> the name of ours it
         was built from.
 
-        The third shape of "ours by consequence, not by choice", after `$DERIVED`'s barrels and Space
-        Age's recycling recipes -- and the first one that does not carry the prefix. An overhaul that
-        walks data.raw makes a prototype per thing it finds, and Krastorio 2 makes two: measured
-        against K2 2.0.19 on 2026-08-27, it generates `kr-burn-<fluid>` for each of our seventeen
-        fluids -- eleven ordinary ones, four plasmas and two energy fluids -- and `kr-crush-<item>`
-        for each of our entities and barrels: 30 plus 17, the 47 below, every one named `kr-` first
-        and `rf-` second. The plasmas are NOT exempt, which this said they were until the arithmetic
-        was checked against the 17 quoted further down. K2's flare_stack_lib.auto_generate() loops
-        the whole of data.raw.fluid and skips only a name blacklist, `hidden` and `parameter`; the
-        plasmas set `auto_barrel = false`, which is a different mechanism entirely. They are K2's prototypes in K2's
-        namespace; ADR 0009 has nothing to say about how another mod names its own, and reporting
-        them as this repo's unprefixed names is simply wrong.
+        The third shape of "ours by consequence, not by choice", after `$DERIVED`'s barrels and
+        Space Age's recycling recipes -- and the first one that does not carry the prefix. An
+        overhaul that walks data.raw makes a prototype per thing it finds, and Krastorio 2 makes
+        two: measured against K2 2.0.19 on 2026-08-27, it generates `kr-burn-<fluid>` for each of
+        our seventeen fluids -- eleven ordinary ones, four plasmas and two energy fluids -- and
+        `kr-crush-<item>` for each of our entities and barrels: 30 plus 17, the 47 below, every one
+        named `kr-` first and `rf-` second. The plasmas are NOT exempt, which this said they were
+        until the arithmetic was checked against the 17 quoted further down. K2's
+        flare_stack_lib.auto_generate() loops the whole of data.raw.fluid and skips only a name
+        blacklist, `hidden` and `parameter`; the plasmas set `auto_barrel = false`, which is a
+        different mechanism entirely. They are K2's prototypes in K2's namespace; ADR 0009 has
+        nothing to say about how another mod names its own, and reporting them as this repo's
+        unprefixed names is simply wrong.
 
         WHAT KEEPS THIS FROM EXCUSING A REAL COLLISION. The name must EMBED one of ours that carries
         the prefix, which means it could not have existed before this repo did -- `kr-burn-rf-brine`
         is not a name Krastorio 2 could have chosen independently, because `rf-brine` is ours. A
-        prototype of ours genuinely named without the prefix embeds no such name and is still caught.
+        prototype of ours genuinely named without the prefix embeds no such name and is still
+        caught.
 
-        THE MARKER CAN COME AFTER OUR NAME TOO (#453), and then the name keeps the prefix. Durikkan's
-        port clones every recipe taking water as `<recipe>-rfp-ddw`, so `rf-brine-rfp-ddw` starts with
-        `rf-` and was counted as one of ours. Embedding cannot settle this shape, because a name of
-        ours can genuinely be `rf-<ours>-<suffix>` -- `rf-brine-barrel` beside `rf-brine` is exactly
-        that, and there are several. So the evidence is a dump: $OursAlone is every name in the game
-        with this repo and NO set loaded. A prefixed name missing from it, starting with a name of
-        ours that is in it, is the set's -- subject to the generator rule below, like the front
-        shape. That keeps the classification off an unrelated flag: a name this repo defines is in
-        $OursAlone with or without a set, so loading one cannot move it. What it cannot tell apart is
-        a name base Factorio generates from ours only BECAUSE of the set -- a set turning auto_barrel
-        on for our plasmas would get `rf-<plasma>-barrel` attributed to it. That is attribution only:
-        the name carries the prefix, so the verdict is the same either way.
+        THE MARKER CAN COME AFTER OUR NAME TOO (#453), and then the name keeps the prefix.
+        Durikkan's port clones every recipe taking water as `<recipe>-rfp-ddw`, so
+        `rf-brine-rfp-ddw` starts with `rf-` and was counted as one of ours. Embedding cannot settle
+        this shape, because a name of ours can genuinely be `rf-<ours>-<suffix>` --
+        `rf-brine-barrel` beside `rf-brine` is exactly that, and there are several. So the evidence
+        is a dump: $OursAlone is every name in the game with this repo and NO set loaded. A prefixed
+        name missing from it, starting with a name of ours that is in it, is the set's -- subject to
+        the generator rule below, like the front shape. That keeps the classification off an
+        unrelated flag: a name this repo defines is in $OursAlone with or without a set, so loading
+        one cannot move it. What it cannot tell apart is a name base Factorio generates from ours
+        only BECAUSE of the set -- a set turning auto_barrel on for our plasmas would get
+        `rf-<plasma>-barrel` attributed to it. That is attribution only: the name carries the
+        prefix, so the verdict is the same either way.
 
-        ONLY WITH A SET LOADED. Without -AlsoModDirectory this never runs and nothing about the check
-        changes, which is what keeps ADR 0007's existing discharge exactly as measured.  #>
+        ONLY WITH A SET LOADED. Without -AlsoModDirectory this never runs and nothing about the
+        check changes, which is what keeps ADR 0007's existing discharge exactly as measured.  #>
     param(
         [Parameter(Mandatory)] [hashtable] $Ours,
         [Parameter(Mandatory)] [string[]]  $OursAlone
     )
 
-    # Longest match wins, so `kr-crush-rf-brine-barrel` is attributed to `rf-brine-barrel` and not to
-    # `rf-brine`. Only cosmetic -- both are ours -- but the report should name the right parent.
+    # Longest match wins, so `kr-crush-rf-brine-barrel` is attributed to `rf-brine-barrel` and not
+    # to `rf-brine`. Only cosmetic -- both are ours -- but the report should name the right parent.
     $mine = @($Ours.Keys |
         Where-Object { $_.StartsWith($PREFIX, [StringComparison]::Ordinal) } |
         Sort-Object { $_.Length } -Descending)
 
     # NOT $derived, WHICH IS $DERIVED. PowerShell variable names are case-insensitive, so a local
-    # named $derived here IS the barrel pattern at script scope -- and it would be a hashtable by the
-    # time the loop below tried to match against it, so every barrel recipe would sail through as one
-    # of the set's derivations. It did, and reported 58 where 47 was right. This file has been bitten
-    # by the same trap twice before ($REFERENCE_MODS, $derivedNames); the comments there say so.
+    # named $derived here IS the barrel pattern at script scope -- and it would be a hashtable by
+    # the time the loop below tried to match against it, so every barrel recipe would sail through
+    # as one of the set's derivations. It did, and reported 58 where 47 was right. This file has
+    # been bitten by the same trap twice before ($REFERENCE_MODS, $derivedNames); the comments there
+    # say so.
     $alone = [System.Collections.Generic.HashSet[string]]::new($OursAlone, [StringComparer]::Ordinal)
     $fromSet = @{}
     foreach ($n in @($Ours.Keys)) {
@@ -566,18 +574,18 @@ function Get-DerivedWiring {
 
         `custom_tooltip_fields` -- Space Exploration's `prototypes/phase-3/custom-tooltips.lua`
         walks `data.raw.fluid` and appends a consumption row per non-hidden fuel fluid to
-        `generator/se-fluid-burner-generator`, and to `kr-gas-power-station` as well when Krastorio 2
-        is there. So its generator's tooltip grows a row per fuel fluid of ours while the entity
+        `generator/se-fluid-burner-generator`, and to `kr-gas-power-station` as well when Krastorio
+        2 is there. So its generator's tooltip grows a row per fuel fluid of ours while the entity
         itself is untouched. Added on Truls's call after the spaceex lane reported it (#129); the
         measurement that lane made is the specification: only `custom_tooltip_fields` differed, it
         went from 2 rows to 4, nothing was removed, and the two new rows named this repo's only two
         fluids carrying a `fuel_value`.
 
         NARROW ON PURPOSE, and the narrowness is the safety. Both shapes require: the ONLY field
-        that differs is that shape's own field; the diff is additions only, counted as a MULTISET, so
-        nothing the set had was removed, altered or de-duplicated; and every added entry is one the
-        set can be shown to have generated. A prototype of theirs that this repo genuinely overwrites
-        fails these and is still reported.
+        that differs is that shape's own field; the diff is additions only, counted as a MULTISET,
+        so nothing the set had was removed, altered or de-duplicated; and every added entry is one
+        the set can be shown to have generated. A prototype of theirs that this repo genuinely
+        overwrites fails these and is still reported.
 
         THE TWO SHAPES DO NOT PROVE AUTHORSHIP EQUALLY WELL, and pretending otherwise is how a
         suppression rule goes bad. An added `unlock-recipe` names a prototype of THEIRS that
@@ -620,9 +628,9 @@ function Get-DerivedWiring {
     )
 
     # The fields a wiring is allowed to touch, and the shape each one is. Adding a third means
-    # adding its predicate below and its self-test cases -- not editing a regex. The predicate switch
-    # THROWS on a shape it does not know, so a half-done addition stops the run instead of borrowing
-    # another shape's test.
+    # adding its predicate below and its self-test cases -- not editing a regex. The predicate
+    # switch THROWS on a shape it does not know, so a half-done addition stops the run instead of
+    # borrowing another shape's test.
     #
     # KEYED BY FIELD AND NOT BY PROTOTYPE TYPE, deliberately (#191). Both shapes have only ever been
     # seen on one type each, but a type test would guard against something nobody has observed while
@@ -715,12 +723,13 @@ function Get-DerivedWiring {
                 # ours and tests for no prefix of ours.
                 #
                 # WHY OUR NAME IS NOT THE EVIDENCE HERE, and this is the trap #191 rejected an
-                # earlier rule for. A technology of theirs gaining `unlock-recipe rf-brine-barrel` is
-                # EQUALLY consistent with the set sweeping our recipe in and with this repo wiring
-                # our recipe into their technology. The dump records what a prototype ended up as,
-                # never who wrote it, so the two are byte-identical. Testing "the recipe is one of
-                # ours" would therefore excuse our own edit to a third party's technology -- and it
-                # would also undo Get-SetDerived's deliberate skip of any name carrying the prefix.
+                # earlier rule for. A technology of theirs gaining `unlock-recipe rf-brine-barrel`
+                # is EQUALLY consistent with the set sweeping our recipe in and with this repo
+                # wiring our recipe into their technology. The dump records what a prototype ended
+                # up as, never who wrote it, so the two are byte-identical. Testing "the recipe is
+                # one of ours" would therefore excuse our own edit to a third party's technology --
+                # and it would also undo Get-SetDerived's deliberate skip of any name carrying the
+                # prefix.
                 #
                 # So the evidence is the SET'S OWN VISIBLE BEHAVIOUR, and both halves are required:
                 #
@@ -735,7 +744,8 @@ function Get-DerivedWiring {
                 #      this repo hand-wrote as `rf-d-d-plasma-barrel`, wired into any third party's
                 #      barrelling technology, would have had its `replaces:` suppressed under a
                 #      sentence saying base Factorio generated it. Both halves below close it.
-                #   2. the destination technology ALREADY UNLOCKED barrels THE GAME GENERATED, in the
+                #   2. the destination technology ALREADY UNLOCKED barrels THE GAME GENERATED, in
+                #   the
                 #      baseline -- CONSTRUCTED the same way condition 1 constructs ours, as
                 #      `<fluid>-barrel` and `empty-<fluid>-barrel` from the fluids present in the
                 #      BASELINE dump, and gated the same way: the fluid does not set
@@ -770,23 +780,24 @@ function Get-DerivedWiring {
                 # measurement.
                 #
                 # AND SINCE #222 THE NUMBER IS PINNED. The self-test's case 'a host carrying exactly
-                # ONE barrel unlock' is built on a baseline holding one qualifying unlock rather than
-                # the two every other re-homing case carries, so changing `0 -lt` to `1 -lt` fails it
-                # by name. Before that, moving this threshold alone broke nothing -- which is the
-                # state the paragraph above was describing while sounding like the opposite.
+                # ONE barrel unlock' is built on a baseline holding one qualifying unlock rather
+                # than the two every other re-homing case carries, so changing `0 -lt` to `1 -lt`
+                # fails it by name. Before that, moving this threshold alone broke nothing -- which
+                # is the state the paragraph above was describing while sounding like the opposite.
                 $barrels = @{}
                 foreach ($f in $OurFluids) {
                     # BASE FACTORIO'S OWN SWITCH, READ FROM THE DUMP rather than re-derived. A fluid
-                    # carrying `auto_barrel = false` is one the generation skips, so no barrel recipe
-                    # of that name can be the game's. Absent means true, which is the engine's
-                    # default and why the test is against $false specifically rather than for $true.
+                    # carrying `auto_barrel = false` is one the generation skips, so no barrel
+                    # recipe of that name can be the game's. Absent means true, which is the
+                    # engine's default and why the test is against $false specifically rather than
+                    # for $true.
                     $fluid = if ($WithUs.ContainsKey("fluid/$f")) { $WithUs["fluid/$f"] | ConvertFrom-Json }
                              else { $null }
                     if ($null -eq $fluid -or $false -eq $fluid.auto_barrel) { continue }
 
                     # AND THE EVIDENCE THAT IT ACTUALLY DID, which is stronger than re-implementing
-                    # the engine's conditions: the `empty-` half must be a recipe present WITH us and
-                    # absent WITHOUT us. That is the one name in the pair `$DERIVED` already
+                    # the engine's conditions: the `empty-` half must be a recipe present WITH us
+                    # and absent WITHOUT us. That is the one name in the pair `$DERIVED` already
                     # recognises as the game's doing, and it appeared because our fluid did. A
                     # hand-written fill recipe alone cannot satisfy it.
                     if (-not $WithUs.ContainsKey("recipe/empty-$f-barrel"))  { continue }
@@ -845,30 +856,30 @@ function Get-DerivedWiring {
                 $rejected
             }
             'tooltip' {
-                # WHAT THIS CAN AND CANNOT SEE, because it is a suppression rule and the limit is the
-                # point. A row the set generated ABOUT a fluid of ours and a row THIS REPO appended to
-                # the set's prototype are byte-identical in the dump: the data records what the
-                # prototype ended up as, never who wrote it. So authorship cannot be proved here the
-                # way the unlock shape proves it -- an unlock names a prototype of THEIRS that
-                # Get-SetDerived already attributed to the set, whereas a tooltip row names a
+                # WHAT THIS CAN AND CANNOT SEE, because it is a suppression rule and the limit is
+                # the point. A row the set generated ABOUT a fluid of ours and a row THIS REPO
+                # appended to the set's prototype are byte-identical in the dump: the data records
+                # what the prototype ended up as, never who wrote it. So authorship cannot be proved
+                # here the way the unlock shape proves it -- an unlock names a prototype of THEIRS
+                # that Get-SetDerived already attributed to the set, whereas a tooltip row names a
                 # prototype of OURS, which is equally consistent with either author.
                 #
                 # Two conditions together are the closest available, and both are required:
                 #
                 #   1. the row NAMES a prototype this repo defines -- embedded in a localised string
-                #      the set built, `[fluid=rf-reactor-energy]` in SE's case, rather than sitting in
-                #      a field of its own, hence a substring test over the serialised row. Ordinal
-                #      and case-sensitive, which is what prototype names are.
+                #      the set built, `[fluid=rf-reactor-energy]` in SE's case, rather than sitting
+                #      in a field of its own, hence a substring test over the serialised row.
+                #      Ordinal and case-sensitive, which is what prototype names are.
                 #   2. the row is of a KIND the set already emits on that same prototype -- its
                 #      localised key already appears there in the baseline. That is what makes it
                 #      another row from an existing generator rather than a row invented on their
                 #      entity, and it is the half that keeps a hand-written addition of ours out.
                 #
                 # ponytail: evidence, not proof, and the ceiling is condition 2. A repo change that
-                # appended a row using the set's OWN localised key would still be excused. Nothing in
-                # the dump can separate that case; separating it needs a source-level instrument --
-                # who called add_custom_tooltip_field -- which does not exist here. If this ever needs
-                # to be airtight, that is the upgrade, not a cleverer diff.
+                # appended a row using the set's OWN localised key would still be excused. Nothing
+                # in the dump can separate that case; separating it needs a source-level instrument
+                # -- who called add_custom_tooltip_field -- which does not exist here. If this ever
+                # needs to be airtight, that is the upgrade, not a cleverer diff.
                 $kinds = @($rowsBefore | ForEach-Object { $_.name } | Sort-Object -Unique)
                 @($added | Where-Object {
                     $row = $_ | ConvertTo-Json -Depth 20 -Compress
@@ -883,11 +894,12 @@ function Get-DerivedWiring {
         if (-not $foreign) { $exempt[$key] = $label }
     }
     # A HASHTABLE, and it disarms two traps an array return carried. `return ,$exempt` would have
-    # handed back an array WRAPPING the array, and the caller's @() does not flatten it -- so the one
-    # key printed correctly and then failed to match `-notin`, reporting a finding the run had just
-    # explained away. An empty array also unrolls to $null on return, which is the trap $Replaced
-    # above carries its own note about. A hashtable does neither, and it carries WHICH shape excused
-    # each key, which the caller needs in order to say what it found rather than only how many.
+    # handed back an array WRAPPING the array, and the caller's @() does not flatten it -- so the
+    # one key printed correctly and then failed to match `-notin`, reporting a finding the run had
+    # just explained away. An empty array also unrolls to $null on return, which is the trap
+    # $Replaced above carries its own note about. A hashtable does neither, and it carries WHICH
+    # shape excused each key, which the caller needs in order to say what it found rather than only
+    # how many.
     return $exempt
 }
 
@@ -1046,8 +1058,8 @@ try {
     # So this reports instead. The number is the honest form of the reassurance: a mod with no .lua
     # at all is an assets mod -- Krastorio2Assets is 376 MB of sprites and not one Lua file, and
     # every family ships graphics mods of that shape -- while a mod with a full harvest and nothing
-    # in the dump is not, and is worth a look. Failing on the first would have failed the Krastorio 2
-    # lane immediately and most of the others on their graphics mods.
+    # in the dump is not, and is worth a look. Failing on the first would have failed the Krastorio
+    # 2 lane immediately and most of the others on their graphics mods.
     if ($alsoMods) {
         $baselineNames = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
         foreach ($k in $withoutUs.Keys) { [void] $baselineNames.Add(($k -split '/', 2)[1]) }
@@ -1112,8 +1124,8 @@ try {
                 Sort-Object Count -Descending
             Write-Host ("of those, {0} are the SET's own prototypes generated from ours -- {1}" -f
                 $setDerived.Count, (($byMarker | ForEach-Object { "$($_.Count)x '$($_.Name)'" }) -join ', '))
-            # The ones that KEEP our prefix are named as well as counted: nothing else about them says
-            # they are the set's, while `kr-burn-rf-brine` says so in its first three letters.
+            # The ones that KEEP our prefix are named as well as counted: nothing else about them
+            # says they are the set's, while `kr-burn-rf-brine` says so in its first three letters.
             foreach ($n in @($setDerived.Keys | Where-Object { $_.StartsWith($PREFIX, [StringComparison]::Ordinal) } | Sort-Object)) {
                 Write-Host "  '$n' from '$($setDerived[$n])'"
             }
@@ -1171,7 +1183,8 @@ try {
         # what this file and the prose elsewhere refer to.
         Invoke-SelfTestHalves -Halves @(
             @{ Name = 'repo-passes'; Body = {
-                # The repo as it stands must pass, or unprefixed-name and borrowed-name prove nothing.
+                # The repo as it stands must pass, or unprefixed-name and borrowed-name prove
+                # nothing.
                 if ($failures) {
                     Write-Host 'FAILED - self-test: the repo as it stands does not pass, so a caught canary would prove nothing.'
                     foreach ($f in $failures) { Write-Host "    $f" }
@@ -1182,8 +1195,8 @@ try {
 
             @{ Name = 'unprefixed-name'; Body = {
                 # An unprefixed name must be caught. Injected into the parsed set rather than into
-                # a canary mod, because what is being tested is this script's judgement, not Factorio's --
-                # and a real mod would cost two more dumps to say the same thing.
+                # a canary mod, because what is being tested is this script's judgement, not
+                # Factorio's -- and a real mod would cost two more dumps to say the same thing.
                 $canaryOurs = @{} + $ours
                 $canaryOurs['fusion-reactor'] = @('reactor')
                 $caught = Test-Names -Ours $canaryOurs -References $scanned
@@ -1196,8 +1209,8 @@ try {
 
             @{ Name = 'borrowed-name'; Body = {
                 # A name a reference mod already uses must be caught, even when it is prefixed
-                # correctly. Takes a name from the harvest rather than inventing one, so the test breaks if
-                # the harvest ever comes back empty.
+                # correctly. Takes a name from the harvest rather than inventing one, so the test
+                # breaks if the harvest ever comes back empty.
                 $borrowed = @($scanned.Values)[0] | Select-Object -First 1
                 if (-not $borrowed) { Write-Host 'FAILED - self-test: nothing harvested to borrow a name from.'; exit 1 }
                 $canaryOurs = @{} + $ours
@@ -1213,21 +1226,22 @@ try {
             @{ Name = 'real-mod-derivation'; Body = {
                 # The DERIVATION itself, through a real mod and a real dump.
                 #
-                # unprefixed-name and borrowed-name inject into the parsed set, so they prove Test-Names
-                # judges a set it is
-                # handed -- and nothing about how that set is built. That is not good enough for the case this
-                # script exists to catch: a prototype we define under a name the game already uses is present
-                # in BOTH dumps and cancels out of the difference, so an injected canary would sail past a
-                # derivation that never sees it. This half builds the canary as a mod, dumps the game with it,
-                # and derives from scratch.
+                # unprefixed-name and borrowed-name inject into the parsed set, so they prove
+                # Test-Names judges a set it is handed -- and nothing about how that set is built.
+                # That is not good enough for the case this script exists to catch: a prototype we
+                # define under a name the game already uses is present in BOTH dumps and cancels out
+                # of the difference, so an injected canary would sail past a derivation that never
+                # sees it. This half builds the canary as a mod, dumps the game with it, and derives
+                # from scratch.
                 $canary = Join-Path $modDir 'rf-namecheck-canary'
                 New-Item -ItemType Directory -Path $canary -Force | Out-Null
                 @{
                     name = 'rf-namecheck-canary'; version = '0.0.1'; title = 'Name-check canary'
                     author = 'name-check.ps1'; factorio_version = '2.1'; dependencies = @('base >= 2.1.24')
                 } | ConvertTo-Json | Set-Content -Path (Join-Path $canary 'info.json') -Encoding utf8
-                # One of each failure: a NEW prototype with no prefix, and a REPLACED vanilla one. iron-plate
-                # is chosen because nothing in this repo touches it, so a hit is unambiguous.
+                # One of each failure: a NEW prototype with no prefix, and a REPLACED vanilla one.
+                # iron-plate is chosen because nothing in this repo touches it, so a hit is
+                # unambiguous.
                 'data:extend({{ type = "item", name = "fusion-canary-item", stack_size = 1,
           icon = "__base__/graphics/icons/iron-plate.png", icon_size = 64 }})
         data.raw.item["iron-plate"].stack_size = 123' |
@@ -1262,22 +1276,24 @@ try {
                 # The two classifiers -AlsoModDirectory relies on, and specifically the LIMITS of
                 # what they excuse.
                 #
-                # These are the only code here that SUPPRESSES a finding, which makes them the code most
-                # worth pinning: an over-broad rule turns a real collision into a counted line and the run
-                # still exits 0. They are pure functions over parsed sets, so this half needs no third-party
-                # mod and no further dump -- the same reason unprefixed-name and borrowed-name inject
-                # rather than build.
+                # These are the only code here that SUPPRESSES a finding, which makes them the code
+                # most worth pinning: an over-broad rule turns a real collision into a counted line
+                # and the run still exits 0. They are pure functions over parsed sets, so this half
+                # needs no third-party mod and no further dump -- the same reason unprefixed-name
+                # and borrowed-name inject rather than build.
                 #
-                # The positive cases are taken from a REAL measurement rather than invented: Krastorio 2
-                # 2.0.19 generates kr-burn-<fluid> and kr-crush-<item> from this repo's prototypes and
-                # appends the unlocks into its own technology/kr-fluid-excess-handling. Four negatives sit
-                # beside them, one per way the rule could be too generous. The suffix shape (#453) is
-                # taken from Durikkan's port the same way, further down, with three negatives of its own.
+                # The positive cases are taken from a REAL measurement rather than invented:
+                # Krastorio 2 2.0.19 generates kr-burn-<fluid> and kr-crush-<item> from this repo's
+                # prototypes and appends the unlocks into its own
+                # technology/kr-fluid-excess-handling. Four negatives sit beside them, one per way
+                # the rule could be too generous. The suffix shape (#453) is taken from Durikkan's
+                # port the same way, further down, with three negatives of its own.
                 $ourName    = 'rf-brine'
                 $setName    = 'kr-burn-rf-brine'
-                # TWO of the set's, sharing a marker, because one is not a generator -- see Get-SetDerived.
-                # `fill-rf-brine-barrel` is the singleton that must NOT be excused: it is the shape one of
-                # OUR unprefixed names would have, and it embeds a name of ours exactly as the set's do.
+                # TWO of the set's, sharing a marker, because one is not a generator -- see
+                # Get-SetDerived. `fill-rf-brine-barrel` is the singleton that must NOT be excused:
+                # it is the shape one of OUR unprefixed names would have, and it embeds a name of
+                # ours exactly as the set's do.
                 $fake = @{
                     $ourName                = @('fluid')
                     'rf-deuterium'          = @('fluid')
@@ -1296,17 +1312,18 @@ try {
                     Write-Host "FAILED - self-test: '$setName' was attributed to '$($classified[$setName])', not '$ourName'."
                     exit 1
                 }
-                # THE NEGATIVE THAT MATTERS MOST. An unprefixed name of ours embeds no name of ours, so it
-                # must survive the classifier -- otherwise the ADR 0009 check has a hole exactly the width
-                # of this feature.
+                # THE NEGATIVE THAT MATTERS MOST. An unprefixed name of ours embeds no name of ours,
+                # so it must survive the classifier -- otherwise the ADR 0009 check has a hole
+                # exactly the width of this feature.
                 if ($classified.ContainsKey('fusion-reactor')) {
                     Write-Host 'FAILED - self-test: an unprefixed name of ours was excused as the set''s derivation,'
                     Write-Host '         which would hide the one failure this whole check exists to catch.'
                     exit 1
                 }
-                # THE NEGATIVE THE FIRST ONE DOES NOT REACH. `fusion-reactor` embeds no name of ours, so it
-                # would survive a classifier keyed on embedding alone. A singleton that DOES embed one is
-                # the case that separates "the set generated it" from "we misnamed it".
+                # THE NEGATIVE THE FIRST ONE DOES NOT REACH. `fusion-reactor` embeds no name of
+                # ours, so it would survive a classifier keyed on embedding alone. A singleton that
+                # DOES embed one is the case that separates "the set generated it" from "we misnamed
+                # it".
                 if ($classified.ContainsKey('fill-rf-brine-barrel')) {
                     Write-Host 'FAILED - self-test: a lone unprefixed name embedding one of ours was excused as the'
                     Write-Host '         set''s derivation. A generator generates more than one; this is the shape'
@@ -1324,11 +1341,12 @@ try {
                     exit 1
                 }
 
-                # THE MARKER AFTER OUR NAME (#453), the shape Durikkan's port really produces: it clones
-                # every recipe taking water as `<recipe>-rfp-ddw`, two of them ours. The clones keep our
-                # prefix, so only the dump without the set can say they are not ours -- and the two
-                # `-barrel` names beside them are the guard: they share a marker after a name of ours
-                # exactly as the clones do, but they are in that dump, so they stay ours.
+                # THE MARKER AFTER OUR NAME (#453), the shape Durikkan's port really produces: it
+                # clones every recipe taking water as `<recipe>-rfp-ddw`, two of them ours. The
+                # clones keep our prefix, so only the dump without the set can say they are not ours
+                # -- and the two `-barrel` names beside them are the guard: they share a marker
+                # after a name of ours exactly as the clones do, but they are in that dump, so they
+                # stay ours.
                 $suffixFake = @{
                     $ourName                          = @('recipe')
                     'rf-hydrogen-from-water'          = @('recipe')
@@ -1363,8 +1381,8 @@ try {
                 }
 
                 # AND THE COLLISION THE DIFFERENCE LOSES. A set that redefines one of our names
-                # unconditionally holds it in both dumps, so it is absent from $Ours -- passing it in
-                # $AlsoClaimed is the only reason the scan can still see it.
+                # unconditionally holds it in both dumps, so it is absent from $Ours -- passing it
+                # in $AlsoClaimed is the only reason the scan can still see it.
                 $harvest = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
                 [void] $harvest.Add('rf-eaten-by-the-set')
                 $swallowed = Test-Names -Ours @{} -References @{ 'the set' = $harvest } -AlsoClaimed @('rf-eaten-by-the-set')
@@ -1391,69 +1409,77 @@ try {
                 $renamed = @{ name = 'ours-now'; effects = @(@{ type = 'unlock-recipe'; recipe = 'kr-burn-water' }) }
                 $dropped = @{ name = 'kr-fluid-excess-handling'; effects = @() }
 
-                # THE TOOLTIP HALF (#129), and the fixtures are the shape SE really produced: a row per
-                # non-hidden fuel fluid, the name embedded in a localised string rather than in a field.
-                # $tipOurs is the measured case -- one row of theirs kept untouched, one row of ours appended.
+                # THE TOOLTIP HALF (#129), and the fixtures are the shape SE really produced: a row
+                # per non-hidden fuel fluid, the name embedded in a localised string rather than in
+                # a field. $tipOurs is the measured case -- one row of theirs kept untouched, one
+                # row of ours appended.
                 $ourFluid   = 'rf-reactor-energy'
                 $gen        = 'generator/se-fluid-burner-generator'
                 $theirRow   = @{ name = 'description.fluid-consumption'; value = @('', '[fluid=se-antimatter-stream]', ' ', '60', 'per-second-suffix') }
                 $ourRow     = @{ name = 'description.fluid-consumption'; value = @('', "[fluid=$ourFluid]", ' ', '30', 'per-second-suffix') }
                 $tipBefore  = @{ name = 'se-fluid-burner-generator'; efficiency = 1; custom_tooltip_fields = @($theirRow) }
                 $tipOurs    = @{ name = 'se-fluid-burner-generator'; efficiency = 1; custom_tooltip_fields = @($theirRow, $ourRow) }
-                # A row naming a fluid of THEIRS that the baseline did not have. Nothing to do with us, so
-                # it must not be excused just because the field is the right one.
+                # A row naming a fluid of THEIRS that the baseline did not have. Nothing to do with
+                # us, so it must not be excused just because the field is the right one.
                 $tipTheirs  = @{ name = 'se-fluid-burner-generator'; efficiency = 1; custom_tooltip_fields = @(
                                 $theirRow
                                 @{ name = 'description.fluid-consumption'; value = @('', '[fluid=se-something-of-theirs]', ' ', '30', 'per-second-suffix') }) }
                 $tipDropped = @{ name = 'se-fluid-burner-generator'; efficiency = 1; custom_tooltip_fields = @($ourRow) }
-                # THE ONE THAT MATTERS MOST: our row appended AND a row of theirs reworded in the same diff.
-                # An additions-only test that compared counts, or that stopped at "one of the added rows is
-                # ours", would wave this through -- and it is a real edit to a prototype of theirs.
+                # THE ONE THAT MATTERS MOST: our row appended AND a row of theirs reworded in the
+                # same diff. An additions-only test that compared counts, or that stopped at "one of
+                # the added rows is ours", would wave this through -- and it is a real edit to a
+                # prototype of theirs.
                 $tipEdited  = @{ name = 'se-fluid-burner-generator'; efficiency = 1; custom_tooltip_fields = @(
                                 @{ name = 'description.fluid-consumption'; value = @('', '[fluid=se-antimatter-stream]', ' ', '99', 'per-second-suffix') }
                                 $ourRow) }
-                # And the field allow-list, from the tooltip side: rows identical, something else changed.
+                # And the field allow-list, from the tooltip side: rows identical, something else
+                # changed.
                 $tipOther   = @{ name = 'se-fluid-burner-generator'; efficiency = 0.5; custom_tooltip_fields = @($theirRow) }
-                # THE DE-DUPLICATION CASE (#129 review). Two identical rows of theirs, one deleted, one of
-                # ours appended. A presence test sees their row still there and excuses the lot; only a
-                # multiset sees the loss. The fixture is the whole reason the counting exists.
+                # THE DE-DUPLICATION CASE (#129 review). Two identical rows of theirs, one deleted,
+                # one of ours appended. A presence test sees their row still there and excuses the
+                # lot; only a multiset sees the loss. The fixture is the whole reason the counting
+                # exists.
                 $tipDupBase = @{ name = 'se-fluid-burner-generator'; efficiency = 1; custom_tooltip_fields = @($theirRow, $theirRow) }
                 $tipDeduped = @{ name = 'se-fluid-burner-generator'; efficiency = 1; custom_tooltip_fields = @($theirRow, $ourRow) }
-                # A row of a KIND the prototype did not have. It names a fluid of ours, so condition 1 passes
-                # and condition 2 must reject it: an invented row on their entity is what this repo appending
-                # to a third-party prototype looks like, and it must not be excused as their generator.
+                # A row of a KIND the prototype did not have. It names a fluid of ours, so condition
+                # 1 passes and condition 2 must reject it: an invented row on their entity is what
+                # this repo appending to a third-party prototype looks like, and it must not be
+                # excused as their generator.
                 $tipNewKind = @{ name = 'se-fluid-burner-generator'; efficiency = 1; custom_tooltip_fields = @(
                                 $theirRow
                                 @{ name = 'description.rf-something-of-ours'; value = @('', "[fluid=$ourFluid]") }) }
-                # No tooltip field at all in the baseline, so there is no kind to match and no generator of
-                # theirs demonstrably at work. Reported, and the run must reach that verdict on condition 2
-                # rather than on the phantom 'null' entry an absent field used to serialise to.
+                # No tooltip field at all in the baseline, so there is no kind to match and no
+                # generator of theirs demonstrably at work. Reported, and the run must reach that
+                # verdict on condition 2 rather than on the phantom 'null' entry an absent field
+                # used to serialise to.
                 $tipNoBase  = @{ name = 'se-fluid-burner-generator'; efficiency = 1 }
-                # The same absent-field shape on the UNLOCK side, where it IS a wiring: a technology of
-                # theirs that had no effects at all gains one, for a recipe the set derived from us. This is
-                # the case the phantom entry silently reported, and it must be excused.
+                # The same absent-field shape on the UNLOCK side, where it IS a wiring: a technology
+                # of theirs that had no effects at all gains one, for a recipe the set derived from
+                # us. This is the case the phantom entry silently reported, and it must be excused.
                 $techNoBase = @{ name = 'kr-fluid-excess-handling' }
                 $techGained = @{ name = 'kr-fluid-excess-handling'; effects = @(@{ type = 'unlock-recipe'; recipe = $setName }) }
 
-                # THE RE-HOMED HALF (#192, decided on #191), and the fixtures are the shape bobplates really
-                # produces: a technology of the SET's that already carries base Factorio's barrel unlocks,
-                # gaining the ones base Factorio generated from OUR fluids. Nothing here is named by us and
-                # nothing here is generated by the set -- which is exactly why the unlock predicate alone
-                # declines it, and why our own names cannot be the evidence that excuses it.
+                # THE RE-HOMED HALF (#192, decided on #191), and the fixtures are the shape
+                # bobplates really produces: a technology of the SET's that already carries base
+                # Factorio's barrel unlocks, gaining the ones base Factorio generated from OUR
+                # fluids. Nothing here is named by us and nothing here is generated by the set --
+                # which is exactly why the unlock predicate alone declines it, and why our own names
+                # cannot be the evidence that excuses it.
                 $bobTech    = 'technology/bob-fluid-barrel-processing'
-                # CONDITION 2'S OWN EVIDENCE, and since #200 it is the baseline dump's FLUID that carries it:
-                # `water` is what `water-barrel` and `empty-water-barrel` are constructed from, so a
-                # technology unlocking either is a host. No category anywhere -- the rule stopped reading
-                # them, because a set can swap the label on the whole set of recipes and Angel's does.
-                # `bob-alloy` is a non-barrel recipe of theirs, so a test that merely found SOME baseline
-                # unlock would not pass by accident.
+                # CONDITION 2'S OWN EVIDENCE, and since #200 it is the baseline dump's FLUID that
+                # carries it: `water` is what `water-barrel` and `empty-water-barrel` are
+                # constructed from, so a technology unlocking either is a host. No category anywhere
+                # -- the rule stopped reading them, because a set can swap the label on the whole
+                # set of recipes and Angel's does. `bob-alloy` is a non-barrel recipe of theirs, so
+                # a test that merely found SOME baseline unlock would not pass by accident.
                 #
-                # AND TWO FLUIDS OF THEIRS THE GAME BARRELS NOTHING FOR, one per gate, because a constructed
-                # name is not evidence the engine generated it on their side either. `bob-fake-fluid` sets
-                # `auto_barrel = false` and still has both halves of the pair in the dump, so only the
-                # engine's switch can decline it; `bob-hand-bottled` has a fill recipe and NO `empty-` half,
-                # which is what a hand-written one looks like. The cases below prove a technology whose only
-                # barrel unlock is one of these hosts nothing.
+                # AND TWO FLUIDS OF THEIRS THE GAME BARRELS NOTHING FOR, one per gate, because a
+                # constructed name is not evidence the engine generated it on their side either.
+                # `bob-fake-fluid` sets `auto_barrel = false` and still has both halves of the pair
+                # in the dump, so only the engine's switch can decline it; `bob-hand-bottled` has a
+                # fill recipe and NO `empty-` half, which is what a hand-written one looks like. The
+                # cases below prove a technology whose only barrel unlock is one of these hosts
+                # nothing.
                 $theirSkipped   = 'bob-fake-fluid'    # auto_barrel = false, so the game barrels nothing
                 $theirHandMade  = 'bob-hand-bottled'  # no `empty-` half in the baseline at all
                 $barrelBase = @{
@@ -1468,10 +1494,10 @@ try {
                     "recipe/$theirHandMade-barrel"      = '{"name":"bob-hand-bottled-barrel"}'
                 }
                 # CONDITION 1'S OWN EVIDENCE, and it has to live in the WITH-US dump rather than the
-                # baseline: the fluid, so its `auto_barrel` can be read, and the `empty-` recipe, whose
-                # appearance is what shows base Factorio actually barrelled it. Three fluids, because the
-                # rule has three answers -- one barrelled, one the game skips, and one that claims to be
-                # barrelled but whose recipe never appeared.
+                # baseline: the fluid, so its `auto_barrel` can be read, and the `empty-` recipe,
+                # whose appearance is what shows base Factorio actually barrelled it. Three fluids,
+                # because the rule has three answers -- one barrelled, one the game skips, and one
+                # that claims to be barrelled but whose recipe never appeared.
                 $ourFluidB    = 'rf-brine'
                 $ourPlasma    = 'rf-d-d-plasma'      # auto_barrel = false, so the game generates nothing
                 $ourUnbottled = 'rf-nothing-barrels' # no `empty-` recipe in the dump at all
@@ -1480,9 +1506,10 @@ try {
                     "recipe/empty-$ourFluidB-barrel"   = '{"name":"empty-rf-brine-barrel"}'
                     "recipe/$ourFluidB-barrel"         = '{"name":"rf-brine-barrel"}'
                     "fluid/$ourPlasma"                 = '{"name":"rf-d-d-plasma","auto_barrel":false}'
-                    # PRESENT ON PURPOSE. The pair exists under the plasma's name -- which is what this repo
-                    # hand-writing one would look like -- so only `auto_barrel` can decline it, and the case
-                    # below proves that it does rather than the presence test doing the work.
+                    # PRESENT ON PURPOSE. The pair exists under the plasma's name -- which is what
+                    # this repo hand-writing one would look like -- so only `auto_barrel` can
+                    # decline it, and the case below proves that it does rather than the presence
+                    # test doing the work.
                     "recipe/empty-$ourPlasma-barrel"   = '{"name":"empty-rf-d-d-plasma-barrel"}'
                     "recipe/$ourPlasma-barrel"         = '{"name":"rf-d-d-plasma-barrel"}'
                     "fluid/$ourUnbottled"              = '{"name":"rf-nothing-barrels"}'
@@ -1494,41 +1521,46 @@ try {
                 $oursEmpty    = @{ type = 'unlock-recipe'; recipe = "empty-$ourFluidB-barrel" }
                 $bobBefore  = @{ name = 'bob-fluid-barrel-processing'; effects = @($vanillaFill, $vanillaEmpty) }
                 $bobRehomed = @{ name = 'bob-fluid-barrel-processing'; effects = @($vanillaFill, $vanillaEmpty, $oursFill, $oursEmpty) }
-                # MIXED, and it must pass reporting BOTH stories. A technology that both re-homes our barrel
-                # unlocks and wires in a recipe the set derived from us is fully explained; rejecting it
-                # because two explanations met in one prototype would be wrong, and printing only one of them
-                # would tell the reader half the truth on the single line they see.
+                # MIXED, and it must pass reporting BOTH stories. A technology that both re-homes
+                # our barrel unlocks and wires in a recipe the set derived from us is fully
+                # explained; rejecting it because two explanations met in one prototype would be
+                # wrong, and printing only one of them would tell the reader half the truth on the
+                # single line they see.
                 $bobMixed   = @{ name = 'bob-fluid-barrel-processing'; effects = @(
                                 $vanillaFill, $vanillaEmpty, $oursFill
                                 @{ type = 'unlock-recipe'; recipe = $setName }) }
                 # A BARREL UNLOCK THAT IS NOT BUILT FROM A FLUID OF OURS. `bob-lubricant` is not in
-                # $OurFluids, so nothing here constructed that name and the row is a plain replacement.
+                # $OurFluids, so nothing here constructed that name and the row is a plain
+                # replacement.
                 $bobNotOurs = @{ name = 'bob-fluid-barrel-processing'; effects = @(
                                 $vanillaFill, $vanillaEmpty
                                 @{ type = 'unlock-recipe'; recipe = 'bob-lubricant-barrel' }) }
-                # CONDITION 2 SAYING NO. The same added unlocks, onto a technology whose baseline carried no
-                # barrel unlock of any kind -- so no pass of theirs is visibly already running, and the only
-                # thing left pointing at an author is our name, which #191 rejected as evidence.
+                # CONDITION 2 SAYING NO. The same added unlocks, onto a technology whose baseline
+                # carried no barrel unlock of any kind -- so no pass of theirs is visibly already
+                # running, and the only thing left pointing at an author is our name, which #191
+                # rejected as evidence.
                 $plainTech   = 'technology/bob-something-else'
                 $plainBefore = @{ name = 'bob-something-else'; effects = @(@{ type = 'unlock-recipe'; recipe = 'bob-alloy' }) }
                 $plainGained = @{ name = 'bob-something-else'; effects = @(
                                 @{ type = 'unlock-recipe'; recipe = 'bob-alloy' }
                                 $oursFill, $oursEmpty) }
-                # AND CONDITION 2 SAYING NO TO OURSELVES (#200), which is what proves the host list is built
-                # from the BASELINE dump. This technology's baseline unlock is a barrel named for a fluid of
-                # OURS -- a shape no real lane can produce, since the baseline is the game without us, and
-                # that is exactly the point: `rf-brine` is not in the baseline, so `rf-brine-barrel` cannot
-                # be constructed from it and this technology hosts nothing. Build the list from the with-us
-                # dump or from $OurFluids instead and the rule collapses into "our own name is the
-                # evidence", which #191 rejected and which no other case here would notice.
+                # AND CONDITION 2 SAYING NO TO OURSELVES (#200), which is what proves the host list
+                # is built from the BASELINE dump. This technology's baseline unlock is a barrel
+                # named for a fluid of OURS -- a shape no real lane can produce, since the baseline
+                # is the game without us, and that is exactly the point: `rf-brine` is not in the
+                # baseline, so `rf-brine-barrel` cannot be constructed from it and this technology
+                # hosts nothing. Build the list from the with-us dump or from $OurFluids instead and
+                # the rule collapses into "our own name is the evidence", which #191 rejected and
+                # which no other case here would notice.
                 $ourTech    = 'technology/bob-only-ours'
                 $ourBefore  = @{ name = 'bob-only-ours'; effects = @($oursFill) }
                 $ourGained  = @{ name = 'bob-only-ours'; effects = @($oursFill, $oursEmpty) }
-                # AND CONDITION 2'S TWO GATES, which are condition 1's read on the other side of the diff.
-                # Each technology's only baseline barrel unlock is a name built from a fluid of THEIRS that
-                # the game barrels nothing for, so neither is a host and our unlocks landing there are still
-                # a replacement. Without these gates a set could hand-write one recipe under the name the
-                # generation would have used and buy an exemption for all 22 of ours.
+                # AND CONDITION 2'S TWO GATES, which are condition 1's read on the other side of the
+                # diff. Each technology's only baseline barrel unlock is a name built from a fluid
+                # of THEIRS that the game barrels nothing for, so neither is a host and our unlocks
+                # landing there are still a replacement. Without these gates a set could hand-write
+                # one recipe under the name the generation would have used and buy an exemption for
+                # all 22 of ours.
                 $skipHost     = 'technology/bob-fake-barrelling'
                 $skipUnlock   = @{ type = 'unlock-recipe'; recipe = "$theirSkipped-barrel" }
                 $skipBefore   = @{ name = 'bob-fake-barrelling'; effects = @($skipUnlock) }
@@ -1537,43 +1569,47 @@ try {
                 $handUnlock   = @{ type = 'unlock-recipe'; recipe = "$theirHandMade-barrel" }
                 $handBefore   = @{ name = 'bob-hand-barrelling'; effects = @($handUnlock) }
                 $handGained   = @{ name = 'bob-hand-barrelling'; effects = @($handUnlock, $oursFill, $oursEmpty) }
-                # A DIFF THAT IS NOT ONLY ADDED UNLOCKS, on the re-homed shape rather than the wiring one:
-                # the barrel unlocks arrive AND a second field moves. The field allow-list must still bite.
+                # A DIFF THAT IS NOT ONLY ADDED UNLOCKS, on the re-homed shape rather than the
+                # wiring one: the barrel unlocks arrive AND a second field moves. The field
+                # allow-list must still bite.
                 $bobOther   = @{ name = 'bob-fluid-barrel-processing'; unit = 42; effects = @($vanillaFill, $vanillaEmpty, $oursFill, $oursEmpty) }
-                # AN EFFECT REMOVED beside the re-homed additions. Their own unlock disappears while ours
-                # arrive, which is an edit to their technology however well-explained the additions are.
+                # AN EFFECT REMOVED beside the re-homed additions. Their own unlock disappears while
+                # ours arrive, which is an edit to their technology however well-explained the
+                # additions are.
                 $bobDropped = @{ name = 'bob-fluid-barrel-processing'; effects = @($vanillaFill, $oursFill, $oursEmpty) }
                 # A FLUID THE GAME DOES NOT BARREL. `auto_barrel = false`, so nothing named
-                # `rf-d-d-plasma-barrel` can be base Factorio's however plausible the name looks -- and the
-                # fixture puts BOTH halves of the pair in the dump, so the presence test passes and only the
-                # engine's own switch is left to decline it. This is the case the first version of the rule
-                # got wrong for all six of our unbarrelled fluids.
+                # `rf-d-d-plasma-barrel` can be base Factorio's however plausible the name looks --
+                # and the fixture puts BOTH halves of the pair in the dump, so the presence test
+                # passes and only the engine's own switch is left to decline it. This is the case
+                # the first version of the rule got wrong for all six of our unbarrelled fluids.
                 $bobPlasma  = @{ name = 'bob-fluid-barrel-processing'; effects = @(
                                 $vanillaFill, $vanillaEmpty
                                 @{ type = 'unlock-recipe'; recipe = "$ourPlasma-barrel" }
                                 @{ type = 'unlock-recipe'; recipe = "empty-$ourPlasma-barrel" }) }
-                # AND THE OTHER HALF OF CONDITION 1: a fluid with no `empty-` recipe anywhere in the dump, so
-                # there is no evidence the game barrelled it, whatever its `auto_barrel` says. A lone fill
-                # recipe under a constructed name is what a hand-written one looks like.
+                # AND THE OTHER HALF OF CONDITION 1: a fluid with no `empty-` recipe anywhere in the
+                # dump, so there is no evidence the game barrelled it, whatever its `auto_barrel`
+                # says. A lone fill recipe under a constructed name is what a hand-written one looks
+                # like.
                 $bobUnbot   = @{ name = 'bob-fluid-barrel-processing'; effects = @(
                                 $vanillaFill, $vanillaEmpty
                                 @{ type = 'unlock-recipe'; recipe = "$ourUnbottled-barrel" }) }
 
                 # EXACTLY ONE QUALIFYING BASELINE UNLOCK, which is the case that pins the `0 -lt` in
-                # $barrelHost (#222). Every other re-homing case is built on $bobBefore, and that fixture
-                # carries TWO qualifying unlocks -- water-barrel and empty-water-barrel -- so it clears a
-                # threshold of one exactly as easily as a threshold of zero and distinguishes neither. The
-                # four condition-2 negatives all host NOTHING that qualifies, so they do not distinguish
-                # them either. This one hosts one: at `1 -lt` it stops being a host, its re-homed unlocks
-                # are rejected, and the case reports instead of being exempt.
+                # $barrelHost (#222). Every other re-homing case is built on $bobBefore, and that
+                # fixture carries TWO qualifying unlocks -- water-barrel and empty-water-barrel --
+                # so it clears a threshold of one exactly as easily as a threshold of zero and
+                # distinguishes neither. The four condition-2 negatives all host NOTHING that
+                # qualifies, so they do not distinguish them either. This one hosts one: at `1 -lt`
+                # it stops being a host, its re-homed unlocks are rejected, and the case reports
+                # instead of being exempt.
                 #
                 # ONE FILL WITHOUT ITS empty- HALF IS DELIBERATE and is not the shape
-                # 'a barrel whose empty- half never appeared' tests. That case is about a fluid of OURS with
-                # no empty- recipe in the dump, which fails condition 1; this is about how much of THEIR
-                # barrelling has to be present before the destination counts as a host at all, which is
-                # condition 2. water-barrel still qualifies here because the baseline dump holds fluid/water
-                # and recipe/empty-water-barrel -- what changed is only how many of the pair this technology
-                # unlocks.
+                # 'a barrel whose empty- half never appeared' tests. That case is about a fluid of
+                # OURS with no empty- recipe in the dump, which fails condition 1; this is about how
+                # much of THEIR barrelling has to be present before the destination counts as a host
+                # at all, which is condition 2. water-barrel still qualifies here because the
+                # baseline dump holds fluid/water and recipe/empty-water-barrel -- what changed is
+                # only how many of the pair this technology unlocks.
                 $bobLoneBefore = @{ name = 'bob-fluid-barrel-processing'; effects = @($vanillaFill) }
                 $bobLoneAfter  = @{ name = 'bob-fluid-barrel-processing'; effects = @($vanillaFill, $oursFill, $oursEmpty) }
 
@@ -1606,16 +1642,18 @@ try {
                     @{ Label = 'a barrel whose empty- half never appeared';  Key = $bobTech;   Before = $bobBefore;   After = $bobUnbot;    Exempt = $false }
                     @{ Label = 'a host carrying exactly ONE barrel unlock';  Key = $bobTech;   Before = $bobLoneBefore; After = $bobLoneAfter; Exempt = $true; Shape = 'rehomed' }
                 )
-                # THE EMPTY CASE FIRST, because it is the one a real lane hits most and the one the K2 lane
-                # could never reach. Nothing replaced is what a clean coexistence result looks like.
+                # THE EMPTY CASE FIRST, because it is the one a real lane hits most and the one the
+                # K2 lane could never reach. Nothing replaced is what a clean coexistence result
+                # looks like.
                 $none = Get-DerivedWiring -Replaced @() -WithUs @{} -Baseline @{} -SetDerived @{} -OurNames @() -OurFluids @()
                 if ($none.Count -ne 0) {
                     Write-Host "FAILED - self-test: an empty `$Replaced returned $($none.Count) exemption(s)."
                     exit 1
                 }
-                # AND THE SHAPE THAT ACTUALLY BIT: Get-Replaced's empty result unrolls to $null on return,
-                # so the caller must hand this an array it made real itself. Proving the parameter tolerates
-                # @() while the real call site could still pass $null is how this was missed the first time.
+                # AND THE SHAPE THAT ACTUALLY BIT: Get-Replaced's empty result unrolls to $null on
+                # return, so the caller must hand this an array it made real itself. Proving the
+                # parameter tolerates @() while the real call site could still pass $null is how
+                # this was missed the first time.
                 $rawEmpty = Get-Replaced -WithUs @{} -Baseline @{}
                 if ($null -ne $rawEmpty) {
                     Write-Host 'FAILED - self-test: Get-Replaced no longer unrolls an empty result to $null,'
@@ -1629,34 +1667,38 @@ try {
 
                 foreach ($c in $cases) {
                     $k   = $c.Key
-                    # THE BASELINE IS THE WHOLE DUMP, not just the prototype under test. The re-homed
-                    # predicate builds the destination's own barrel names out of the baseline's FLUID
-                    # entries, so a fixture holding only the technology would make condition 2 unsatisfiable
-                    # and every re-homing would report -- a green proving the opposite of what it claimed.
+                    # THE BASELINE IS THE WHOLE DUMP, not just the prototype under test. The
+                    # re-homed predicate builds the destination's own barrel names out of the
+                    # baseline's FLUID entries, so a fixture holding only the technology would make
+                    # condition 2 unsatisfiable and every re-homing would report -- a green proving
+                    # the opposite of what it claimed.
                     $base = @{}
                     foreach ($r in $barrelBase.GetEnumerator()) { $base[$r.Key] = $r.Value }
                     $base[$k] = (& $j $c.Before)
-                    # THE WITH-US DUMP CARRIES CONDITION 1'S EVIDENCE, so it needs the same treatment the
-                    # baseline got: the fluids and their generated recipes, not just the prototype under
-                    # test. A fixture holding only the technology would make condition 1 unsatisfiable and
-                    # every re-homing would report -- green for the opposite of the stated reason.
+                    # THE WITH-US DUMP CARRIES CONDITION 1'S EVIDENCE, so it needs the same
+                    # treatment the baseline got: the fluids and their generated recipes, not just
+                    # the prototype under test. A fixture holding only the technology would make
+                    # condition 1 unsatisfiable and every re-homing would report -- green for the
+                    # opposite of the stated reason.
                     #
-                    # NOT $with: THAT IS THE SCRIPT'S OWN `-With` PARAMETER, and it is declared `[string[]]`.
-                    # PowerShell keeps a parameter's type constraint on the variable, so assigning a
-                    # hashtable to it does not shadow it -- it COERCES, and the dump silently became a string
-                    # array. The next line then indexed an array with a prototype key and died with "Cannot
-                    # convert value 'recipe/rf-d-d-plasma-barrel' to type System.Int32". Fourth time this
-                    # file has been bitten by a name already taken at script scope; see $REFERENCE_MODS,
+                    # NOT $with: THAT IS THE SCRIPT'S OWN `-With` PARAMETER, and it is declared
+                    # `[string[]]`. PowerShell keeps a parameter's type constraint on the variable,
+                    # so assigning a hashtable to it does not shadow it -- it COERCES, and the dump
+                    # silently became a string array. The next line then indexed an array with a
+                    # prototype key and died with "Cannot convert value
+                    # 'recipe/rf-d-d-plasma-barrel' to type System.Int32". Fourth time this file has
+                    # been bitten by a name already taken at script scope; see $REFERENCE_MODS,
                     # $derivedNames and $derived above.
                     $withDump = @{ $k = (& $j $c.After) }
                     foreach ($r in $barrelWith.GetEnumerator()) { $withDump[$r.Key] = $r.Value }
-                    # AND IT CARRIES THE BASELINE'S CONTENTS TOO, because a real with-us dump is the game
-                    # WITH us: everything the baseline holds is in it, ours beside it. A fixture where the
-                    # set's own fluids were missing from this half made a rule that read the WRONG dump fail
-                    # the legitimate re-homing instead of the case written to catch it -- so the mutation
-                    # was caught by the wrong name, which is not evidence about the condition under test.
-                    # The prototype under test is written LAST, so a future case keyed on one of the shared
-                    # fixture entries overrides it rather than being silently overwritten by it.
+                    # AND IT CARRIES THE BASELINE'S CONTENTS TOO, because a real with-us dump is the
+                    # game WITH us: everything the baseline holds is in it, ours beside it. A
+                    # fixture where the set's own fluids were missing from this half made a rule
+                    # that read the WRONG dump fail the legitimate re-homing instead of the case
+                    # written to catch it -- so the mutation was caught by the wrong name, which is
+                    # not evidence about the condition under test. The prototype under test is
+                    # written LAST, so a future case keyed on one of the shared fixture entries
+                    # overrides it rather than being silently overwritten by it.
                     foreach ($r in $barrelBase.GetEnumerator()) { $withDump[$r.Key] = $r.Value }
                     $withDump[$k] = (& $j $c.After)
                     $got = Get-DerivedWiring -Replaced @($k) -WithUs $withDump `
@@ -1667,12 +1709,12 @@ try {
                         Write-Host "FAILED - self-test: $($c.Label) was $(if ($was) { 'excused' } else { 'reported' }), expected the opposite."
                         exit 1
                     }
-                    # The SHAPE is asserted too, not just the verdict. Both shapes are excused by the same
-                    # loop, so a dispatch that fell through to the wrong predicate could excuse the right
-                    # key for the wrong reason -- and the per-key line the caller prints would then say
-                    # something untrue about what the set did.
-                    # DECLARED PER CASE rather than inferred from the key, since #192: one key now carries
-                    # three different right answers -- `rehomed`, `unlock+rehomed`, and reported -- so a
+                    # The SHAPE is asserted too, not just the verdict. Both shapes are excused by
+                    # the same loop, so a dispatch that fell through to the wrong predicate could
+                    # excuse the right key for the wrong reason -- and the per-key line the caller
+                    # prints would then say something untrue about what the set did. DECLARED PER
+                    # CASE rather than inferred from the key, since #192: one key now carries three
+                    # different right answers -- `rehomed`, `unlock+rehomed`, and reported -- so a
                     # rule keyed on the prototype would assert the same thing for all three.
                     if ($was -and $got[$k] -ne $c.Shape) {
                         Write-Host "FAILED - self-test: $($c.Label) was excused as '$($got[$k])', expected '$($c.Shape)'."
@@ -1700,18 +1742,20 @@ try {
             } }
 
             @{ Name = 'declared-edit-line'; Body = {
-                # ------------------------------------------------------- the declared-edit line (#133)
+                # ------------------------------------------------------- the declared-edit line
+                # (#133)
                 #
-                # THE DECLARED-EDIT LINE SAYS WHAT HAPPENED, NOT WHAT IS PERMITTED (#133). The number beside
-                # "declared" used to be $ALLOWED_EDITS.Count, so it was the same on every lane and true on
-                # none of them in particular. Get-FiredEdits replaced it, and a claim printed to a human is
-                # only worth what breaks when it is wrong.
+                # THE DECLARED-EDIT LINE SAYS WHAT HAPPENED, NOT WHAT IS PERMITTED (#133). The
+                # number beside "declared" used to be $ALLOWED_EDITS.Count, so it was the same on
+                # every lane and true on none of them in particular. Get-FiredEdits replaced it, and
+                # a claim printed to a human is only worth what breaks when it is wrong.
                 #
                 # SYNTHETIC DUMPS FOR THE FOUR JUDGEMENT CASES, for the reason unprefixed-name and
                 # borrowed-name inject
-                # into the parsed set rather than building a canary mod: what is under test is this script's
-                # judgement, and a controlled pair of hashtables can pose questions a real run does not. Only
-                # one of the four -- "differs, so it fired" -- occurs on a clean run at all.
+                # into the parsed set rather than building a canary mod: what is under test is this
+                # script's judgement, and a controlled pair of hashtables can pose questions a real
+                # run does not. Only one of the four -- "differs, so it fired" -- occurs on a clean
+                # run at all.
                 $fakeWith = @{
                     'technology/differs'   = '{"effects":[1,2]}'   # declared, and changed: fired
                     'technology/unchanged' = '{"effects":[1]}'     # declared, identical: the Bob's shape
@@ -1726,10 +1770,10 @@ try {
                 $fakeDeclared = @('technology/differs', 'technology/unchanged', 'technology/ours-only')
                 $fired = @(Get-FiredEdits -Declared $fakeDeclared -WithUs $fakeWith -Baseline $fakeBase)
 
-                # Each case named, so a failure says WHICH judgement went wrong rather than that a count
-                # moved. A predicate comparing the wrong way round fails the first two together; one reading
-                # the wrong dump fails the third; one that forgot to restrict itself to the declared list
-                # fails the fourth.
+                # Each case named, so a failure says WHICH judgement went wrong rather than that a
+                # count moved. A predicate comparing the wrong way round fails the first two
+                # together; one reading the wrong dump fails the third; one that forgot to restrict
+                # itself to the declared list fails the fourth.
                 $wantFired = @(
                     @{ Key = 'technology/differs';    Want = $true;
                        Why = 'a declared edit whose content changed really did fire' }
@@ -1749,18 +1793,20 @@ try {
                     }
                 }
 
-                # THE EMPTY CASE, BOUND UNWRAPPED, which is the only place the unrolling is visible (#223).
-                # It pins the PRECONDITION that makes the @() at every call site load-bearing: this function
-                # hands an empty result back as $null, so a caller that binds it bare and asks for .Count
-                # gets 1 rather than 0. Wrapping here and counting -- which this did until #223 -- asserts
-                # only that @() over nothing is empty, which is true however the function returns.
+                # THE EMPTY CASE, BOUND UNWRAPPED, which is the only place the unrolling is visible
+                # (#223). It pins the PRECONDITION that makes the @() at every call site
+                # load-bearing: this function hands an empty result back as $null, so a caller that
+                # binds it bare and asks for .Count gets 1 rather than 0. Wrapping here and counting
+                # -- which this did until #223 -- asserts only that @() over nothing is empty, which
+                # is true however the function returns.
                 #
-                # WHAT IT CANNOT CATCH, MEASURED RATHER THAN ASSUMED (#223). Dropping the @() INSIDE this
-                # function changes nothing a caller can see: on PowerShell 7 `return @($pipeline)` and
-                # `return $pipeline` are indistinguishable, both $null when the pipeline is empty and both a
-                # bare scalar when it emits one. #223 asked for an assertion that would fail on that edit;
-                # there is none to write, and the ticket records the measurement. This is the pair
-                # Get-Replaced gets in set-derivation-classifiers, and that pair has the same limit.
+                # WHAT IT CANNOT CATCH, MEASURED RATHER THAN ASSUMED (#223). Dropping the @() INSIDE
+                # this function changes nothing a caller can see: on PowerShell 7
+                # `return @($pipeline)` and `return $pipeline` are indistinguishable, both $null
+                # when the pipeline is empty and both a bare scalar when it emits one. #223 asked
+                # for an assertion that would fail on that edit; there is none to write, and the
+                # ticket records the measurement. This is the pair Get-Replaced gets in
+                # set-derivation-classifiers, and that pair has the same limit.
                 $rawNoneFired = Get-FiredEdits -Declared @() -WithUs $fakeWith -Baseline $fakeBase
                 if ($null -ne $rawNoneFired) {
                     Write-Host 'FAILED - self-test: Get-FiredEdits no longer unrolls an empty result to $null,'
@@ -1773,9 +1819,10 @@ try {
                     exit 1
                 }
 
-                # AND THE LIVE ANSWER, which is the half the synthetic cases cannot give: it is the only one
-                # that would catch the call site being wired to the wrong variables, since a self-test run
-                # loads no set and $ALLOWED_EDITS' own comment says exactly one edit is expected there.
+                # AND THE LIVE ANSWER, which is the half the synthetic cases cannot give: it is the
+                # only one that would catch the call site being wired to the wrong variables, since
+                # a self-test run loads no set and $ALLOWED_EDITS' own comment says exactly one edit
+                # is expected there.
                 if ($firedEdits.Count -ne 1 -or $firedEdits[0] -ne 'technology/fluid-handling') {
                     Write-Host ("FAILED - self-test: on a run with no set loaded, exactly one declared edit " +
                                 "should fire and it should be technology/fluid-handling -- base Factorio's " +
@@ -1818,8 +1865,8 @@ try {
     Write-Host "OK - all $mineCount prototype names this repo defines carry '$PREFIX', and none is used by"
     Write-Host "     $against. Bundled enabled: $bundledOn."
     # TWO SENTENCES, EACH PRINTED ONLY IF IT IS TRUE (#192). This was one sentence -- "N names are
-    # the set's own prototypes built from ours, and M prototypes of theirs gained only the wiring for
-    # THEM" -- which ties the second count to the first. The Bob's lane broke that: it derives
+    # the set's own prototypes built from ours, and M prototypes of theirs gained only the wiring
+    # for THEM" -- which ties the second count to the first. The Bob's lane broke that: it derives
     # NOTHING from us and still has one prototype excused, so the line read "a further 0 name(s) ...
     # and 1 prototype(s) of theirs gained only the wiring for them", where "them" is nothing at all.
     # A re-homing is not wiring for a set-derived name and must not be reported as though it were.

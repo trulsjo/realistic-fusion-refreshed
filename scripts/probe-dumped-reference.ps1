@@ -21,10 +21,10 @@
 
         vehicle_impact_sound = { filename = '__base__/sound/car-metal-impact.ogg', volume = 0.65 }
 
-    -- against a file 2.0 does not ship. The `riteg` lane fails on it and the `fluid` lane is silent,
-    because 2.0 migrated `vehicle_impact_sound` to `impact_category` for the `pump` prototype type
-    and not for `electric-energy-interface`. One reference is dropped at load; the other survives
-    into the dump. `Find-MissingAssets` has no defect in either lane (#196, #197).
+    -- against a file 2.0 does not ship. The `riteg` lane fails on it and the `fluid` lane is
+    silent, because 2.0 migrated `vehicle_impact_sound` to `impact_category` for the `pump`
+    prototype type and not for `electric-energy-interface`. One reference is dropped at load; the
+    other survives into the dump. `Find-MissingAssets` has no defect in either lane (#196, #197).
 
     THE ANSWER IS ABOUT ONE ENGINE VERSION, WHICH IS WHY THE INSTRUMENT IS COMMITTED. A later
     Factorio migrating `electric-energy-interface` too would turn the `riteg` lane green and make
@@ -57,8 +57,8 @@
     A directory of mod directories to load beside this repo's three, the same way load-check.ps1
     takes one. The shared fetch-mods.ps1 fills one per lane at the ADR 0026 pins:
 
-        pwsh -File vendor/grado-factorio-tools/scripts/fetch-mods.ps1 -PinFile scripts/mod-sets.psd1 -Set riteg
-        pwsh -File scripts/probe-dumped-reference.ps1 -AlsoModDirectory .mod-cache/riteg
+        pwsh -File vendor/grado-factorio-tools/scripts/fetch-mods.ps1 -PinFile scripts/mod-sets.psd1
+        -Set riteg pwsh -File scripts/probe-dumped-reference.ps1 -AlsoModDirectory .mod-cache/riteg
 
     Omit it and the probe loads this repo's mods alone, which answers the same question about our
     own paths and nobody else's.
@@ -123,6 +123,9 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+# Under pwsh -File a list arrives as one string, so it is split here.
+$Prototype = @($Prototype -split ',' | Where-Object { $_ })
+$With = @($With -split ',' | Where-Object { $_ })
 . "$PSScriptRoot/factorio-lib.ps1"
 
 $repoRoot = Split-Path $PSScriptRoot -Parent
@@ -175,7 +178,8 @@ function Find-ReferenceSite {
 
         Walked as an object graph rather than scanned as text, for the reason the report needs: the
         text count says how many times the string is in the file and nothing about whose prototype
-        it is. Iterative, because the dump nests deeply enough to be worth not recursing through.  #>
+        it is. Iterative, because the dump nests deeply enough to be worth not recursing
+        through.  #>
     # IDictionary rather than [hashtable]: ConvertFrom-Json -AsHashtable returns an ordered
     # dictionary, and the narrower type would silently copy the top level to convert it.
     param(
